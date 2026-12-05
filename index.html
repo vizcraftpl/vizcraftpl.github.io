@@ -1,108 +1,82 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>CV</title>
-  <link rel="stylesheet" href="assets/style.css" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mats Jacek Jabłonowski · Vizcraft.pl</title>
+  <meta name="description" content="Portfolio and CV of Mats Jacek Jabłonowski: data, Power BI and workforce analytics.">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+  <link rel="icon" type="image/svg+xml" href="assets/img/vizcraft-icon.svg">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="stylesheet" href="assets/css/vizcraft.css">
+  <link rel="stylesheet" href="assets/css/site.css">
   <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
 </head>
-<body>
+<body class="vz">
 
-  <canvas id="bg-canvas"></canvas>
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-  <!-- Hamburger (mobile only) -->
-  <button id="hamburger" class="hamburger" aria-label="Menu">
-    <span></span><span></span><span></span>
-  </button>
+  <!-- Phone / tablet top bar: the sidebar folds in here -->
+  <header class="topbar vz-panel" id="topbar">
+    <a href="#about" class="topbar__logo"><img src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25"></a>
+    <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
+    <button class="topbar__menu" id="menu-btn" aria-expanded="false" aria-controls="sidebar" aria-label="Menu">
+      <span class="iconify" data-icon="mdi:menu" data-width="26"></span>
+    </button>
+  </header>
+  <div class="scrim" id="scrim" hidden></div>
 
-  <!-- Mobile drawer -->
-  <div id="mobile-drawer">
+  <div class="layout">
 
-    <ul class="nav-links-index" id="mobile-nav-links-index">
-          <li><a href="./cv.html"><span class="iconify" data-icon="mdi:resume" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>Resume</a></li>
-          <li><a href="https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"><span class="iconify" data-icon="logos:microsoft-power-bi" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>Portfolio Dashboard</a></li>
-          <li>
-            <a id="bg-download-btn" role="button" title="Download background snapshot">
-              <span class="iconify" data-icon="mdi:download" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>
-              Download Page Background
-            </a>
-          </li>
-          <li>
-            <select id="bg-size-select" class="nav-links-select">
-              <option value="screen">Screen (live)</option>
-              <option value="1920x1080">1920 × 1080</option>
-              <option value="2560x1440">2560 × 1440</option>
-              <option value="3840x2160">3840 × 2160 (4K)</option>
-              <option value="1080x1920">1080 × 1920 (mobile)</option>
-            </select>
-          </li>
-        </ul>
-  
-  </div>
+    <aside class="sidebar vz-panel" id="sidebar" aria-label="Profile">
+      <a href="#about" class="sidebar__logo"><img src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="170" height="32"></a>
 
-  <!-- Page grid -->
-  <div id="page">
-
-    <!-- Left column -->
-    <aside id="left-col">
-      <img 
-          sizes="auto, (max-width: 30em) 100vw, (max-width: 50em) 50vw, calc(33vw - 100px)"
-          src="assets/viz_logo_temp_h.svg" 
-          alt="Logo" 
-          onerror="this.style.display='none'">
-        <ul class="nav-links" id="nav-links"></ul>
-      <div class="left-card">
-        <ul class="contact-list" id="contact-list"><li></li></ul>
-        <p class="profile-company" id="profile-company" style="color: rgb(139, 148, 158);">Vizcraft.pl Jacek Jabłonowski<br> NIP: 9542843099 <br> REGON: 522635881</p>
+      <div class="profile">
+        <div class="profile__ring"><img id="profile-photo" src="assets/img/avatar.webp" alt="" width="72" height="72"></div>
+        <div class="profile__meta">
+          <span id="profile-role"></span>
+          <span id="profile-location"></span>
+        </div>
       </div>
+
+      <div class="vz-segment sidebar__lang" data-lang-switch role="group" aria-label="Language"></div>
+
+      <nav class="side-nav" aria-labelledby="side-nav-label">
+        <span class="visually-hidden" id="side-nav-label" data-label="sections"></span>
+        <ul id="side-nav"></ul>
+      </nav>
+
+      <hr class="sidebar__rule">
+
+      <div class="sidebar__actions">
+        <button class="vz-btn vz-btn-primary" disabled data-soon>
+          <span class="iconify" data-icon="mdi:download" data-width="18"></span><span data-label="download_cv"></span>
+        </button>
+        <button class="vz-btn vz-btn-secondary" disabled data-soon>
+          <span class="iconify" data-icon="mdi:printer-outline" data-width="18"></span><span data-label="print_cv"></span>
+        </button>
+      </div>
+
+      <hr class="sidebar__rule">
+
+      <ul class="contacts" id="contact-list"></ul>
+
+      <p class="sidebar__business" id="business"></p>
     </aside>
 
-    <!-- Right column -->
-    <div id="right-col">
+    <main class="content" id="content">
+      <header class="hero" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline">
+        <span class="hero__eyebrow" id="hero-headline"></span>
+        <h1 class="hero__name" id="hero-name"></h1>
+        <p class="hero__tagline" id="hero-tagline"></p>
+      </header>
 
-      <!-- Sticky top nav (desktop only) -->
-       <div id="bg-download-controls">
-      <nav id="top-nav">
-        <ul class="nav-links-index" id="mobile-nav-links-index">
-          <li><a href="./cv.html"><span class="iconify" data-icon="mdi:resume" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>Resume</a></li>
-          <li><a href="https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"><span class="iconify" data-icon="logos:microsoft-power-bi" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>Portfolio Dashboard</a></li>
-          <li>
-            <a id="bg-download-btn" role="button" title="Download background snapshot">
-              <span class="iconify" data-icon="mdi:download" style="padding: 0 3px 0 0; width: 2rem; height: 2rem;"></span>
-              Download Page Background
-            </a>
-          </li>
-          <li>
-            <select id="bg-size-select" class="nav-links-select">
-              <option value="screen">Screen (live)</option>
-              <option value="1920x1080">1920 × 1080</option>
-              <option value="2560x1440">2560 × 1440</option>
-              <option value="3840x2160">3840 × 2160 (4K)</option>
-              <option value="1080x1920">1080 × 1920 (mobile)</option>
-            </select>
-          </li>
-        </ul>
-        </nav>
-      </div>
-      <section id="dash" class="section" >
-        <iframe title="IT Support Performance" width="1024" height="612" src="https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9" frameborder="0" allowFullScreen="true"></iframe>
-      </section>
-        <footer>
-        <span id="footer-text">© 2026 Vizcraft.pl Jacek Jabłonowski</span>
-      </footer>
-      
-    </div>
+      <!-- Next visuals go here, one <section data-nav-section> each -->
+    </main>
+
   </div>
-    <script src="https://cdn.jsdelivr.net/npm/js-yaml@4.1.0/dist/js-yaml.min.js"></script>
-    <script src="assets/js/state.js"></script>
-    <script src="assets/js/utils.js"></script>
-    <script src="assets/js/loader.js"></script>
-    <script src="assets/js/background.js"></script>
-    <script src="assets/js/nav.js"></script>
-    <script src="assets/js/profile.js"></script>
-    <script src="assets/js/tabs.js"></script>
-    <script src="assets/js/builders.js"></script>
-    <script src="assets/js/main.js"></script>
+
+  <script src="assets/vendor/js-yaml.min.js"></script>
+  <script type="module" src="assets/js/main.js"></script>
 </body>
 </html>

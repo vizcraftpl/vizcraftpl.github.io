@@ -7,6 +7,24 @@ languages_available:
     flag: circle-flags:pl
 
 section_labels:
+  about:
+    en: "About"
+    pl: "O mnie"
+  sections:
+    en: "Sections"
+    pl: "Sekcje"
+  menu:
+    en: "Menu"
+    pl: "Menu"
+  download_cv:
+    en: "Download ATS CV"
+    pl: "Pobierz CV (ATS)"
+  print_cv:
+    en: "Print / PDF"
+    pl: "Drukuj / PDF"
+  coming_soon:
+    en: "Coming soon"
+    pl: "Wkrótce"
   contact:
     en: "Contact"
     pl: "Kontakt"

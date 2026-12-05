@@ -1,12 +1,26 @@
-# My personal CV website
+# vizcraft.pl: portfolio and CV
 
-## Description
-> The website is generated dynamically from YAML files found in [data](./assets/data)
-> Python script to generate ATS friendly docx [ats_docx.py](./ats_docx.py)
+The site is rebuilt step by step, one visual at a time. Everything on the page comes from the YAML files in [assets/data](./assets/data).
 
-## Style Guide
-> [Style Guide](./style_guide.md)
+## Structure
 
-## Background generator
-> [Link](./background.html)
+| Path | What it does |
+| --- | --- |
+| `index.html` | The page: sidebar, header, and one `<section data-nav-section>` per visual |
+| `assets/data/*.yaml` | The CV source. `settings.yaml` lists the other files and holds the EN / PL labels |
+| `assets/css/vizcraft.css` | The Vizcraft theme (copied from `vizcraftpl/vizcraft-theme`, do not edit here) |
+| `assets/css/site.css` | Layout and site-only styles |
+| `assets/js/main.js` | Entry point |
+| `assets/js/data.js` | Loads and merges the YAML |
+| `assets/js/i18n.js` | Language state (remembered between visits) and `t()` |
+| `assets/js/background.js` | The generated polygon background, with `exportPng(width, height)` for downloads |
+| `assets/js/shell.js` | Sidebar, section nav with scroll spy, phone drawer, header |
+| `ats_docx.py` | Old ATS .docx generator, kept as a reference until the CV download step |
 
+## Adding a section
+
+Add `<section id="..." data-nav-section data-nav-label="<label key>" data-nav-icon="mdi:...">` inside `<main>`. The sidebar link appears on its own; put the label in `settings.yaml` under `section_labels`.
+
+## Run locally
+
+ES modules need a server: `python -m http.server` and open http://localhost:8000.
