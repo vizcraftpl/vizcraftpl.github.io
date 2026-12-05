@@ -41,3 +41,6 @@ ES modules need a server: `python -m http.server` and open http://localhost:8000
 
 ## Portfolio projects
 `assets/data/projects.yaml` drives the cards. `url` is an external link; `embed` is a file in this repo (e.g. `assets/projects/background-studio.html`) or an https link that opens live in the stage below the cards. A local embed can post `{type: "vz-embed-height", height}` to its parent to size its frame, and can use `window.parent.vzBackground` (see background-studio.html).
+
+## CV download and print
+`assets/js/cv-export.js` builds an ATS-friendly .docx in the browser from the YAML (in the language the page is showing) and a clean print/PDF page from the same content. JSZip is vendored in `assets/vendor/` and loaded only when downloading. `ats_docx.py` is the original command-line version of the same layout.

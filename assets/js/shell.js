@@ -2,6 +2,7 @@
 import { $, $$, el, icon } from './dom.js';
 import { t, getLang, setLang } from './i18n.js';
 import { getTheme, onThemeChange } from './theme.js';
+import { downloadCv, printCv } from './cv-export.js';
 import { renderViewSwitch } from './view.js';
 
 const MOBILE = matchMedia('(max-width: 959px)');
@@ -9,11 +10,17 @@ const MOBILE = matchMedia('(max-width: 959px)');
 // ── Labels ──────────────────────────────────────────────────
 function renderLabels(cv) {
   for (const node of $$('[data-label]')) node.textContent = t(cv.section_labels?.[node.dataset.label]);
-  // CV buttons: not wired up yet, so they say "coming soon" instead of doing nothing silently
+  // CV buttons: download an ATS-friendly .docx, or print / save as PDF (see cv-export.js)
+  const actions = { download_cv: downloadCv, print_cv: printCv };
   for (const btn of $$('[data-action]')) {
     const label = t(cv.section_labels?.[btn.dataset.action]);
-    btn.title = `${label} · ${t(cv.section_labels?.coming_soon)}`;
+    btn.title = label;
+    btn.removeAttribute('aria-disabled');
     if (btn.classList.contains('icon-btn')) btn.setAttribute('aria-label', label);
+    btn.onclick = async () => {
+      btn.setAttribute('aria-busy', 'true');
+      try { await actions[btn.dataset.action](cv); } catch (err) { console.error(err); } finally { btn.removeAttribute('aria-busy'); }
+    };
   }
   renderThemeToggle(cv);
 }

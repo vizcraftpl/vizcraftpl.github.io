@@ -498,3 +498,5 @@ body:not(.is-ready) .stats { opacity: 0; }
 .vz .footer a { color: var(--vz-text-muted); text-decoration: none; transition: color .2s; }
 .vz .footer a:hover { color: var(--vz-magenta-text); }
 @media (max-width: 959px) { .footer { padding-inline: var(--vz-space-4); } }
+
+[data-action][aria-busy="true"] { opacity: .6; cursor: progress; }
