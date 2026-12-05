@@ -1,7 +1,6 @@
-// Languages section: one card per language in languages.yaml (flag, name, proficiency, level meter).
+// Languages group inside the Skills section: one card per language in languages.yaml (flag, name, proficiency, level meter).
 import { $, el, icon } from './dom.js';
 import { t } from './i18n.js';
-import { revealOnView } from './reveal.js';
 
 function languageCard(lang) {
   const name = t(lang.name);
@@ -21,5 +20,4 @@ function languageCard(lang) {
 export function renderLanguages(cv) {
   const items = Object.values(cv.languages ?? {}).filter((l) => l && l.level != null);
   $('#languages-grid').replaceChildren(...items.map(languageCard));
-  revealOnView($('#languages'));
 }
