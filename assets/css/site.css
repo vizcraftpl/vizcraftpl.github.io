@@ -1,7 +1,7 @@
 /* vizcraft.pl site styles. Tokens and components come from vizcraft.css (the Vizcraft theme);
    this file only does layout and the site-specific pieces. */
 
-:root { --bar-top: var(--vz-space-5); --bar-h: 62px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
+:root { --sidebar-w: 320px; --bar-top: var(--vz-space-5); --bar-h: 62px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4)); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; min-height: 100vh; }
@@ -23,7 +23,7 @@ img { display: block; max-width: 100%; }
 
 /* ── Sidebar ───────────────────────────────────────────────── */
 .sidebar {
-  flex: 0 0 320px; position: sticky; top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4));
+  flex: 0 0 var(--sidebar-w); position: sticky; top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4));
   max-height: calc(100vh - var(--bar-top) - var(--bar-h) - var(--vz-space-4) - var(--vz-space-6)); overflow-y: auto; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: var(--vz-space-4);
 }
@@ -80,10 +80,10 @@ img { display: block; max-width: 100%; }
 /* ── Language + theme, top right corner ─────────────────────── */
 .brand-pill {
   position: fixed; top: var(--bar-top); left: var(--edge); z-index: 15;
-  display: flex; align-items: center; height: var(--bar-h); padding: 0 var(--vz-space-5);
-  border-radius: var(--vz-radius-pill);
+  width: var(--sidebar-w); display: flex; align-items: center; justify-content: center; height: var(--bar-h);
+  padding: 0 var(--vz-space-5); border-radius: var(--vz-radius-pill);
 }
-.brand-pill img { width: 190px; height: auto; }
+.brand-pill img { width: 230px; height: auto; }
 .page-controls {
   position: fixed; top: var(--bar-top); right: var(--edge); z-index: 15; height: var(--bar-h);
   display: flex; align-items: center; gap: var(--vz-space-2);
@@ -111,7 +111,7 @@ img { display: block; max-width: 100%; }
 body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready) .contacts { opacity: 0; }
 
 /* ── Top bar and phone profile (phones and tablets only) ──── */
-.topbar, .mprofile { display: none; }
+.topbar, .mprofile, .mstrip { display: none; }
 .scrim { position: fixed; inset: 0; z-index: 20; background: rgb(1 4 9 / 0.6); }
 
 /* Light theme: the scrim and panels need a little more weight on a pale page */
@@ -130,17 +130,20 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
     border-radius: var(--vz-radius-pill);
     display: flex; align-items: center; gap: var(--vz-space-3);
   }
-  /* Logo and mini profile share one spot and cross-fade */
-  .vz .topbar__home { position: relative; margin-right: auto; display: flex; align-items: center; min-height: 44px;
-    color: var(--vz-text); text-decoration: none; }
-  .topbar__logo, .topbar__mini { transition: opacity var(--vz-duration-slow) var(--vz-ease), transform var(--vz-duration-slow) var(--vz-ease); }
-  .topbar__mini { position: absolute; left: 0; display: flex; align-items: center; gap: var(--vz-space-2);
-    font: 700 13px/1.15 var(--vz-font-display); opacity: 0; transform: translateY(6px); pointer-events: none; }
-  .topbar__mini img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+  .vz .topbar__home { margin-right: auto; display: flex; align-items: center; min-height: 44px; }
+
+  /* Small photo + name strip, fixed under the top bar; slides in once the profile has scrolled away */
+  .mstrip {
+    position: fixed; top: calc(var(--vz-space-2) + 60px + var(--vz-space-2)); left: var(--vz-space-4); z-index: 9;
+    display: inline-flex; align-items: center; gap: var(--vz-space-2);
+    padding: var(--vz-space-1) var(--vz-space-4) var(--vz-space-1) var(--vz-space-1); border-radius: var(--vz-radius-pill);
+    color: var(--vz-text); text-decoration: none; font: 700 15px/1.1 var(--vz-font-display);
+    opacity: 0; transform: translateY(-8px); pointer-events: none;
+    transition: opacity var(--vz-duration-slow) var(--vz-ease), transform var(--vz-duration-slow) var(--vz-ease);
+  }
+  .mstrip img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
     box-shadow: 0 0 0 2px var(--vz-magenta-bright), 0 0 12px -2px var(--vz-magenta-bright); }
-  .topbar__mini span { max-width: 92px; }
-  .is-compact .topbar__logo { opacity: 0; transform: translateY(-6px); }
-  .is-compact .topbar__mini { opacity: 1; transform: none; }
+  .is-compact .mstrip { opacity: 1; transform: none; pointer-events: auto; }
 
   /* Phone profile on the page: shrinks and fades as it scrolls away (--c from 0 to 1) */
   .mprofile {

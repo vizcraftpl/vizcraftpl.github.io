@@ -25,10 +25,6 @@
   <header class="topbar vz-panel" id="topbar">
     <a href="#about" class="topbar__home">
       <img class="topbar__logo logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25">
-      <span class="topbar__mini" aria-hidden="true">
-        <img src="assets/img/avatar.webp" alt="" width="36" height="36" data-photo>
-        <span data-bind="name"></span>
-      </span>
     </a>
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
@@ -40,10 +36,16 @@
       <span class="iconify" data-icon="mdi:menu" data-width="26"></span>
     </button>
   </header>
+  <!-- Phones: once the profile has scrolled away, a small photo + name strip stays under the top bar -->
+  <a href="#about" class="mstrip vz-panel" aria-hidden="true" tabindex="-1">
+    <img src="assets/img/avatar.webp" alt="" width="36" height="36" data-photo>
+    <span data-bind="name"></span>
+  </a>
+
   <div class="scrim" id="scrim" hidden></div>
 
   <!-- Desktop: logo pill top left (above the sidebar), language and theme top right -->
-  <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="190" height="36"></a>
+  <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="230" height="44"></a>
 
   <div class="page-controls vz-panel">
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
