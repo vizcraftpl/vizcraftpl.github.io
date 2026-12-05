@@ -46,23 +46,39 @@ function school(e) {
         el('span', { class: 'tl__meta', text: [t(e.degree), e.year].filter(Boolean).join(' · ') }))));
 }
 
-// Focus: the entry nearest a reading line (40% down the viewport) is highlighted.
+// Focus: the entry in focus is highlighted. Desktop (mouse): the entry under the
+// pointer wins, and scrolling keeps it in sync. Touch: nearest the reading line only.
+const canHover = matchMedia('(hover: hover) and (pointer: fine)');
+let pointer = null;
 let focusBound = false;
-function updateFocus() {
+const SOLO = '#timeline > .tl__item:not(:has(.tl__pos))';
+
+function underPointer() {
+  if (!canHover.matches || !pointer) return null;
+  const n = document.elementFromPoint(pointer.x, pointer.y);
+  return n?.closest?.('#timeline .tl__pos, ' + SOLO) ?? null;
+}
+
+function byReadingLine() {
   // Reading line sits 40% down the visible area, below any fixed header (phone)
   const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   const line = top + (innerHeight - top) * 0.4;
-  const targets = [...document.querySelectorAll('#timeline .tl__pos, #timeline > .tl__item:not(:has(.tl__pos))')];
   let best = null, bestD = Infinity;
-  for (const n of targets) {
+  for (const n of document.querySelectorAll('#timeline .tl__pos, ' + SOLO)) {
     const r = n.getBoundingClientRect();
     const d = line >= r.top && line <= r.bottom ? 0 : Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
     if (d < bestD) { bestD = d; best = n; }
   }
+  return best;
+}
+
+function updateFocus() {
+  const best = underPointer() ?? byReadingLine();
   document.querySelectorAll('#timeline .is-focus').forEach((n) => n.classList.remove('is-focus'));
   best?.classList.add('is-focus');
   best?.closest('.tl__item')?.classList.add('is-focus');
 }
+
 function bindFocus() {
   if (focusBound) return;
   focusBound = true;
@@ -71,6 +87,13 @@ function bindFocus() {
   addEventListener('scroll', tick, { passive: true });
   addEventListener('resize', tick);
   document.addEventListener('toggle', tick, true);
+  const list = $('#timeline');
+  list.addEventListener('pointermove', (e) => {
+    if (e.pointerType !== 'mouse') return;
+    pointer = { x: e.clientX, y: e.clientY };
+    tick();
+  });
+  list.addEventListener('pointerleave', () => { pointer = null; tick(); });
 }
 
 export function renderTimeline(cv) {
