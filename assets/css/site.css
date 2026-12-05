@@ -96,7 +96,6 @@ img { display: block; max-width: 100%; }
 .skill__head { display: flex; align-items: center; gap: var(--vz-space-3); }
 .skill__icon { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
 .skill__name { margin: 0; flex: 1; min-width: 0; font-size: 16px; line-height: 1.2; }
-.skill__value { font: 600 13px var(--vz-font-sans); font-variant-numeric: tabular-nums; color: var(--vz-text-muted); }
 /* The meter fills in once the section has scrolled into view */
 .reveal .vz-progress__fill { width: var(--level); transform: scaleX(0); transform-origin: left;
   transition: transform 0.9s var(--vz-ease); }
@@ -297,8 +296,6 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .skills__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--vz-space-3); }
   .skills__grid .skill { margin-bottom: 0; gap: 0; }
   .skill .vz-progress__track { margin-top: var(--vz-space-2); }
-  .skill .skill__value { display: none; }
-  .skill:hover .skill__value, .skill:focus-within .skill__value { display: inline; }
   .skill__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s var(--vz-ease); }
   .skill__more-inner { display: block; overflow: hidden; min-height: 0; }
   .skill .skill__tags { padding-top: var(--vz-space-3); opacity: 0; transition: opacity .2s; }

@@ -14,8 +14,7 @@ function skillCard(skill, index) {
   return el('article', { class: 'vz-card skill', tabindex: 0, 'data-focus-unit': '' },
     el('header', { class: 'skill__head' },
       el('span', { class: 'skill__icon' }, icon(skill.icon ?? 'mdi:code-tags', 26)),
-      el('h3', { class: 'skill__name', text: name }),
-      el('span', { class: 'skill__value', text: `${level}%` })),
+      el('h3', { class: 'skill__name', text: name })),
     el('div', {
       class: 'vz-progress__track', role: 'progressbar', 'aria-label': name,
       'aria-valuenow': level, 'aria-valuemin': 0, 'aria-valuemax': 100,
