@@ -37,7 +37,7 @@ function renderProfile(cv) {
   for (const img of $$('[data-photo]')) if (cv.photo) img.src = cv.photo;
   $('#profile-photo').alt = name;
 
-  $('#hero-tagline').textContent = t(cv.tagline);
+  $('#hero-summary').textContent = t(cv.professional_summary).trim();
 
   const business = $('#business');
   business.replaceChildren(t(cv.business?.name), el('br'), t(cv.business?.ids));
