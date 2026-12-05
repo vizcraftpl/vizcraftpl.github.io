@@ -34,3 +34,7 @@ Add `<section id="..." data-nav-section data-nav-label="<label key>" data-nav-ic
 ## Run locally
 
 ES modules need a server: `python -m http.server` and open http://localhost:8000.
+
+
+## Experience & Education timeline
+`assets/js/timeline.js` renders `experience.yaml` (companies with positions) and `education.yaml` into one `.vz-timeline`. An entry with end date "Present" gets the filled dot. Missing/blocked logos fall back to the `icon` field.

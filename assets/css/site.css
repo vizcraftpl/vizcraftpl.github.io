@@ -254,3 +254,21 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .topbar { gap: var(--vz-space-2); }
   .topbar__logo { width: 110px; }
 }
+
+/* ---------- Experience & Education timeline ---------- */
+.career__list { margin: 0; padding: 0; list-style: none; }
+.tl__item { display: grid; gap: 10px; }
+.tl__head { display: flex; align-items: center; gap: 14px; }
+.tl__mark {
+  flex: none; width: 48px; height: 48px; border-radius: 12px; display: grid; place-items: center;
+  background: #fff; border: 1px solid var(--vz-border, rgba(255,255,255,.15)); overflow: hidden;
+  color: #1b1b2f;
+}
+.tl__mark img { max-width: 80%; max-height: 80%; object-fit: contain; }
+.tl__org { margin: 0; font-size: 1.1rem; }
+.tl__meta, .tl__dates { font-size: .85rem; opacity: .75; }
+.tl__who { display: grid; gap: 2px; min-width: 0; }
+.tl__pos { border-left: 2px solid var(--vz-border, rgba(255,255,255,.15)); padding-left: 14px; margin-left: 24px; }
+.tl__pos summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-weight: 600; }
+.tl__dates { font-weight: 400; }
+.tl__list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; line-height: 1.5; }

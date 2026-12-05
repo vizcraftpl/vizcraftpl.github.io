@@ -52,6 +52,9 @@ section_labels:
   certifications:
     en: "Awards & Certifications"
     pl: "Nagrody & Certyfikaty"
+  career:
+    en: "Experience & Education"
+    pl: "Doświadczenie i Wykształcenie"
   experience:
     en: "Experience"
     pl: "Doświadczenie"
