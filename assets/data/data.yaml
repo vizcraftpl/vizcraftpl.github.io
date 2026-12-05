@@ -45,3 +45,14 @@ photo: "assets/img/avatar.webp"
 business:
   name: "Vizcraft.pl Jacek Jabłonowski"
   ids: "NIP 9542843099 · REGON 522635881"
+
+# Footer: `text` may use {year}; links open in a new tab
+footer:
+  text:
+    en: "© {year} Vizcraft.pl Jacek Jabłonowski"
+    pl: "© {year} Vizcraft.pl Jacek Jabłonowski"
+  links:
+    - label: { en: "GitHub", pl: "GitHub" }
+      url: "https://github.com/vizcraftpl"
+    - label: { en: "Built with the Vizcraft theme", pl: "Zbudowano w motywie Vizcraft" }
+      url: "https://github.com/vizcraftpl/vizcraft-theme"

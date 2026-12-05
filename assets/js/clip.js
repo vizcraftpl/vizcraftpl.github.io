@@ -31,9 +31,10 @@ export function initTailSpace() {
   const update = () => {
     const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
     const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vz-space-6')) || 32;
-    content.style.paddingBottom = `${Math.max(0, innerHeight - top - last.offsetHeight - gap)}px`;
+    content.style.paddingBottom = `${Math.max(0, innerHeight - top - last.offsetHeight - ($('#footer')?.offsetHeight ?? 0) - gap)}px`;
   };
   new ResizeObserver(update).observe(last);
+  new ResizeObserver(update).observe($('#footer'));
   addEventListener('resize', update);
   update();
 }

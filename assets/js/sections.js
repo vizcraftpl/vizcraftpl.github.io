@@ -5,6 +5,7 @@ import { renderCertifications } from './certifications.js';
 import { renderStats } from './stats.js';
 import { renderTimeline } from './timeline.js';
 import { renderPortfolio } from './portfolio.js';
+import { renderFooter } from './footer.js';
 
 export function renderSections(cv) {
   renderStats(cv);
@@ -13,4 +14,5 @@ export function renderSections(cv) {
   renderCertifications(cv);
   renderTimeline(cv);
   renderPortfolio(cv);
+  renderFooter(cv);
 }
