@@ -76,3 +76,14 @@ projects:
     technologies:
       - "Python"
     url: "https://github.com/vizcraftpl/genetic-poyeeb"
+  - name: "D-Sound website"
+    icon: mdi:speaker-wireless
+    description:
+      en: "Placeholder: a short description of the D-Sound website."
+      pl: "Przykład: krótki opis strony D-Sound."
+    technologies:
+      - "HTML"
+      - "CSS"
+      - "JavaScript"
+    url: "https://github.com/vizcraftpl/d-sound"
+    # embed: "https://..."   # add the live site address here to open it inside the portfolio
