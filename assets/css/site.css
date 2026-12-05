@@ -84,6 +84,30 @@ img { display: block; max-width: 100%; }
 }
 .contacts a:hover { border-color: var(--vz-magenta-text); box-shadow: var(--vz-glow-button); }
 
+/* ── Skills ────────────────────────────────────────────────── */
+.skills { gap: var(--vz-space-5); }
+.skills__sub { margin: 0 0 var(--vz-space-3); font: 600 13px/1.3 var(--vz-font-sans); letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--vz-text-muted); }
+.skills__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--vz-space-3); }
+.skills__tags, .skill__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.skill { display: flex; flex-direction: column; gap: var(--vz-space-3); }
+.skill__head { display: flex; align-items: center; gap: var(--vz-space-3); }
+.skill__icon { flex: none; width: 32px; height: 32px; display: inline-flex; align-items: center; justify-content: center; }
+.skill__name { margin: 0; flex: 1; min-width: 0; font-size: 16px; line-height: 1.2; }
+.skill__value { font: 600 13px var(--vz-font-sans); font-variant-numeric: tabular-nums; color: var(--vz-text-muted); }
+/* The meter fills in once the section has scrolled into view */
+.skill .vz-progress__fill { width: var(--level); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.9s var(--vz-ease); }
+.skills.is-in .vz-progress__fill { transform: scaleX(1); }
+@media (prefers-reduced-motion: reduce) { .skill .vz-progress__fill { transition: none; } }
+
+/* The theme's tag text colours are too light on a white page (about 2:1 for cyan, green and amber), so in
+   the light theme they are darkened here. Remove this once the theme repo has darker light-mode tag text. */
+[data-theme="light"] .vz-tag { color: var(--vz-magenta); }
+[data-theme="light"] .vz-tag--cyan { color: color-mix(in srgb, var(--vz-cyan) 55%, black); }
+[data-theme="light"] .vz-tag--green { color: color-mix(in srgb, var(--vz-green) 55%, black); }
+[data-theme="light"] .vz-tag--amber { color: color-mix(in srgb, var(--vz-amber) 55%, black); }
+
 /* ── Language + theme, top right corner ─────────────────────── */
 .brand-pill {
   position: fixed; top: var(--bar-top); left: var(--edge); z-index: 15;
@@ -117,13 +141,13 @@ img { display: block; max-width: 100%; }
   font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -0.01em; color: var(--vz-text); }
 
 /* Sections are panels (theme: .vz-panel + .vz-section-title + .vz-underline); the first one starts level with the sidebar */
-.about { display: flex; flex-direction: column; gap: var(--vz-space-4); }
-.about__head { display: flex; flex-direction: column; gap: var(--vz-space-2); }
+.section { display: flex; flex-direction: column; gap: var(--vz-space-4); }
+.section-head { display: flex; flex-direction: column; gap: var(--vz-space-2); }
 .about__text { margin: 0; font-size: clamp(16px, 1.4vw, 18px); line-height: 1.7; color: var(--vz-text); }
 
 /* Fade the YAML-driven text in once it has loaded */
-.about > *, .profile, .contacts { transition: opacity var(--vz-duration-slow) var(--vz-ease); }
-body:not(.is-ready) .tagline, body:not(.is-ready) .about__text, body:not(.is-ready) .profile, body:not(.is-ready) .contacts { opacity: 0; }
+.section > *, .profile, .contacts { transition: opacity var(--vz-duration-slow) var(--vz-ease); }
+body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head), body:not(.is-ready) .profile, body:not(.is-ready) .contacts { opacity: 0; }
 
 /* ── Top bar and phone profile (phones and tablets only) ──── */
 .topbar, .mprofile, .mstrip { display: none; }
@@ -193,8 +217,8 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .about__text, body:not(.is-rea
   .drawer-open .sidebar { transform: none; }
   .drawer-open { overflow: hidden; }
   .sidebar { overflow-y: auto; scrollbar-width: thin; } /* the drawer may scroll on a very short phone */
-  .about { padding: var(--vz-space-4); }
-  html { scroll-padding-top: 88px; }
+  .section { padding: var(--vz-space-4); }
+  html { scroll-padding-top: 150px; } /* top bar + photo strip */
 }
 @media (max-width: 420px) {
   .topbar .vz-segment button { min-width: 40px; padding: 0 10px; }

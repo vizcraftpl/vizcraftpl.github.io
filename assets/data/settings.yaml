@@ -7,6 +7,9 @@ languages_available:
     flag: circle-flags:pl
 
 section_labels:
+  skills:
+    en: "Skills"
+    pl: "Umiejętności"
   about:
     en: "About"
     pl: "O mnie"

@@ -15,6 +15,7 @@ The site is rebuilt step by step, one visual at a time. Everything on the page c
 | `assets/js/i18n.js` | Language state (remembered between visits) and `t()` |
 | `assets/js/background.js` | The generated polygon background, with `exportPng(width, height)` for downloads |
 | `assets/js/theme.js` | Light / dark theme (remembered; follows the system until picked) |
+| `assets/js/skills.js` | Skills section, built from `skills.yaml` (technical cards, soft skills as tags) |
 | `assets/js/shell.js` | Sidebar, section nav with scroll spy, phone drawer, header |
 | `ats_docx.py` | Old ATS .docx generator, kept as a reference until the CV download step |
 

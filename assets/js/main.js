@@ -3,6 +3,7 @@ import { createBackground } from './background.js';
 import { loadCv } from './data.js';
 import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
+import { renderSkills } from './skills.js';
 import { initTheme } from './theme.js';
 
 window.vzBackground = createBackground(document.getElementById('bg-canvas'));
@@ -12,8 +13,9 @@ initShell();
 
 try {
   const cv = await loadCv();
-  renderShell(cv);
-  onLangChange(() => renderShell(cv));
+  const render = () => { renderSkills(cv); renderShell(cv); }; // sections first: the nav is built from them
+  render();
+  onLangChange(render);
   document.body.classList.add('is-ready');
 } catch (err) {
   console.error('Could not load the CV data:', err);
