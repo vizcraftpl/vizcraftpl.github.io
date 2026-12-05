@@ -30,6 +30,10 @@
       <img class="topbar__logo logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25">
     </a>
     <div class="vz-segment view-switch--phone" data-view-switch role="group" aria-label="View"></div>
+    <div class="cv-actions cv-actions--phone" role="group" aria-label="CV">
+      <button type="button" class="icon-btn" data-action="download_cv"><span class="iconify" data-icon="mdi:download" data-width="20" aria-hidden="true"></span></button>
+      <button type="button" class="icon-btn" data-action="print_cv"><span class="iconify" data-icon="mdi:printer-outline" data-width="20" aria-hidden="true"></span></button>
+    </div>
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
       <span class="iconify theme-toggle__sun" data-icon="mdi:white-balance-sunny" data-width="20" aria-hidden="true"></span>
@@ -40,11 +44,6 @@
       <span class="iconify" data-icon="mdi:menu" data-width="26"></span>
     </button>
   </header>
-  <!-- Phones: once the profile has scrolled away, a small photo + name strip stays under the top bar -->
-  <a href="#about" class="mstrip vz-panel" aria-hidden="true" tabindex="-1">
-    <img src="assets/img/avatar.webp" alt="" width="52" height="52" data-photo>
-    <span data-bind="name"></span>
-  </a>
 
   <div class="scrim" id="scrim" hidden></div>
 
@@ -56,10 +55,10 @@
   <div class="page-controls vz-panel">
     <!-- CV downloads: icon buttons next to the language switch (phones keep the text buttons in the menu) -->
     <div class="cv-actions" role="group" aria-label="CV">
-      <button type="button" class="icon-btn" data-action="download_cv" aria-disabled="true">
+      <button type="button" class="icon-btn" data-action="download_cv">
         <span class="iconify" data-icon="mdi:download" data-width="20" aria-hidden="true"></span>
       </button>
-      <button type="button" class="icon-btn" data-action="print_cv" aria-disabled="true">
+      <button type="button" class="icon-btn" data-action="print_cv">
         <span class="iconify" data-icon="mdi:printer-outline" data-width="20" aria-hidden="true"></span>
       </button>
     </div>
@@ -85,7 +84,7 @@
         <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
       </div>
 
-      <ul class="contacts" id="contact-list"></ul>
+      <ul class="contacts" id="contact-list" data-contact-list></ul>
 
       <nav class="side-nav" aria-labelledby="side-nav-label">
         <span class="visually-hidden" id="side-nav-label" data-label="sections"></span>
@@ -94,14 +93,6 @@
 
       <hr class="sidebar__rule sidebar__rule--actions">
 
-      <div class="sidebar__actions">
-        <button class="vz-btn vz-btn-primary" aria-disabled="true" data-action="download_cv">
-          <span class="iconify" data-icon="mdi:download" data-width="18"></span><span data-label="download_cv"></span>
-        </button>
-        <button class="vz-btn vz-btn-secondary" aria-disabled="true" data-action="print_cv">
-          <span class="iconify" data-icon="mdi:printer-outline" data-width="18"></span><span data-label="print_cv"></span>
-        </button>
-      </div>
 
       <hr class="sidebar__rule">
 
@@ -110,12 +101,13 @@
     </aside>
 
     <main class="content" id="content">
-      <!-- Phones only: the profile sits on the page and shrinks away as you scroll -->
+      <!-- Phones only: the profile sits on the page and scrolls away like any other content -->
       <div class="mprofile" id="mprofile">
         <figure class="portrait portrait--m"><img src="assets/img/avatar.webp" alt="" width="480" height="480" data-photo></figure>
         <p class="mprofile__name" data-bind="name"></p>
         <p class="profile__headline" data-bind="headline"></p>
         <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
+        <ul class="contacts" data-contact-list></ul>
       </div>
       <p class="tagline" id="tagline"></p>
       <div class="stats" id="stats"></div>

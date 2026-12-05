@@ -1,14 +1,12 @@
 // Nothing shows under the top bar: page content is clipped away above the line where the sidebar starts
-// (desktop) or below the top bar / photo strip (phones). The background canvas is unaffected.
+// (desktop) or below the top bar (phones). The background canvas is unaffected.
 import { $ } from './dom.js';
 
 const MOBILE = matchMedia('(max-width: 959px)');
 
 function boundary() {
   if (!MOBILE.matches) return $('#sidebar').getBoundingClientRect().top;
-  const strip = $('.mstrip');
-  const stripShown = strip && getComputedStyle(strip).opacity > 0.5;
-  return Math.max($('#topbar').getBoundingClientRect().bottom + 8, stripShown ? strip.getBoundingClientRect().bottom + 8 : 0);
+  return $('#topbar').getBoundingClientRect().bottom + 8;
 }
 
 export function initTopClip() {

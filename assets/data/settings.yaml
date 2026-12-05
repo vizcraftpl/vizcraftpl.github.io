@@ -97,6 +97,9 @@ section_labels:
   education:
     en: "Education"
     pl: "Wykształcenie"
+  technologies:
+    en: "Technologies"
+    pl: "Technologie"
   projects:
     en: "Projects"
     pl: "Projekty"
