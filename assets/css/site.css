@@ -417,3 +417,11 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 .stat__label { font-size: 14px; color: var(--vz-text-muted); line-height: 1.35; }
 body:not(.is-ready) .stats { opacity: 0; }
 .stats { transition: opacity var(--vz-duration-slow) var(--vz-ease); }
+.stat { --vz-fill: color-mix(in srgb, var(--vz-surface-2-solid) 92%, transparent); border: 1.5px solid var(--vz-border);
+  background: var(--vz-fill); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+/* Same halo as .vz-active (theme), on hover */
+.stat:hover { --vz-fill: var(--vz-surface-2-solid); border-color: transparent;
+  background: linear-gradient(var(--vz-fill), var(--vz-fill)) padding-box,
+    conic-gradient(from var(--vz-angle), var(--vz-magenta-bright), var(--vz-cyan), var(--vz-amber), var(--vz-magenta-bright)) border-box;
+  animation: vz-spin var(--vz-duration-highlight) linear infinite, vz-breathe var(--vz-duration-highlight) ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .stat:hover { animation: none; box-shadow: var(--vz-glow-active-a); } }
