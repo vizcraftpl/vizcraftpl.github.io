@@ -144,6 +144,7 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
   .mstrip img { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
     box-shadow: 0 0 0 2px var(--vz-magenta-bright), 0 0 12px -2px var(--vz-magenta-bright); }
   .mstrip span { flex: 1; text-align: center; }
+  .vz .mstrip { color: var(--vz-text); } /* beat the theme's magenta link colour */
   .is-compact .mstrip { opacity: 1; transform: none; pointer-events: auto; }
 
   /* Phone profile on the page: shrinks and fades as it scrolls away (--c from 0 to 1) */
