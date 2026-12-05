@@ -306,8 +306,10 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 /* ---------- Skills: collapsed to icon, name and bar; details expand in place on hover (mouse devices only) ---------- */
 .skill__more, .skill__more-inner { display: contents; }
 @media (hover: hover) and (pointer: fine) {
-  .skills__grid { column-width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--vz-space-3); align-items: start; }
-  .skills__grid > .skill { margin-bottom: 0; gap: 0; }
+  .skills__grid { column-width: auto; }
+  .skills__grid.is-cols { display: flex; align-items: flex-start; gap: var(--vz-space-3); }
+  .skills__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--vz-space-3); }
+  .skills__grid .skill { margin-bottom: 0; gap: 0; }
   .skill .vz-progress__track { margin-top: var(--vz-space-2); }
   .skill .skill__value { display: none; }
   .skill:hover .skill__value, .skill:focus-within .skill__value { display: inline; }
