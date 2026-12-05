@@ -44,18 +44,21 @@ function renderProfile(cv) {
   business.replaceChildren(t(cv.business?.name), el('br'), t(cv.business?.ids));
 }
 
+// Each button gets its own accent (magenta, cyan, green, amber). On mouse devices it expands on hover
+// to show the value, and its neighbours slide aside.
+const CONTACT_ACCENTS = ['magenta', 'cyan', 'green', 'amber'];
+
 function renderContacts(cv) {
-  const items = Object.entries(cv.contact ?? {})
-    .filter(([key]) => key !== 'location') // location already sits under the photo
-    .map(([key, c]) => {
-      const external = c.href?.startsWith('http');
-      // Round icon buttons; the value shows as a tooltip and is read out by screen readers.
-      const label = `${key}: ${t(c.value)}`;
-      const inner = c.href
-        ? el('a', { href: c.href, target: external ? '_blank' : null, rel: external ? 'noopener' : null, 'aria-label': label, title: t(c.value) }, icon(c.icon ?? 'mdi:link', 20))
-        : el('span', { 'aria-label': label, title: t(c.value) }, icon(c.icon ?? 'mdi:information-outline', 20));
-      return el('li', {}, inner);
-    });
+  const entries = Object.entries(cv.contact ?? {}).filter(([key]) => key !== 'location'); // location already sits under the photo
+  const items = entries.map(([key, c], i) => {
+    const external = c.href?.startsWith('http');
+    const label = `${key}: ${t(c.value)}`;
+    const content = [icon(c.icon ?? (c.href ? 'mdi:link' : 'mdi:information-outline'), 20), el('span', { class: 'contact__label', text: t(c.value) })];
+    const inner = c.href
+      ? el('a', { href: c.href, target: external ? '_blank' : null, rel: external ? 'noopener' : null, 'aria-label': label, title: t(c.value) }, ...content)
+      : el('span', { class: 'contact__static', tabindex: 0, 'aria-label': label, title: t(c.value) }, ...content);
+    return el('li', { class: `contact contact--${CONTACT_ACCENTS[i % CONTACT_ACCENTS.length]}` }, inner);
+  });
   $('#contact-list').replaceChildren(...items);
 }
 

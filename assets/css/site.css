@@ -319,3 +319,30 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .skill:hover .skill__more, .skill:focus-within .skill__more { grid-template-rows: 1fr; }
   .skill:hover .skill__tags, .skill:focus-within .skill__tags { opacity: 1; }
 }
+
+/* ---------- Contact buttons: own colour each, expand on hover (mouse devices); neighbours slide aside ---------- */
+.contacts { flex-wrap: nowrap; }
+.contact { --c: var(--vz-magenta-text); flex: none; }
+.contact--cyan { --c: var(--vz-cyan); }
+.contact--green { --c: var(--vz-green); }
+.contact--amber { --c: var(--vz-amber); }
+[data-theme="light"] .contact--cyan { --c: color-mix(in srgb, var(--vz-cyan) 65%, #000); }
+[data-theme="light"] .contact--green { --c: color-mix(in srgb, var(--vz-green) 65%, #000); }
+[data-theme="light"] .contact--amber { --c: color-mix(in srgb, var(--vz-amber) 65%, #000); }
+[data-theme="light"] .contact--magenta { --c: var(--vz-magenta); }
+.contacts .contact > a, .contacts .contact > span {
+  position: static; width: auto; height: 44px; min-width: 44px; padding: 0 11px; box-sizing: border-box;
+  display: inline-flex; align-items: center; justify-content: flex-start; gap: 0; border-radius: 22px; white-space: nowrap;
+  color: var(--c); border: 1px solid color-mix(in srgb, var(--c) 40%, transparent);
+  background: linear-gradient(color-mix(in srgb, var(--c) 12%, transparent), color-mix(in srgb, var(--c) 12%, transparent)), var(--vz-surface-2-solid);
+  transition: border-color .2s, box-shadow .2s, gap .25s var(--vz-ease);
+}
+.contact__label { max-width: 0; overflow: hidden; opacity: 0; font-size: 13px; font-weight: 600; color: var(--vz-text);
+  transition: max-width .3s var(--vz-ease), opacity .2s; }
+.contacts .contact > a:hover, .contacts .contact > span:hover, .contacts .contact > a:focus-visible, .contacts .contact > span:focus-visible {
+  border-color: var(--c); box-shadow: 0 0 14px color-mix(in srgb, var(--c) 45%, transparent); }
+@media (hover: hover) and (pointer: fine) {
+  .contact > a:hover, .contact > span:hover, .contact > a:focus-visible, .contact > span:focus-visible { gap: 8px; }
+  .contact > a:hover .contact__label, .contact > span:hover .contact__label,
+  .contact > a:focus-visible .contact__label, .contact > span:focus-visible .contact__label { max-width: 170px; opacity: 1; }
+}
