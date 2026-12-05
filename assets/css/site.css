@@ -287,10 +287,9 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 .tl__pos.vz-active { --vz-fill: var(--vz-surface-2-solid); }
 .tl__pos.is-focus::before { background: var(--vz-magenta-bright); border-color: var(--vz-magenta-bright);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--vz-magenta) 30%, transparent), 0 0 12px var(--vz-magenta); }
-.tl__pos summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px;
-  font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--vz-border, rgba(255,255,255,.15)); list-style: none; }
-.tl__pos summary::-webkit-details-marker { display: none; }
-.tl__pos.is-focus summary { border-bottom-color: var(--vz-magenta); }
+.tl__pos-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px;
+  font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--vz-border, rgba(255,255,255,.15)); }
+.tl__pos.is-focus .tl__pos-head { border-bottom-color: var(--vz-magenta); }
 .tl__dates { font-weight: 400; }
 .tl__list { margin: 10px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; line-height: 1.5; }
 .tl__item:not(.is-focus) .tl__head { opacity: .8; }
@@ -438,4 +437,14 @@ body:not(.is-ready) .stats { opacity: 0; }
   .cert__more-inner { display: flex; flex-direction: column; overflow: hidden; min-height: 0; opacity: 0; padding-left: 52px; transition: opacity .2s; }
   .cert:hover .cert__more, .cert:focus-within .cert__more { grid-template-rows: 1fr; }
   .cert:hover .cert__more-inner, .cert:focus-within .cert__more-inner { opacity: 1; padding-top: var(--vz-space-2); }
+}
+
+/* Experience: position + dates always visible, the responsibilities open on hover (mouse devices only) */
+.tl__more, .tl__more-inner { display: contents; }
+@media (hover: hover) and (pointer: fine) {
+  .tl__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s var(--vz-ease); }
+  .tl__more-inner { display: block; overflow: hidden; min-height: 0; opacity: 0; transition: opacity .2s; }
+  .tl__pos:hover .tl__more, .tl__pos:focus-within .tl__more { grid-template-rows: 1fr; }
+  .tl__pos:hover .tl__more-inner, .tl__pos:focus-within .tl__more-inner { opacity: 1; }
+  .tl__pos-head { border-bottom-color: transparent; }
 }

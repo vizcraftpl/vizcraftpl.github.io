@@ -17,14 +17,14 @@ function mark(logo, iconName) {
   return box;
 }
 
-function position(p, open) {
+function position(p) {
   const items = (p.responsibilities ?? []).map((r) => el('li', { text: t(r) }));
-  const summary = el('summary', {},
-    el('span', { class: 'tl__title', text: t(p.job_title) }),
-    el('span', { class: 'tl__dates', text: range(p.start_date, p.end_date) }));
-  const d = el('details', { class: 'tl__pos', 'data-focus-unit': '' }, summary, el('ul', { class: 'tl__list' }, ...items));
-  if (open) d.open = true;
-  return d;
+  // Position + dates always show; the responsibilities open on hover on mouse devices (always on touch)
+  return el('div', { class: 'tl__pos', tabindex: 0, 'data-focus-unit': '' },
+    el('div', { class: 'tl__pos-head' },
+      el('span', { class: 'tl__title', text: t(p.job_title) }),
+      el('span', { class: 'tl__dates', text: range(p.start_date, p.end_date) })),
+    el('div', { class: 'tl__more' }, el('div', { class: 'tl__more-inner' }, el('ul', { class: 'tl__list' }, ...items))));
 }
 
 function job(c) {
@@ -33,7 +33,7 @@ function job(c) {
       el('div', { class: 'tl__who' },
         el('h3', { class: 'tl__org', text: t(c.company) }),
         el('span', { class: 'tl__meta', text: [t(c.location), range(c.start_date, c.end_date)].filter(Boolean).join(' · ') }))),
-    el('div', { class: 'tl__positions' }, ...(c.positions ?? []).map((p) => position(p, true))));
+    el('div', { class: 'tl__positions' }, ...(c.positions ?? []).map(position)));
   if (isCurrent(c.end_date)) li.setAttribute('aria-current', 'true');
   return li;
 }
