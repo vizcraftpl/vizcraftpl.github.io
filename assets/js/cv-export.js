@@ -23,9 +23,18 @@ function buildModel(cv) {
   const summary = t(cv.professional_summary).trim();
   if (summary) sections.push({ title: label('summary', 'Summary'), blocks: [{ type: 'text', text: summary }] });
 
-  const skills = Object.entries(cv.skills ?? {}).map(([key, cat]) => ({
-    type: 'kv', key: t(cat.name) || key, value: (cat.subskills ?? []).map(t).filter(Boolean).join(', '),
-  })).filter((b) => b.value);
+  // Skills: soft skills first, then languages, then the technical ones (same order as the site)
+  const cats = Object.entries(cv.skills ?? {}).map(([key, cat]) => ({
+    soft: cat.type === 'soft',
+    block: { type: 'kv', key: t(cat.name) || key, value: (cat.subskills ?? []).map(t).filter(Boolean).join(', ') },
+  })).filter((c) => c.block.value);
+  const languages = Object.values(cv.languages ?? {})
+    .map((l) => [t(l.name), t(l.proficiency)].filter(Boolean).join(' - ')).filter(Boolean).join(', ');
+  const skills = [
+    ...cats.filter((c) => c.soft).map((c) => c.block),
+    ...(languages ? [{ type: 'kv', key: label('languages', 'Languages'), value: languages }] : []),
+    ...cats.filter((c) => !c.soft).map((c) => c.block),
+  ];
   if (skills.length) sections.push({ title: label('skills', 'Skills'), blocks: skills });
 
   const jobs = (cv.experience ?? []).flatMap((job) => {
@@ -44,14 +53,6 @@ function buildModel(cv) {
   });
   if (jobs.length) sections.push({ title: label('experience', 'Experience'), blocks: jobs });
 
-  const edu = (cv.education ?? []).flatMap((e) => {
-    const blocks = [{ type: 'row', left: t(e.degree), right: String(e.year ?? ''), bold: true }];
-    const sub = [e.institution, e.location].filter(Boolean).join('  |  ');
-    if (sub) blocks.push({ type: 'sub', text: sub });
-    return blocks;
-  });
-  if (edu.length) sections.push({ title: label('education', 'Education'), blocks: edu });
-
   const certs = (cv.certifications ?? []).flatMap((c) => {
     const blocks = [{ type: 'row', left: t(c.name), right: t(c.date), bold: true }];
     if (c.issuer) blocks.push({ type: 'sub', text: c.issuer });
@@ -68,10 +69,15 @@ function buildModel(cv) {
   });
   if (projects.length) sections.push({ title: label('projects', 'Projects'), blocks: projects });
 
-  const langs = Object.values(cv.languages ?? {}).map((l) => ({ type: 'kv', key: t(l.name), value: t(l.proficiency) })).filter((b) => b.key);
-  if (langs.length) sections.push({ title: label('languages', 'Languages'), blocks: langs });
+  const edu = (cv.education ?? []).flatMap((e) => {
+    const blocks = [{ type: 'row', left: t(e.degree), right: String(e.year ?? ''), bold: true }];
+    const sub = [e.institution, e.location].filter(Boolean).join('  |  ');
+    if (sub) blocks.push({ type: 'sub', text: sub });
+    return blocks;
+  });
+  if (edu.length) sections.push({ title: label('education', 'Education'), blocks: edu });
 
-  return { name: t(cv.name), contact: contactParts.join(' | '), sections };
+  return { name: t(cv.name), contact: contactParts.join(' | '), sections, footnote: t(cv.gdpr_clause).trim() };
 }
 
 const fileBase = (cv) => `${t(cv.name).replace(/ł/g, 'l').replace(/Ł/g, 'L').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[^\w]+/g, '_')}_CV_${getLang()}`;
@@ -106,6 +112,7 @@ function documentXml(model) {
       para(run(s.title.toUpperCase()), '<w:pStyle w:val="Heading1"/>'),
       ...s.blocks.map(blockXml),
     ]),
+    model.footnote ? para(run(model.footnote, { i: true, size: 8, color: '595959' }), '<w:spacing w:before="240"/>') : '',
   ].join('');
   return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
 <w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="1080" w:right="1224" w:bottom="1080" w:left="1224" w:header="708" w:footer="708" w:gutter="0"/></w:sectPr></w:body></w:document>`;
@@ -200,8 +207,9 @@ function printHtml(model) {
     p { margin: 0 0 3px; } .sub { font-style: italic; color: #595959; font-size: 10pt; }
     .row { display: flex; justify-content: space-between; gap: 12px; margin-top: 6px; break-after: avoid; }
     .row.strong span { font-weight: 700; font-size: 11pt; } .row i { color: #595959; font-size: 10pt; text-align: right; }
+    .gdpr { margin-top: 16px; font-size: 8pt; font-style: italic; color: #595959; }
     ul { margin: 2px 0 4px; padding-left: 18px; } li { margin-bottom: 2px; }
-  </style></head><body><h1>${esc(model.name)}</h1><div class="contact">${esc(model.contact)}</div>${sections}</body></html>`;
+  </style></head><body><h1>${esc(model.name)}</h1><div class="contact">${esc(model.contact)}</div>${sections}${model.footnote ? `<p class="gdpr">${esc(model.footnote)}</p>` : ''}</body></html>`;
 }
 
 export function printCv(cv) {
