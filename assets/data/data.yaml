@@ -1,16 +1,16 @@
 name:
-  en: "Mats Jacek Jabłonowski"
-  pl: "Mats Jacek Jabłonowski"
+  en: "Jacek Jabłonowski"
+  pl: "Jacek Jabłonowski"
 
 contact:
   phone:
-    value: "+48 451 199 446"
+    value: "+48 514 360 836"
     icon: "mdi:phone"
-    href: "tel:+48451199446"
+    href: "tel:+48514360836"
   email:
-    value: "mats@vizcraft.pl"
+    value: "jacek@vizcraft.pl"
     icon: "mdi:email"
-    href: "mailto:mats@vizcraft.pl"
+    href: "mailto:jacek@vizcraft.pl"
   location:
     value: "Katowice, PL"
     icon: "mdi:map-marker"
@@ -25,20 +25,20 @@ contact:
 
 professional_summary:
   en: >
-    Data-driven professional with 10+ years of experience improving operational performance through analytics, automation, and workforce optimization. Skilled in SQL, Power BI and cloud-based data solutions, with a strong track record of streamlining reporting, reducing manual workload, and enabling smarter decision‑making. Strong background in workforce planning and capacity analytics, combining technical expertise with leadership experience in high-volume contact center environments, driving efficiency, resource optimization, and continuous improvement across teams and processes.
+    I'm an analytics engineer with 10+ years of experience turning operational data into reporting that drives decisions. I design end-to-end Power BI solutions for large retail, IT and automotive clients, from service desk data through semantic models to executive dashboards, and build data pipelines with SQL, Python, Google Cloud and BigQuery. I'm Microsoft DP-600 certified and won the IKEA World Data Games 2024. My background is in workforce management, capacity planning and contact center leadership, with a track record of automating manual reporting and standardizing KPIs across teams. I also build design systems and websites under the Vizcraft brand.
 
   pl: >
-    Ekspert w dziedzinie analizy danych z ponad 10-letnim doświadczeniem w optymalizacji wydajności operacyjnej poprzez analitykę, automatyzację i zarządzanie zasobami ludzkimi. Specjalizuję się w SQL, Power BI oraz rozwiązaniach chmurowych. Posiadam udokumentowane sukcesy w usprawnianiu raportowania, redukcji pracy manualnej i wspieraniu podejmowania trafnych decyzji biznesowych. Wywodzę się z obszaru planowania zasobów (Workforce Management) i analizy wydajności, łącząc kompetencje techniczne z doświadczeniem lidera w środowiskach contact center o dużej skali operacji.
+    Jestem inżynierem analityki z ponad 10-letnim doświadczeniem w przekształcaniu danych operacyjnych w raportowanie, które wspiera podejmowanie decyzji. Projektuję kompleksowe rozwiązania Power BI dla dużych klientów z branży handlu detalicznego, IT i motoryzacji – od danych z systemów service desk, przez modele semantyczne, po dashboardy dla zarządu – oraz buduję potoki danych w SQL, Pythonie, Google Cloud i BigQuery. Mam certyfikat Microsoft DP-600 i wygrałem IKEA World Data Games 2024. Mam solidne doświadczenie w zarządzaniu zasobami pracowniczymi (WFM), planowaniu zdolności operacyjnych i kierowaniu zespołami contact center, z udokumentowanymi sukcesami w automatyzacji ręcznego raportowania i standaryzacji KPI w zespołach. Tworzę też systemy projektowe i strony internetowe pod marką Vizcraft.
 
 # ── Page header (new site) ───────────────────────────────────
 headline:
-  en: "Data · Power BI · Workforce analytics"
-  pl: "Dane · Power BI · Analityka zasobów"
+  en: "Analytics Engineer · Business Intelligence · Workforce Optimization · Design Systems · Web Development · ADHD"
+  pl: "Inżynier Analityki · Business Intelligence · Optymalizacja Zasobów (WFM) · Systemy Projektowe · Tworzenie Stron Internetowych · ADHD"
 
 # One-sentence pitch shown above the About section
 tagline:
-  en: "I turn contact-centre and capacity data into Power BI reports and automated pipelines that hundreds of people use to plan."
-  pl: "Zamieniam dane z contact center i planowania zasobów w raporty Power BI i zautomatyzowane procesy, z których planują setki osób."
+  en: "I turn messy data into dashboards people actually use, design systems into code, and ADHD hyperfocus into shipped projects."
+  pl: "Zamieniam chaotyczne dane w dashboardy, z których ludzie naprawdę korzystają, systemy projektowe w kod, a hiperfokus ADHD w ukończone projekty."
 
 photo: "assets/img/avatar.webp"
 

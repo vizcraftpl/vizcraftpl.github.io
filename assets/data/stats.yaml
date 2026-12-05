@@ -1,22 +1,29 @@
 # Highlight cards above About. Each has a `value` (any text) or a `count` that is worked out from the other
 # YAML files (certifications | languages | projects | experience), plus a `label` {en, pl}.
 # Optional `accent`: magenta, cyan, green or amber colours the number.
-# PLACEHOLDERS: the numbers and labels below are sample values, edit them freely.
 stats:
   - value: "10+"
+    accent: cyan
     label:
-      en: "years in analytics & WFM"
-      pl: "lat w analityce i WFM"
-  - value: "1st"
+      en: "years in analytics & workforce management"
+      pl: "lat w analityce i zarządzaniu zasobami pracowniczymi (WFM)"
+  - value: { en: "1st", pl: "1." }
     accent: magenta
     label:
-      en: "IKEA World Data Games 2024"
-      pl: "IKEA World Data Games 2024"
-  - count: certifications
+      en: "place, IKEA World Data Games 2024"
+      pl: "miejsce, IKEA World Data Games 2024"
+  - value: { en: "100s", pl: "setki" }
+    accent: green
     label:
-      en: "certifications"
-      pl: "certyfikatów"
-  - count: languages
+      en: "of stakeholders using one global Power BI solution"
+      pl: "interesariuszy korzystających z jednego globalnego rozwiązania Power BI"
+  - value: "5 h → 0"
+    accent: amber
     label:
-      en: "languages · PL EN DE"
-      pl: "języki · PL EN DE"
+      en: "weekly manual reporting automated in one quarter"
+      pl: "tygodniowego ręcznego raportowania, zautomatyzowanego w jeden kwartał"
+  - value: "200%+"
+    accent: cyan
+    label:
+      en: "table bookings from La Caravelle ad campaigns"
+      pl: "więcej rezerwacji stolików dzięki kampaniom reklamowym La Caravelle"

@@ -5,6 +5,8 @@ const listeners = new Set();
 let lang = localStorage.getItem(STORAGE_KEY)
   || (navigator.language?.toLowerCase().startsWith('pl') ? 'pl' : 'en');
 
+document.documentElement.lang = lang;   // tag the page with the language it opens in, not only after a switch
+
 export const getLang = () => lang;
 
 export function setLang(code) {

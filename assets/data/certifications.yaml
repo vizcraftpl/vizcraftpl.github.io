@@ -1,7 +1,7 @@
 certifications:
   - name:
       en: "Lean Six Sigma - Yellow Belt"
-      pl: "Lean Six Sigma - Żółty Pas"
+      pl: "Lean Six Sigma – Żółty Pas"
     issuer: "COPC"
     date:
       en: "May 2021"
@@ -9,7 +9,7 @@ certifications:
     icon: "mdi:sigma-lower"
   - name:
       en: "IKEA World Data Games - 1st Place"
-      pl: "IKEA World Data Games - 1. Miejsce"
+      pl: "IKEA World Data Games – 1. miejsce"
     issuer: "IKEA"
     date:
       en: "May 2024"
@@ -17,7 +17,7 @@ certifications:
     icon: "twemoji:1st-place-medal"
   - name:
       en: "SQL - Associate"
-      pl: "SQL - Specjalista"
+      pl: "SQL – Associate"
     issuer: "DataCamp"
     date:
       en: "March 2026"
@@ -26,7 +26,7 @@ certifications:
     url: "https://www.datacamp.com/certificate/SQA0012316309574"
   - name:
       en: "Python - Data Associate"
-      pl: "Python - Specjalista Danych"
+      pl: "Python – Data Associate"
     issuer: "DataCamp"
     date:
       en: "March 2026"
@@ -35,7 +35,7 @@ certifications:
     url: "https://www.datacamp.com/certificate/PDA0014926426913"
   - name:
       en: "DP-600 Fabric - Analytic Engineer Associate"
-      pl: "DP-600 Fabric - Inżynier Analityki"
+      pl: "DP-600 Fabric – Analytic Engineer Associate"
     issuer: "Microsoft"
     date:
       en: "April 2026"

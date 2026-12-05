@@ -5,7 +5,7 @@ skills:
     level: 100
     name:
       en: "Soft skills"
-      pl: "Umiejętności Miękkie"
+      pl: "Umiejętności miękkie"
     subskills:
       - en: "Analytical problem‑solving"
         pl: "Analityczne rozwiązywanie problemów"
@@ -19,8 +19,6 @@ skills:
         pl: "Jasna komunikacja i zarządzanie interesariuszami"
       - en: "Coaching & knowledge sharing"
         pl: "Coaching i dzielenie się wiedzą"
-      - en: "Adaptability & fast learning"
-        pl: "Adaptacyjność i szybkie uczenie się"
   Data:
     type: technical
     icon: fluent-color:data-trending-16
@@ -35,19 +33,14 @@ skills:
         pl: "Inżynieria danych"
       - en: "Forecasting"
         pl: "Prognozowanie"
-
-  Presentations:
-    type: soft
-    icon: fluent-color:presenter-16
-    level: 100
-    name:
-      en: "Presentations"
-      pl: "Prezentacje"
-    subskills:
-      - en: "PowerPoint"
-        pl: "PowerPoint"
-      - en: "Strong presentation skills"
-        pl: "Zaawansowane prezentacje"
+      - en: "Data Modeling"
+        pl: "Modelowanie danych"
+      - en: "Reporting Automation"
+        pl: "Automatyzacja raportowania"
+      - en: "Metabase"
+        pl: "Metabase"
+      - en: "Tableau"
+        pl: "Tableau"
 
   PowerBI:
     type: technical
@@ -65,16 +58,18 @@ skills:
         pl: "M"
       - en: "Visual Design"
         pl: "Projektowanie wizualne"
+      - en: "Semantic Models"
+        pl: "Modele semantyczne"
       - en: "Star/Galaxy Schema"
         pl: "Schemat gwiazdy/galaktyki"
       - en: "DAX"
         pl: "DAX"
       - en: "Field Parameters"
         pl: "Parametry pól"
-      - en: "ALM Toolkit"
-        pl: "ALM Toolkit"
       - en: "TMDL"
         pl: "TMDL"
+      - en: "Microsoft Fabric"
+        pl: "Microsoft Fabric"
 
   SQL:
     type: technical
@@ -84,14 +79,12 @@ skills:
       en: "SQL (Google)"
       pl: "SQL (Google)"
     subskills:
-      - en: "DDL, DML, DCL"
-        pl: "DDL, DML, DCL"
+      - en: "DDL & DML"
+        pl: "DDL i DML"
       - en: "Scripting"
         pl: "Skryptowanie"
       - en: "Window, Navigation & Analytic Functions"
         pl: "Funkcje okna, nawigacji i analityczne"
-      - en: "Exports"
-        pl: "Eksporty"
       - en: "Query Performance & Cost Optimization"
         pl: "Optymalizacja wydajności i kosztów zapytań"
 
@@ -106,9 +99,9 @@ skills:
       - en: "Scripting"
         pl: "Skryptowanie"
       - en: "NumPy & Pandas"
-        pl: "NumPy & Pandas"
-      - en: "ODBC"
-        pl: "ODBC"
+        pl: "NumPy i Pandas"
+      - en: "Web Scraping"
+        pl: "Web scraping"
 
   Excel:
     type: technical
@@ -122,14 +115,10 @@ skills:
         pl: "Formuły"
       - en: "Pivot Tables"
         pl: "Tabele przestawne"
-      - en: "Power Query"
-        pl: "Power Query"
       - en: "Power Pivot"
         pl: "Power Pivot"
       - en: "Charts"
         pl: "Wykresy"
-      - en: "Arrays"
-        pl: "Tablice"
 
   GoogleCloud:
     type: technical
@@ -150,24 +139,66 @@ skills:
       - en: "API / gcloud CLI"
         pl: "API / gcloud CLI"
 
+  BIPlatforms:
+    type: technical
+    icon: logos:sap
+    level: 60
+    name:
+      en: "BI Platform Administration"
+      pl: "Administracja platform BI"
+    subskills:
+      - en: "IBM Planning Analytics (TM1/Cognos)"
+        pl: "IBM Planning Analytics (TM1/Cognos)"
+      - en: "SAP Business Objects"
+        pl: "SAP Business Objects"
+      - en: "SAP Data Services"
+        pl: "SAP Data Services"
+      - en: "Users, permissions & LDAP"
+        pl: "Użytkownicy, uprawnienia i LDAP"
+      - en: "ODBC, Oracle, PostgreSQL & SAP HANA connections"
+        pl: "Połączenia ODBC, Oracle, PostgreSQL i SAP HANA"
+      - en: "Citrix"
+        pl: "Citrix"
+      - en: "SCOM Monitoring"
+        pl: "Monitoring SCOM"
+
   ContactCenter:
     type: technical
     icon: ix:support
     level: 85
     name:
-      en: "Contact Center"
-      pl: "Contact Center"
+      en: "Contact Center & Service Desk"
+      pl: "Contact Center i Service Desk"
     subskills:
       - en: "NICE IEX – Admin"
-        pl: "NICE IEX – Administracja"
+        pl: "NICE IEX – administracja"
       - en: "Verint WFO"
         pl: "Verint WFO"
       - en: "Genesys Cloud"
         pl: "Genesys Cloud"
       - en: "SAP CRM & ERP"
-        pl: "SAP CRM & ERP"
+        pl: "SAP CRM i ERP"
       - en: "MS Dynamics"
         pl: "MS Dynamics"
+      - en: "ServiceNow"
+        pl: "ServiceNow"
+      - en: "SC3"
+        pl: "SC3"
+
+  Design:
+    type: technical
+    icon: fluent-emoji:artist-palette
+    level: 70
+    name:
+      en: "Design"
+      pl: "Projektowanie"
+    subskills:
+      - en: "Design Systems"
+        pl: "Systemy projektowe"
+      - en: "Design Tokens"
+        pl: "Design tokens"
+      - en: "Visual Design"
+        pl: "Projektowanie wizualne"
 
   Web:
     type: technical
@@ -184,25 +215,6 @@ skills:
       - en: "CSS"
         pl: "CSS"
 
-  Docker:
-    type: technical
-    icon: logos:docker-icon
-    level: 65
-    name:
-      en: "Docker"
-      pl: "Docker"
-    subskills:
-      - en: "Compose"
-        pl: "Compose"
-      - en: "Networking"
-        pl: "Sieciowanie"
-      - en: "Swarm"
-        pl: "Swarm"
-      - en: "Volumes"
-        pl: "Wolumeny"
-      - en: "Builds"
-        pl: "Budowanie obrazów"
-
   Other:
     type: technical
     icon: fluent-color:settings-16
@@ -211,9 +223,9 @@ skills:
       en: "Other"
       pl: "Inne"
     subskills:
-      - en: "Windows"
-        pl: "Windows"
       - en: "Linux"
         pl: "Linux"
       - en: "Git"
         pl: "Git"
+      - en: "Docker"
+        pl: "Docker"

@@ -1,37 +1,68 @@
 experience:
   - company:
-      en: "IKEA Retail Services AB"
-      pl: "IKEA Retail Services AB"
+      en: "Red Reply"
+      pl: "Red Reply"
     location:
-      en: "Malmö, Sweden"
-      pl: "Malmö, Szwecja"
-    logo: https://upload.wikimedia.org/wikipedia/commons/c/c5/Ikea_logo.svg
+      en: "Katowice, Poland"
+      pl: "Katowice, Polska"
+    logo: https://replydam.discoveryreplymedia.com/production/10/10/a32eacd2-2a86-2edb-56c3-3fe5cecfc2ed/bf800c12-a1d5-4cf8-80d5-41bc5179adfc.png
     icon:
     start_date: 
-      en: "January 2023"
-      pl: "Styczeń 2023"
+      en: "June 2026"
+      pl: "Czerwiec 2026"
     end_date:
       en: "Present"
       pl: "Obecnie"
     positions:
       - job_title:
-          en: "Global Demand & Capacity Specialist"
-          pl: "Globalny Specjalista ds. Popytu i Pojemności"
+          en: "BI Systems Administrator"
+          pl: "Administrator Systemów BI"
         start_date: 
-          en: "January 2023"
-          pl: "Styczeń 2023"
+          en: "November 2026"
+          pl: "Listopad 2026"
         end_date:
           en: "Present"
           pl: "Obecnie"
         responsibilities:
-          - en: "Served as SME in global customer service forecasting and financial planning, supporting multiple country teams with data‑driven insights and implementing global standard processes."
-            pl: "Pełniłem rolę eksperta (SME) w globalnym prognozowaniu obsługi klienta i planowaniu finansowym, wspierając zespoły krajowe w oparciu o dane i wdrażając globalne procesy standardowe."
-          - en: "Led automation initiatives, transforming recurring 5‑hour weekly tasks into fully automated workflows within the first quarter."
-            pl: "Prowadziłem inicjatywy automatyzacji, przekształcając powtarzalne 5-godzinne zadania tygodniowe w w pełni zautomatyzowane przepływy pracy w ciągu pierwszego kwartału."
-          - en: "Acted as a data champion by developing a widely adopted Power BI solution that delivers contact‑data insights to hundreds of global and local stakeholders for strategic decision‑making."
-            pl: "Działałem jako ambasador danych, rozwijając szeroko stosowane rozwiązanie Power BI dostarczające informacje o danych kontaktowych setkom globalnych i lokalnych interesariuszy na potrzeby strategicznego podejmowania decyzji."
-          - en: "Built strong data engineering capabilities with Google Cloud, BigQuery, and Python to design efficient data pipelines and optimize reporting processes."
-            pl: "Zbudowałem solidne kompetencje inżynierii danych z wykorzystaniem Google Cloud, BigQuery i Pythona, projektując wydajne potoki danych i optymalizując procesy raportowania."
+          - en: "Administer and maintain IBM Planning Analytics (TM1/Cognos), SAP Business Objects, and SAP Data Services platforms."
+            pl: "Administruję i utrzymuję platformy IBM Planning Analytics (TM1/Cognos), SAP Business Objects oraz SAP Data Services."
+          - en: "Independently handle standard L2 operational tasks, diagnose common issues, and escalate complex cases to L3 specialists when needed."
+            pl: "Samodzielnie realizuję standardowe zadania operacyjne L2, diagnozuję typowe problemy i eskaluję bardziej złożone przypadki do specjalistów L3."
+          - en: "Handle Incidents, Requests, and Changes within SC3 processes, documenting actions and collaborating with other technical teams."
+            pl: "Obsługuję incydenty, zgłoszenia i zmiany (Incidents, Requests, Changes) w ramach procesów SC3, dokumentując działania i współpracując z innymi zespołami technicznymi."
+          - en: "Perform maintenance tasks, including patch installation, certificate management, disk space control, and backup verification."
+            pl: "Wykonuję zadania utrzymaniowe: instalację poprawek (patchy), zarządzanie certyfikatami, kontrolę miejsca na dyskach i weryfikację kopii zapasowych."
+          - en: "Troubleshoot integration issues across ODBC, Oracle, PostgreSQL, SAP HANA, and Citrix environments."
+            pl: "Rozwiązuję problemy z integracjami, diagnozując połączenia ODBC, Oracle, PostgreSQL i SAP HANA oraz środowiska Citrix."
+          - en: "Manage BI platform services, user accounts, permissions, LDAP, and application configuration."
+            pl: "Zarządzam usługami platform BI, kontami użytkowników, uprawnieniami, LDAP i konfiguracją aplikacji."
+          - en: "Monitor systems and resolve incidents by analyzing logs, SCOM alerts, and service, performance, and availability issues."
+            pl: "Monitoruję systemy i rozwiązuję incydenty, analizując logi, alerty SCOM oraz problemy z usługami, wydajnością i dostępnością."
+      - job_title:
+          en: "Analytics Engineer"
+          pl: "Inżynier Analityki"
+        start_date: 
+          en: "June 2026"
+          pl: "Czerwiec 2026"
+        end_date:
+          en: "Present"
+          pl: "Obecnie"
+        responsibilities:
+          - en: "Design end‑to‑end Power BI solutions for large automotive clients, transforming service desk system data into scalable semantic models and executive‑ready dashboards."
+            pl: "Projektuję kompleksowe rozwiązania Power BI dla dużych klientów z branży motoryzacyjnej, przekształcając dane z systemów service desk w skalowalne modele semantyczne i dashboardy gotowe dla zarządu."
+          - en: "Develop, maintain, and optimize dashboards and reports in Power BI, Metabase, and Excel to support performance tracking and business reviews."
+            pl: "Tworzę, utrzymuję i optymalizuję dashboardy oraz raporty w Power BI, Metabase i Excelu, wspierając monitorowanie wyników i przeglądy biznesowe."
+          - en: "Standardize KPIs, metrics, and reporting frameworks to improve consistency and data quality across teams and clients."
+            pl: "Standaryzuję KPI, metryki i ramy raportowania, poprawiając spójność i jakość danych w zespołach i u klientów."
+          - en: "Identify inefficiencies in reporting processes, propose improvements, and automate manual reporting tasks to reduce repetitive work."
+            pl: "Wskazuję nieefektywności w procesach raportowania, proponuję usprawnienia i automatyzuję ręczne zadania raportowe, ograniczając pracę powtarzalną."
+          - en: "Analyze operational KPIs such as SLA, backlog, productivity, and quality to uncover trends, risks, and improvement opportunities."
+            pl: "Analizuję operacyjne KPI, takie jak SLA, backlog, produktywność i jakość, wychwytując trendy, ryzyka i możliwości usprawnień."
+          - en: "Translate complex data into clear insights and recommendations, delivering executive summaries and performance analyses for management."
+            pl: "Przekładam złożone dane na czytelne wnioski i rekomendacje, przygotowując podsumowania dla zarządu oraz analizy wyników."
+          - en: "Partner with stakeholders to define reporting requirements and provide ad hoc analyses to support business decisions."
+            pl: "Współpracuję z interesariuszami przy ustalaniu wymagań raportowych i realizuję analizy ad hoc wspierające decyzje biznesowe."
+          
   - company:
       en: "La Caravelle"
       pl: "La Caravelle"
@@ -57,13 +88,46 @@ experience:
           en: "Present"
           pl: "Obecnie"
         responsibilities:
-          - en: "Created and maintained the restaurant's website (lacaravelle.se), ensuring a modern, user‑friendly online presence."
-            pl: "Stworzyłem i utrzymywałem stronę internetową restauracji (lacaravelle.se), zapewniając nowoczesną i przyjazną dla użytkownika obecność online."
-          - en: "Managed social media channels (Facebook & Instagram), developing engaging content and maintaining consistent brand communication."
-            pl: "Zarządzałem kanałami mediów społecznościowych (Facebook i Instagram), tworząc angażujące treści i utrzymując spójną komunikację marki."
-          - en: "Ran successful advertising campaigns that generated a 200%+ increase in table bookings, driving significant growth in customer engagement and revenue."
-            pl: "Prowadziłem skuteczne kampanie reklamowe, które wygenerowały ponad 200% wzrost rezerwacji stolików, znacząco zwiększając zaangażowanie klientów i przychody."
+          - en: "Create and maintain the restaurant's website (lacaravelle.se), ensuring a modern, user‑friendly online presence."
+            pl: "Tworzę i utrzymuję stronę internetową restauracji (lacaravelle.se), zapewniając jej nowoczesną, przyjazną użytkownikom obecność w sieci."
+          - en: "Manage social media channels (Facebook & Instagram), developing engaging content and maintaining consistent brand communication."
+            pl: "Zarządzam kanałami w mediach społecznościowych (Facebook i Instagram), tworząc angażujące treści i dbając o spójną komunikację marki."
+          - en: "Run successful advertising campaigns that generated a 200%+ increase in table bookings, driving significant growth in customer engagement and revenue."
+            pl: "Prowadzę skuteczne kampanie reklamowe, które zwiększyły liczbę rezerwacji stolików o ponad 200%, znacząco podnosząc zaangażowanie klientów i przychody."
 
+  - company:
+      en: "IKEA Retail Services AB"
+      pl: "IKEA Retail Services AB"
+    location:
+      en: "Malmö, Sweden"
+      pl: "Malmö, Szwecja"
+    logo: https://upload.wikimedia.org/wikipedia/commons/c/c5/Ikea_logo.svg
+    icon:
+    start_date: 
+      en: "January 2023"
+      pl: "Styczeń 2023"
+    end_date:
+      en: "May 2026"
+      pl: "Maj 2026"
+    positions:
+      - job_title:
+          en: "Global Demand & Capacity Specialist"
+          pl: "Globalny Specjalista ds. Popytu i Zdolności Operacyjnych"
+        start_date: 
+          en: "January 2023"
+          pl: "Styczeń 2023"
+        end_date:
+          en: "May 2026"
+          pl: "Maj 2026"
+        responsibilities:
+          - en: "Served as SME in global customer service forecasting and financial planning, supporting multiple country teams with data‑driven insights and implementing global standard processes."
+            pl: "Pełniłem rolę eksperta merytorycznego (SME) w globalnym prognozowaniu obsługi klienta i planowaniu finansowym, wspierając zespoły wielu krajów analizami opartymi na danych i wdrażając globalne standardy procesów."
+          - en: "Led automation initiatives, transforming recurring 5‑hour weekly tasks into fully automated workflows within the first quarter."
+            pl: "Prowadziłem inicjatywy automatyzacji, zamieniając powtarzalne, pięciogodzinne zadania tygodniowe w w pełni zautomatyzowane przepływy pracy w ciągu pierwszego kwartału."
+          - en: "Acted as a data champion by developing a widely adopted Power BI solution that delivers contact‑data insights to hundreds of global and local stakeholders for strategic decision‑making."
+            pl: "Byłem ambasadorem danych: stworzyłem szeroko stosowane rozwiązanie Power BI, które dostarcza wiedzę o danych kontaktowych setkom globalnych i lokalnych interesariuszy na potrzeby decyzji strategicznych."
+          - en: "Built strong data engineering capabilities with Google Cloud, BigQuery, and Python to design efficient data pipelines and optimize reporting processes."
+            pl: "Rozwinąłem kompetencje inżynierii danych w Google Cloud, BigQuery i Pythonie, projektując wydajne potoki danych i optymalizując procesy raportowania."
   - company:
       en: "Self‑Employed"
       pl: "Działalność Własna"
@@ -90,13 +154,13 @@ experience:
           pl: "Grudzień 2022"
         responsibilities:
           - en: "Implemented workforce management processes and built contact center performance reporting for a major German retail organization."
-            pl: "Wdrożyłem procesy zarządzania zasobami ludzkimi i zbudowałem raportowanie wyników contact center dla dużej niemieckiej organizacji detalicznej."
+            pl: "Wdrożyłem procesy zarządzania zasobami pracowniczymi (WFM) i zbudowałem raportowanie wyników contact center dla dużej niemieckiej organizacji handlu detalicznego."
           - en: "Performed transaction‑level analysis with SQL to surface operational insights."
-            pl: "Przeprowadzałem analizy na poziomie transakcji z użyciem SQL, wydobywając operacyjne wnioski."
+            pl: "Przeprowadzałem analizy na poziomie transakcji w SQL, wydobywając wnioski operacyjne."
           - en: "Migrated multiple reporting solutions from Tableau to Power BI, improving usability and standardizing analytics."
-            pl: "Migrowałem wiele rozwiązań raportowych z Tableau do Power BI, poprawiając użyteczność i standaryzując analitykę."
+            pl: "Zmigrowałem wiele rozwiązań raportowych z Tableau do Power BI, poprawiając użyteczność i ujednolicając analitykę."
           - en: "Supported evaluation of new contact center platforms to enhance efficiency and scalability."
-            pl: "Wspierałem ocenę nowych platform contact center w celu poprawy wydajności i skalowalności."
+            pl: "Wspierałem ocenę nowych platform contact center pod kątem wydajności i skalowalności."
 
   - company:
       en: "Teleperformance"
@@ -124,23 +188,23 @@ experience:
           pl: "Sierpień 2021"
         responsibilities:
           - en: "Designed, developed, and maintained performance, capacity, and quality reporting for three multichannel customer and technical support operations."
-            pl: "Projektowałem, rozwijałem i utrzymywałem raportowanie wyników, pojemności i jakości dla trzech wielokanałowych operacji wsparcia klienta i technicznego."
+            pl: "Projektowałem, rozwijałem i utrzymywałem raportowanie wyników, zdolności operacyjnych i jakości dla trzech wielokanałowych operacji obsługi klienta i wsparcia technicznego."
           - en: "Led short‑ and long‑term capacity planning and managed local administration of NICE IEX WFM."
-            pl: "Prowadziłem krótko- i długoterminowe planowanie pojemności oraz zarządzałem lokalną administracją systemu NICE IEX WFM."
+            pl: "Prowadziłem krótko- i długoterminowe planowanie zdolności operacyjnych oraz lokalną administrację systemu NICE IEX WFM."
           - en: "Supported financial planning and pricing processes, ensuring accurate, data‑driven decision‑making."
-            pl: "Wspierałem procesy planowania finansowego i wyceny, zapewniając dokładne podejmowanie decyzji oparte na danych."
+            pl: "Wspierałem procesy planowania finansowego i wyceny, zapewniając trafne decyzje oparte na danych."
           - en: "Acted as stand‑in Operations Manager, contributing to strategic oversight and team leadership."
-            pl: "Pełniłem funkcję zastępczego Menedżera Operacyjnego, uczestnicząc w nadzorze strategicznym i przywództwie zespołu."
+            pl: "Zastępowałem Menedżera Operacyjnego, uczestnicząc w nadzorze strategicznym i kierowaniu zespołem."
           - en: "Participated in site‑level management decisions as a member of the leadership team."
             pl: "Uczestniczyłem w decyzjach zarządczych na poziomie oddziału jako członek zespołu kierowniczego."
           - en: "Early Power BI adopter, delivering advanced visualizations and mentoring colleagues to drive cross‑team adoption and build their first Power BI solutions."
-            pl: "Wczesny użytkownik Power BI – dostarczałem zaawansowane wizualizacje i mentoryzowałem współpracowników, wspierając adopcję narzędzia i budowę ich pierwszych rozwiązań Power BI."
+            pl: "Jeden z pierwszych użytkowników Power BI: dostarczałem zaawansowane wizualizacje i mentorowałem współpracowników, wspierając adopcję narzędzia w zespołach i budowę ich pierwszych rozwiązań w Power BI."
           - en: "Supported implementation of country‑level and global reporting standards to improve consistency and data quality."
-            pl: "Wspierałem wdrożenie krajowych i globalnych standardów raportowania w celu poprawy spójności i jakości danych."
+            pl: "Wspierałem wdrożenie krajowych i globalnych standardów raportowania, poprawiając spójność i jakość danych."
 
       - job_title:
           en: "Workforce Analyst"
-          pl: "Analityk ds. Zasobów Ludzkich"
+          pl: "Analityk Zasobów Pracowniczych (WFM)"
         start_date: 
           en: "September 2017"
           pl: "Wrzesień 2017"
@@ -149,15 +213,15 @@ experience:
           pl: "Październik 2019"
         responsibilities:
           - en: "Supported multi‑language technical support operations for global brands (50–200 FTE)."
-            pl: "Wspierałem wielojęzyczne operacje wsparcia technicznego dla globalnych marek (50–200 etatów)."
+            pl: "Wspierałem wielojęzyczne operacje wsparcia technicznego dla globalnych marek (50–200 FTE)."
           - en: "Monitored and analyzed real‑time KPIs, adjusting schedules and resources to meet operational needs and emerging trends."
-            pl: "Monitorowałem i analizowałem KPI w czasie rzeczywistym, dostosowując harmonogramy i zasoby do potrzeb operacyjnych i pojawiających się trendów."
+            pl: "Monitorowałem i analizowałem KPI w czasie rzeczywistym, dostosowując grafiki i zasoby do potrzeb operacyjnych i pojawiających się trendów."
           - en: "Conducted short‑ and long‑term forecasting, workforce planning, and reporting to inform recruitment, training, and financial decisions."
-            pl: "Prowadziłem krótko- i długoterminowe prognozowanie, planowanie zasobów i raportowanie wspierające decyzje rekrutacyjne, szkoleniowe i finansowe."
+            pl: "Prowadziłem prognozowanie krótko- i długoterminowe, planowanie zasobów i raportowanie wspierające decyzje rekrutacyjne, szkoleniowe i finansowe."
           - en: "Collaborated with clients, operations, HR, and site management to optimize workforce efficiency and service delivery."
-            pl: "Współpracowałem z klientami, operacjami, HR i zarządem oddziału w celu optymalizacji efektywności zasobów i świadczenia usług."
+            pl: "Współpracowałem z klientami, działem operacji, HR i kierownictwem oddziału, optymalizując wydajność zasobów i jakość świadczonych usług."
           - en: "Built Excel‑based reporting and automations to streamline processes and improve performance."
-            pl: "Budowałem raportowanie i automatyzacje oparte na Excelu, usprawniając procesy i poprawiając wyniki."
+            pl: "Budowałem raportowanie i automatyzacje w Excelu, usprawniając procesy i poprawiając wyniki."
 
       - job_title:
           en: "Team Manager"
@@ -172,13 +236,13 @@ experience:
           pl: "Sierpień 2017"
         responsibilities:
           - en: "Led a team managing bulk processing and order‑cleanup activities in SAP CRM across the EMEA region."
-            pl: "Kierowałem zespołem zarządzającym masowym przetwarzaniem i porządkowaniem zamówień w SAP CRM w regionie EMEA."
+            pl: "Kierowałem zespołem odpowiedzialnym za masowe przetwarzanie i porządkowanie zamówień w SAP CRM w regionie EMEA."
           - en: "Optimized workflows, ensured high data accuracy, and improved back‑office processing quality."
-            pl: "Optymalizowałem przepływy pracy, zapewniałem wysoką dokładność danych i poprawiałem jakość przetwarzania back-office."
+            pl: "Optymalizowałem przepływy pracy, dbałem o wysoką dokładność danych i poprawiałem jakość przetwarzania w back-office."
           - en: "Drove business process automation to reduce repetitive work and enhance productivity."
-            pl: "Wdrażałem automatyzację procesów biznesowych w celu redukcji powtarzalnej pracy i zwiększenia produktywności."
+            pl: "Napędzałem automatyzację procesów biznesowych, ograniczając pracę powtarzalną i zwiększając produktywność."
           - en: "Provided strategic guidance and fostered cross‑team collaboration for seamless large‑scale operations."
-            pl: "Zapewniałem strategiczne wskazówki i wspierałem współpracę między zespołami na potrzeby sprawnych operacji na dużą skalę."
+            pl: "Zapewniałem strategiczne wsparcie i wspierałem współpracę między zespołami, umożliwiając sprawne operacje na dużą skalę."
 
       - job_title:
           en: "Claims Case Manager"
@@ -193,15 +257,15 @@ experience:
           pl: "Grudzień 2016"
         responsibilities:
           - en: "Handled the most complex customer escalations nationwide, including technical product issues, safety incidents, and service‑related damages."
-            pl: "Obsługiwałem najbardziej złożone eskalacje klientów w całym kraju, w tym problemy techniczne z produktami, incydenty bezpieczeństwa i szkody związane z usługami."
+            pl: "Obsługiwałem najbardziej złożone eskalacje klientów w skali kraju, w tym problemy techniczne z produktami, incydenty bezpieczeństwa i szkody związane z usługami."
           - en: "Led an emergency response effort during a critical system outage, coordinating cross‑functional teams to restore broken service orders in the CRM and prevent multi‑million‑euro losses."
-            pl: "Kierowałem działaniami awaryjnymi podczas krytycznej awarii systemu, koordynując zespoły wielofunkcyjne w celu przywrócenia uszkodzonych zleceń serwisowych w CRM i zapobieżenia stratom rzędu milionów euro."
+            pl: "Kierowałem działaniami awaryjnymi podczas krytycznej awarii systemu, koordynując zespoły międzyfunkcyjne w celu przywrócenia uszkodzonych zleceń serwisowych w CRM i zapobieżenia stratom rzędu milionów euro."
           - en: "Served as a primary contact for major resellers, the Service Delivery team, and the national complaints coordinator, ensuring clear stakeholder communication."
-            pl: "Byłem głównym kontaktem dla dużych resellerów, zespołu Service Delivery i krajowego koordynatora reklamacji, zapewniając jasną komunikację z interesariuszami."
+            pl: "Byłem głównym punktem kontaktu dla dużych resellerów, zespołu Service Delivery i krajowego koordynatora reklamacji, zapewniając przejrzystą komunikację z interesariuszami."
           - en: "Made effective decisions under pressure and managed difficult conversations with professionalism and empathy."
-            pl: "Podejmowałem skuteczne decyzje pod presją i prowadziłem trudne rozmowy z profesjonalizmem i empatią."
+            pl: "Podejmowałem skuteczne decyzje pod presją i prowadziłem trudne rozmowy profesjonalnie i z empatią."
           - en: "One of only two specialists managing escalated cases across the country, ensuring fast resolution and high service quality."
-            pl: "Jeden z zaledwie dwóch specjalistów zarządzających eskalowanymi sprawami w całym kraju, zapewniający szybkie rozwiązania i wysoką jakość usług."
+            pl: "Jeden z zaledwie dwóch specjalistów w kraju zajmujących się eskalowanymi sprawami, zapewniający szybkie rozwiązania i wysoką jakość obsługi."
 
       - job_title:
           en: "Quality Assurance Specialist"
@@ -214,17 +278,17 @@ experience:
           pl: "Maj 2016"
         responsibilities:
           - en: "Evaluated and monitored customer support quality across voice, email, and chat channels, delivering targeted coaching for performance outliers."
-            pl: "Oceniałem i monitorowałem jakość wsparcia klienta w kanałach głosowych, e-mailowych i czatowych, zapewniając ukierunkowany coaching dla pracowników z odchyleniami wyników."
+            pl: "Oceniałem i monitorowałem jakość obsługi klienta w kanałach głosowych, e-mailowych i czatowych, prowadząc ukierunkowany coaching dla osób o odstających wynikach."
           - en: "Analyzed customer satisfaction survey data to identify improvement opportunities and recommend process enhancements."
-            pl: "Analizowałem dane z ankiet satysfakcji klientów w celu identyfikacji możliwości poprawy i rekomendowania usprawnień procesów."
+            pl: "Analizowałem dane z ankiet satysfakcji klientów, aby wskazywać obszary do poprawy i rekomendować usprawnienia procesów."
           - en: "Standardized and rewrote scripts and response templates to improve clarity, consistency, and customer communication quality."
-            pl: "Standaryzowałem i przepisywałem skrypty oraz szablony odpowiedzi w celu poprawy jasności, spójności i jakości komunikacji z klientem."
+            pl: "Ujednoliciłem i przepisałem skrypty oraz szablony odpowiedzi, poprawiając ich przejrzystość, spójność i jakość komunikacji z klientem."
           - en: "Co‑led a CX improvement initiative that increased satisfaction from 60% to 80%, later adopted as a global best practice."
-            pl: "Współprowadziłem inicjatywę poprawy CX, która zwiększyła satysfakcję z 60% do 80%, później przyjętą jako globalna najlepsza praktyka."
+            pl: "Współprowadziłem inicjatywę poprawy CX, która podniosła satysfakcję z 60% do 80% i została później przyjęta jako globalna dobra praktyka."
 
       - job_title:
           en: "Backoffice Technical Support Admin"
-          pl: "Administrator Technicznego Wsparcia Back-Office"
+          pl: "Administrator Wsparcia Technicznego Back-Office"
         start_date: 
           en: "October 2015"
           pl: "Październik 2015"
@@ -235,4 +299,4 @@ experience:
           - en: "Provided technical support via voice, email, and chat, troubleshooting hardware and software issues across diverse customer environments."
             pl: "Zapewniałem wsparcie techniczne przez telefon, e-mail i czat, rozwiązując problemy sprzętowe i programowe w różnorodnych środowiskach klientów."
           - en: "Managed bulk order processing, validated warranty exceptions, and coordinated email task assignments to streamline workflow and improve operational efficiency."
-            pl: "Zarządzałem masowym przetwarzaniem zamówień, weryfikowałem wyjątki gwarancyjne i koordynowałem przydzielanie zadań e-mailowych w celu usprawnienia przepływu pracy i poprawy efektywności operacyjnej."
+            pl: "Zarządzałem masowym przetwarzaniem zamówień, weryfikowałem wyjątki gwarancyjne i koordynowałem przydział zadań e-mailowych, usprawniając przepływ pracy i efektywność operacyjną."

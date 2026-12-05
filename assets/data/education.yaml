@@ -1,7 +1,7 @@
 education:
   - degree:
       en: "High School Diploma"
-      pl: "Wykształcenie Średnie"
+      pl: "Wykształcenie średnie"
     institution: "Liceum Ogólnokształcące im. Stefana Żeromskiego w Iławie"
     year: "2014"
     icon: "mdi:school-outline"

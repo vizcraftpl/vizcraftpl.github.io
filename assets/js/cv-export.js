@@ -60,7 +60,7 @@ function buildModel(cv) {
   });
   if (certs.length) sections.push({ title: label('certifications', 'Awards & Certifications'), blocks: certs });
 
-  const projects = (cv.projects ?? []).flatMap((p) => {
+  const projects = (cv.projects ?? []).filter((p) => p.ats !== false).flatMap((p) => {
     const blocks = [{ type: 'row', left: p.name, right: p.url ?? '', bold: true }];
     const d = t(p.description).trim();
     if (d) blocks.push({ type: 'text', text: d });

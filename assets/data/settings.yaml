@@ -15,10 +15,10 @@ section_labels:
     pl: "Portfolio"
   sample_show:
     en: "Live sample"
-    pl: "Pokaż próbkę"
+    pl: "Podgląd na żywo"
   sample_hide:
     en: "Hide sample"
-    pl: "Ukryj próbkę"
+    pl: "Ukryj podgląd"
   embed_open:
     en: "Open here"
     pl: "Otwórz tutaj"
@@ -57,16 +57,16 @@ section_labels:
     pl: "Menu"
   download_cv:
     en: "Download ATS CV"
-    pl: "Pobierz CV (ATS)"
+    pl: "Pobierz CV zgodne z ATS"
   print_cv:
     en: "Print / PDF"
     pl: "Drukuj / PDF"
   light_mode:
     en: "Switch to light mode"
-    pl: "Włącz tryb jasny"
+    pl: "Przełącz na jasny motyw"
   dark_mode:
     en: "Switch to dark mode"
-    pl: "Włącz tryb ciemny"
+    pl: "Przełącz na ciemny motyw"
   coming_soon:
     en: "Coming soon"
     pl: "Wkrótce"
@@ -81,16 +81,16 @@ section_labels:
     pl: "Techniczne"
   skills_soft:
     en: "Soft Skills"
-    pl: "Umiejętności Miękkie"
+    pl: "Umiejętności miękkie"
   languages:
     en: "Languages"
     pl: "Języki"
   certifications:
     en: "Awards & Certifications"
-    pl: "Nagrody & Certyfikaty"
+    pl: "Nagrody i certyfikaty"
   career:
     en: "Experience & Education"
-    pl: "Doświadczenie i Wykształcenie"
+    pl: "Doświadczenie i wykształcenie"
   experience:
     en: "Experience"
     pl: "Doświadczenie"
