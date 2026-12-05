@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="Vizcraft">
+  <title>Vizcraft</title>
+  <rect width="512" height="512" rx="112" fill="#0D1117"/>
+  <g transform="translate(97 97) scale(3.18)">
+    <rect x="2.5" y="0" width="11" height="16" rx="2.5" fill="#E91E8C"/>
+    <rect x="16.5" y="0" width="11" height="44" rx="2.5" fill="#E91E8C"/>
+    <rect x="30.5" y="28" width="11" height="44" rx="2.5" fill="#AD1457"/>
+    <rect x="44.5" y="56" width="11" height="44" rx="2.5" fill="#D29922"/>
+    <rect x="58.5" y="28" width="11" height="44" rx="2.5" fill="#0097A7"/>
+    <rect x="72.5" y="0" width="11" height="44" rx="2.5" fill="#00BCD4"/>
+    <rect x="86.5" y="0" width="11" height="16" rx="2.5" fill="#00BCD4"/>
+  </g>
+</svg>

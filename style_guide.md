@@ -53,3 +53,14 @@
 
 
 
+
+# Logo — Bar V
+> A V built from seven chart columns: magenta falls, amber hits the bottom, cyan climbs back.
+> Files live in `assets/logo/`. The wordmark is Space Grotesk Bold, outlined to paths (no font needed).
+> - vizcraft-logo-dark.svg:      horizontal logo for dark backgrounds (light wordmark, cyan .pl)
+> - vizcraft-logo-light.svg:     horizontal logo for light backgrounds (darker accent shades)
+> - vizcraft-mark.svg:           mark only, dark backgrounds
+> - vizcraft-mark-on-light.svg:  mark only, light backgrounds
+> - vizcraft-icon.svg:           app icon / favicon (mark on a #0d1117 rounded square)
+> - favicon-32.png, apple-touch-icon.png: PNG fallbacks of the icon
+> Mark colours, left to right (dark bg): accent-light, accent-light, accent, accent-4, accent-2-dark, accent-2, accent-2.
