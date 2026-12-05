@@ -134,15 +134,16 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
 
   /* Small photo + name strip, fixed under the top bar; slides in once the profile has scrolled away */
   .mstrip {
-    position: fixed; top: calc(var(--vz-space-2) + 60px + var(--vz-space-2)); left: var(--vz-space-4); z-index: 9;
-    display: inline-flex; align-items: center; gap: var(--vz-space-2);
-    padding: var(--vz-space-1) var(--vz-space-4) var(--vz-space-1) var(--vz-space-1); border-radius: var(--vz-radius-pill);
-    color: var(--vz-text); text-decoration: none; font: 700 15px/1.1 var(--vz-font-display);
+    position: fixed; top: calc(var(--vz-space-2) + 60px + var(--vz-space-2)); left: var(--vz-space-4); right: var(--vz-space-4); z-index: 9;
+    display: flex; align-items: center; gap: var(--vz-space-3);
+    padding: var(--vz-space-1) var(--vz-space-5) var(--vz-space-1) var(--vz-space-1); border-radius: var(--vz-radius-pill);
+    color: var(--vz-text); text-decoration: none; font: 700 18px/1.1 var(--vz-font-display);
     opacity: 0; transform: translateY(-8px); pointer-events: none;
     transition: opacity var(--vz-duration-slow) var(--vz-ease), transform var(--vz-duration-slow) var(--vz-ease);
   }
-  .mstrip img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+  .mstrip img { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
     box-shadow: 0 0 0 2px var(--vz-magenta-bright), 0 0 12px -2px var(--vz-magenta-bright); }
+  .mstrip span { flex: 1; text-align: center; }
   .is-compact .mstrip { opacity: 1; transform: none; pointer-events: auto; }
 
   /* Phone profile on the page: shrinks and fades as it scrolls away (--c from 0 to 1) */
