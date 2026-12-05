@@ -7,6 +7,69 @@ languages_available:
     flag: circle-flags:pl
 
 section_labels:
+  resume:
+    en: "Resume"
+    pl: "CV"
+  portfolio:
+    en: "Portfolio"
+    pl: "Portfolio"
+  sample_show:
+    en: "Live sample"
+    pl: "Pokaż próbkę"
+  sample_hide:
+    en: "Hide sample"
+    pl: "Ukryj próbkę"
+  embed_open:
+    en: "Open here"
+    pl: "Otwórz tutaj"
+  embed_live:
+    en: "Live"
+    pl: "Na żywo"
+  shots_show:
+    en: "Screenshots"
+    pl: "Zrzuty ekranu"
+  shots_empty:
+    en: "Screenshots coming soon."
+    pl: "Zrzuty ekranu wkrótce."
+  embed_close:
+    en: "Close"
+    pl: "Zamknij"
+  embed_tab:
+    en: "Open in new tab"
+    pl: "Otwórz w nowej karcie"
+  open_link:
+    en: "Open"
+    pl: "Otwórz"
+  view_code:
+    en: "View code"
+    pl: "Zobacz kod"
+  skills:
+    en: "Skills"
+    pl: "Umiejętności"
+  about:
+    en: "About"
+    pl: "O mnie"
+  sections:
+    en: "Sections"
+    pl: "Sekcje"
+  menu:
+    en: "Menu"
+    pl: "Menu"
+  download_cv:
+    en: "Download ATS CV"
+    pl: "Pobierz CV (ATS)"
+  print_cv:
+    en: "Print / PDF"
+    pl: "Drukuj / PDF"
+  light_mode:
+    en: "Switch to light mode"
+    pl: "Włącz tryb jasny"
+  dark_mode:
+    en: "Switch to dark mode"
+    pl: "Włącz tryb ciemny"
+  coming_soon:
+    en: "Coming soon"
+    pl: "Wkrótce"
   contact:
     en: "Contact"
     pl: "Kontakt"
@@ -25,6 +88,9 @@ section_labels:
   certifications:
     en: "Awards & Certifications"
     pl: "Nagrody & Certyfikaty"
+  career:
+    en: "Experience & Education"
+    pl: "Doświadczenie i Wykształcenie"
   experience:
     en: "Experience"
     pl: "Doświadczenie"
@@ -38,6 +104,7 @@ section_labels:
 
 data_files:
   - data.yaml
+  - stats.yaml
   - experience.yaml
   - education.yaml
   - skills.yaml

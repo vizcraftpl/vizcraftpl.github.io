@@ -1,0 +1,22 @@
+# Highlight cards above About. Each has a `value` (any text) or a `count` that is worked out from the other
+# YAML files (certifications | languages | projects | experience), plus a `label` {en, pl}.
+# Optional `accent`: magenta, cyan, green or amber colours the number.
+# PLACEHOLDERS: the numbers and labels below are sample values, edit them freely.
+stats:
+  - value: "10+"
+    label:
+      en: "years in analytics & WFM"
+      pl: "lat w analityce i WFM"
+  - value: "1st"
+    accent: magenta
+    label:
+      en: "IKEA World Data Games 2024"
+      pl: "IKEA World Data Games 2024"
+  - count: certifications
+    label:
+      en: "certifications"
+      pl: "certyfikatów"
+  - count: languages
+    label:
+      en: "languages · PL EN DE"
+      pl: "języki · PL EN DE"

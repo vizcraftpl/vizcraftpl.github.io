@@ -1,3 +1,11 @@
+# Projects shown in the Portfolio section. Fields:
+#   name, icon (iconify name), description {en, pl}, technologies [..]
+#   url    - external link (opens in a new tab; GitHub links read "View code")
+#   embed  - something to show live below the cards in an iframe: a file in this repo
+#            (e.g. assets/projects/my-tool.html) or any https link
+#   links  - several buttons: [{ label: {en, pl}, url, icon? }]
+#   screenshots - list of images (files in this repo or https links); adds a "Screenshots" button that opens a gallery below
+#   embed_height - optional starting height in px (a file that reports its own height resizes itself)
 projects:
   - name: "Ticket Handling Performance Dashboard"
     icon: logos:microsoft-power-bi
@@ -8,6 +16,8 @@ projects:
       - "Power BI"
       - "Microsoft Fabric"
     url: "https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"
+    embed: "https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"
+    embed_height: 560
   - name: "YAML Resume Website"
     icon: pepicons-pop:cv
     description:
@@ -21,3 +31,75 @@ projects:
       - "Claude"
     url: "https://github.com/vizcraftpl/vizcraftpl.github.io"
  
+  - name: "Background Studio"
+    icon: mdi:vector-polygon
+    description:
+      en: "The polygon background of this site, live: regenerate it and download it as a wallpaper in common screen sizes."
+      pl: "Wielokątne tło tej strony na żywo: wylosuj je ponownie i pobierz jako tapetę w popularnych rozdzielczościach."
+    technologies:
+      - "Canvas"
+      - "JavaScript"
+    embed: "assets/projects/background-studio.html"
+    embed_height: 420
+  # ---- The three entries below are PLACEHOLDERS: names and links are real, texts are sample text to replace ----
+  - name: "GlowJob"
+    icon: mdi:briefcase-search-outline
+    description:
+      en: "Placeholder: a short description of GlowJob and what it does."
+      pl: "Przykład: krótki opis GlowJob i tego, do czego służy."
+    technologies:
+      - "Android"
+    links:
+      - label: { en: "GitHub", pl: "GitHub" }
+        url: "https://github.com/vizcraftpl/glowjob"
+      - label: { en: "Android app", pl: "Aplikacja Android" }
+        url: "https://github.com/vizcraftpl/glowjob-android"
+    screenshots:
+      - "assets/img/projects/glowjob-android-1.png"   # drop the Android screenshots here
+  - name: "Vizcraft & GlowJob themes"
+    icon: mdi:palette-outline
+    description:
+      en: "Placeholder: the design themes behind my projects and this site."
+      pl: "Przykład: motywy projektowe stojące za moimi projektami i tą stroną."
+    technologies:
+      - "CSS"
+      - "Design tokens"
+    links:
+      - label: { en: "Vizcraft theme", pl: "Motyw Vizcraft" }
+        url: "https://github.com/vizcraftpl/vizcraft-theme"
+      - label: { en: "GlowJob theme", pl: "Motyw GlowJob" }
+        url: "https://github.com/vizcraftpl/glowjob-theme"
+  - name: "DNA script"
+    icon: mdi:dna
+    description:
+      en: "Placeholder: what the DNA script does."
+      pl: "Przykład: do czego służy skrypt DNA."
+    technologies:
+      - "Python"
+    url: "https://github.com/vizcraftpl/genetic-poyeeb"
+  - name: "D-Sound website"
+    icon: mdi:speaker-wireless
+    description:
+      en: "Placeholder: a short description of the D-Sound website."
+      pl: "Przykład: krótki opis strony D-Sound."
+    technologies:
+      - "HTML"
+      - "CSS"
+      - "JavaScript"
+    url: "https://github.com/vizcraftpl/d-sound"
+    # embed: "https://..."   # add the live site address here to open it inside the portfolio
+    # screenshots:
+    #   - "assets/img/projects/d-sound-1.png"
+  - name: "La Caravelle website"
+    icon: famicons:restaurant-sharp
+    description:
+      en: "Placeholder: the website and social media I run for La Caravelle restaurant in Malmö."
+      pl: "Przykład: strona internetowa i media społecznościowe, które prowadzę dla restauracji La Caravelle w Malmö."
+    technologies:
+      - "Web"
+      - "Social media"
+    url: "https://lacaravelle.se"
+    embed: "https://lacaravelle.se"    # if the site refuses to load in a frame, use the "open in new tab" button or screenshots
+    embed_height: 640
+    # screenshots:
+    #   - "assets/img/projects/lacaravelle-1.png"

@@ -1,5 +1,5 @@
 name:
-  en: "Mats Jacek Jablonowski"
+  en: "Mats Jacek Jabłonowski"
   pl: "Mats Jacek Jabłonowski"
 
 contact:
@@ -29,3 +29,30 @@ professional_summary:
 
   pl: >
     Ekspert w dziedzinie analizy danych z ponad 10-letnim doświadczeniem w optymalizacji wydajności operacyjnej poprzez analitykę, automatyzację i zarządzanie zasobami ludzkimi. Specjalizuję się w SQL, Power BI oraz rozwiązaniach chmurowych. Posiadam udokumentowane sukcesy w usprawnianiu raportowania, redukcji pracy manualnej i wspieraniu podejmowania trafnych decyzji biznesowych. Wywodzę się z obszaru planowania zasobów (Workforce Management) i analizy wydajności, łącząc kompetencje techniczne z doświadczeniem lidera w środowiskach contact center o dużej skali operacji.
+
+# ── Page header (new site) ───────────────────────────────────
+headline:
+  en: "Data · Power BI · Workforce analytics"
+  pl: "Dane · Power BI · Analityka zasobów"
+
+# One-sentence pitch shown above the About section
+tagline:
+  en: "I turn contact-centre and capacity data into Power BI reports and automated pipelines that hundreds of people use to plan."
+  pl: "Zamieniam dane z contact center i planowania zasobów w raporty Power BI i zautomatyzowane procesy, z których planują setki osób."
+
+photo: "assets/img/avatar.webp"
+
+business:
+  name: "Vizcraft.pl Jacek Jabłonowski"
+  ids: "NIP 9542843099 · REGON 522635881"
+
+# Footer: `text` may use {year}; links open in a new tab
+footer:
+  text:
+    en: "© {year} Vizcraft.pl Jacek Jabłonowski"
+    pl: "© {year} Vizcraft.pl Jacek Jabłonowski"
+  links:
+    - label: { en: "GitHub", pl: "GitHub" }
+      url: "https://github.com/vizcraftpl"
+    - label: { en: "Built with the Vizcraft theme", pl: "Zbudowano w motywie Vizcraft" }
+      url: "https://github.com/vizcraftpl/vizcraft-theme"
