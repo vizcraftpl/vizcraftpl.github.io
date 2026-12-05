@@ -48,6 +48,15 @@
   <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="230" height="44"></a>
 
   <div class="page-controls vz-panel">
+    <!-- CV downloads: icon buttons next to the language switch (phones keep the text buttons in the menu) -->
+    <div class="cv-actions" role="group" aria-label="CV">
+      <button type="button" class="icon-btn" data-action="download_cv" aria-disabled="true">
+        <span class="iconify" data-icon="mdi:download" data-width="20" aria-hidden="true"></span>
+      </button>
+      <button type="button" class="icon-btn" data-action="print_cv" aria-disabled="true">
+        <span class="iconify" data-icon="mdi:printer-outline" data-width="20" aria-hidden="true"></span>
+      </button>
+    </div>
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
       <span class="iconify theme-toggle__sun" data-icon="mdi:white-balance-sunny" data-width="20" aria-hidden="true"></span>
@@ -75,13 +84,13 @@
         <ul id="side-nav"></ul>
       </nav>
 
-      <hr class="sidebar__rule">
+      <hr class="sidebar__rule sidebar__rule--actions">
 
       <div class="sidebar__actions">
-        <button class="vz-btn vz-btn-primary" disabled data-soon>
+        <button class="vz-btn vz-btn-primary" aria-disabled="true" data-action="download_cv">
           <span class="iconify" data-icon="mdi:download" data-width="18"></span><span data-label="download_cv"></span>
         </button>
-        <button class="vz-btn vz-btn-secondary" disabled data-soon>
+        <button class="vz-btn vz-btn-secondary" aria-disabled="true" data-action="print_cv">
           <span class="iconify" data-icon="mdi:printer-outline" data-width="18"></span><span data-label="print_cv"></span>
         </button>
       </div>

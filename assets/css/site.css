@@ -34,6 +34,9 @@ img { display: block; max-width: 100%; }
 .sidebar__rule { width: 100%; height: 1px; margin: 0; border: 0; background: var(--vz-border); }
 .sidebar__actions { display: flex; flex-direction: column; gap: var(--vz-space-2); }
 .sidebar__actions .vz-btn { width: 100%; }
+.vz-btn[aria-disabled="true"] { opacity: 0.4; cursor: not-allowed; box-shadow: none; filter: none; }
+/* On desktop the CV buttons live in the top right pill, so the sidebar copy is hidden */
+.sidebar__actions, .sidebar__rule--actions { display: none; }
 .sidebar__business { margin: 0; font-size: 12px; line-height: 1.5; color: var(--vz-text-faint); }
 
 /* Round photo with the brand's animated highlight: a turning magenta, cyan, amber ring and a soft glow behind it */
@@ -93,13 +96,17 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; gap: var(--vz-space-2);
   padding: var(--vz-space-1); border-radius: var(--vz-radius-pill);
 }
-.theme-toggle {
+.cv-actions { display: flex; gap: var(--vz-space-2); padding-right: var(--vz-space-2); margin-right: var(--vz-space-1);
+  border-right: 1px solid var(--vz-border); }
+.icon-btn, .theme-toggle {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
   border: 1px solid var(--vz-border); border-radius: 50%; background: var(--vz-surface-2);
   color: var(--vz-text); cursor: pointer;
   transition: background-color var(--vz-duration-fast) var(--vz-ease), color var(--vz-duration-fast) var(--vz-ease);
 }
-.theme-toggle:hover { color: var(--vz-magenta-text); }
+.icon-btn:hover, .theme-toggle:hover { color: var(--vz-magenta-text); }
+.icon-btn[aria-disabled="true"] { color: var(--vz-text-muted); cursor: not-allowed; }
+.icon-btn[aria-disabled="true"]:hover { color: var(--vz-text-muted); }
 /* Dark page shows the moon, light page the sun */
 .theme-toggle__sun, [data-theme="light"] .theme-toggle__moon { display: none; }
 [data-theme="light"] .theme-toggle__sun { display: inline-block; }
@@ -124,6 +131,8 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
 
 @media (max-width: 959px) {
   .page-controls, .brand-pill { display: none; }
+  .sidebar__actions { display: flex; }
+  .sidebar__rule--actions { display: block; }
   /* No stacking context on .layout here, so the drawer can sit above the top bar and scrim */
   .layout { display: block; padding: var(--vz-space-4); z-index: auto; }
   .sidebar { top: 0; }

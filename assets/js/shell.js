@@ -8,7 +8,12 @@ const MOBILE = matchMedia('(max-width: 959px)');
 // ── Labels ──────────────────────────────────────────────────
 function renderLabels(cv) {
   for (const node of $$('[data-label]')) node.textContent = t(cv.section_labels?.[node.dataset.label]);
-  for (const node of $$('[data-soon]')) node.title = t(cv.section_labels?.coming_soon);
+  // CV buttons: not wired up yet, so they say "coming soon" instead of doing nothing silently
+  for (const btn of $$('[data-action]')) {
+    const label = t(cv.section_labels?.[btn.dataset.action]);
+    btn.title = `${label} · ${t(cv.section_labels?.coming_soon)}`;
+    if (btn.classList.contains('icon-btn')) btn.setAttribute('aria-label', label);
+  }
   renderThemeToggle(cv);
 }
 
