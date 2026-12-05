@@ -6,6 +6,7 @@ import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
 import { renderSections } from './sections.js';
 import { initTheme } from './theme.js';
+import { initAnimations } from './anim.js';
 import { initTopClip, initTailSpace } from './clip.js';
 
 window.vzBackground = createBackground(document.getElementById('bg-canvas'));
@@ -20,6 +21,7 @@ try {
   const cv = await loadCv();
   const render = () => { renderSections(cv); renderShell(cv); refreshFocus(); }; // sections first: the nav is built from them
   render();
+  initAnimations();
   onLangChange(render);
   document.body.classList.add('is-ready');
 } catch (err) {

@@ -470,3 +470,23 @@ body:not(.is-ready) .stats { opacity: 0; }
 .stage__shot img { display: block; height: 460px; width: auto; max-width: 86vw; object-fit: contain; border-radius: var(--vz-radius-card); border: 1px solid var(--vz-border); background: var(--vz-surface-2-solid); }
 .stage__head .vz-segment { margin-left: auto; }
 .stage__head .vz-segment + .stage__tab { margin-left: 0; }
+
+/* ---------- Animations (kept small; see anim.js) ---------- */
+.anim [data-anim]:not(.seen) { opacity: 0; }
+@keyframes drop-in { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+@keyframes slide-in { from { opacity: 0; transform: translateX(-10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: no-preference) {
+  .brand-pill, .view-pill, .page-controls, .topbar { animation: drop-in .5s var(--vz-ease) both; }
+  .view-pill { animation-delay: .08s; }
+  .page-controls { animation-delay: .16s; }
+  .side-nav li { animation: slide-in .45s var(--vz-ease) both; }
+  .side-nav li:nth-child(2) { animation-delay: .06s; }
+  .side-nav li:nth-child(3) { animation-delay: .12s; }
+  .side-nav li:nth-child(4) { animation-delay: .18s; }
+  .side-nav li:nth-child(5) { animation-delay: .24s; }
+  .side-nav a .iconify { transition: transform .2s var(--vz-ease); }
+  .side-nav a:hover .iconify { transform: translateX(2px) scale(1.08); }
+  .stat { transition: transform .2s var(--vz-ease); }
+  .stat:hover { transform: translateY(-2px); }
+}
+@media print { .anim [data-anim]:not(.seen) { opacity: 1 !important; } }
