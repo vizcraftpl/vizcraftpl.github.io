@@ -346,3 +346,30 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .contact > a:hover .contact__label, .contact > span:hover .contact__label,
   .contact > a:focus-visible .contact__label, .contact > span:focus-visible .contact__label { max-width: 170px; opacity: 1; }
 }
+
+/* ---------- Views: Resume / Portfolio ---------- */
+body[data-view="resume"] [data-view="portfolio"], body[data-view="portfolio"] [data-view="resume"] { display: none !important; }
+.view-pill { position: fixed; top: var(--bar-top); left: calc(var(--edge) + var(--sidebar-w) + var(--vz-space-5)); z-index: 15; height: var(--bar-h);
+  display: flex; align-items: center; padding: var(--vz-space-1); border-radius: var(--vz-radius-pill); }
+.view-pill .vz-segment button, .view-switch--phone button { display: inline-flex; align-items: center; gap: 8px; }
+.view-switch--phone { display: none; }
+@media (max-width: 959px) {
+  .view-pill { display: none; }
+  .view-switch--phone { display: inline-flex; }
+  .view-switch--phone .view-label { display: none; } /* icons only: the top bar is tight */
+  .view-switch--phone button { min-width: 40px; padding: 0 10px; }
+}
+@media (min-width: 600px) and (max-width: 959px) { .view-switch--phone .view-label { display: inline; } }
+
+/* ---------- Portfolio ---------- */
+.portfolio__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--vz-space-3); align-items: start; }
+.project { display: flex; flex-direction: column; gap: var(--vz-space-3); }
+.project--open { grid-column: 1 / -1; }
+.project__head { display: flex; align-items: center; gap: var(--vz-space-3); }
+.project__icon { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
+.project__name { margin: 0; font-size: 18px; line-height: 1.25; }
+.project__text { margin: 0; color: var(--vz-text-muted); line-height: 1.55; font-size: 14.5px; }
+.project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.project__actions { display: flex; flex-wrap: wrap; gap: var(--vz-space-2); }
+.project__frame { border-radius: var(--vz-radius-card); overflow: hidden; border: 1px solid var(--vz-border); background: var(--vz-surface-2-solid); }
+.project__frame iframe { display: block; width: 100%; aspect-ratio: 1140 / 541; min-height: 360px; border: 0; }

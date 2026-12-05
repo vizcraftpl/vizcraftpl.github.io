@@ -3,10 +3,12 @@ import { renderSkills } from './skills.js';
 import { renderLanguages } from './languages.js';
 import { renderCertifications } from './certifications.js';
 import { renderTimeline } from './timeline.js';
+import { renderPortfolio } from './portfolio.js';
 
 export function renderSections(cv) {
   renderSkills(cv);
   renderLanguages(cv);
   renderCertifications(cv);
   renderTimeline(cv);
+  renderPortfolio(cv);
 }

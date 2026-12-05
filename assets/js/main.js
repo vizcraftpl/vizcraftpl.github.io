@@ -6,6 +6,7 @@ import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
 import { renderSections } from './sections.js';
 import { initTheme } from './theme.js';
+import './view.js';
 
 window.vzBackground = createBackground(document.getElementById('bg-canvas'));
 document.documentElement.lang = getLang();
@@ -18,6 +19,7 @@ try {
   const render = () => { renderSections(cv); renderShell(cv); refreshFocus(); }; // sections first: the nav is built from them
   render();
   onLangChange(render);
+  addEventListener('vz-view', render);
   document.body.classList.add('is-ready');
 } catch (err) {
   console.error('Could not load the CV data:', err);

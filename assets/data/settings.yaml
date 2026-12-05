@@ -7,6 +7,24 @@ languages_available:
     flag: circle-flags:pl
 
 section_labels:
+  resume:
+    en: "Resume"
+    pl: "CV"
+  portfolio:
+    en: "Portfolio"
+    pl: "Portfolio"
+  sample_show:
+    en: "Live sample"
+    pl: "Pokaż próbkę"
+  sample_hide:
+    en: "Hide sample"
+    pl: "Ukryj próbkę"
+  open_link:
+    en: "Open"
+    pl: "Otwórz"
+  view_code:
+    en: "View code"
+    pl: "Zobacz kod"
   skills:
     en: "Skills"
     pl: "Umiejętności"

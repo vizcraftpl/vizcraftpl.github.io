@@ -29,6 +29,7 @@
     <a href="#about" class="topbar__home">
       <img class="topbar__logo logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25">
     </a>
+    <div class="vz-segment view-switch--phone" data-view-switch role="group" aria-label="View"></div>
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
       <span class="iconify theme-toggle__sun" data-icon="mdi:white-balance-sunny" data-width="20" aria-hidden="true"></span>
@@ -49,6 +50,8 @@
 
   <!-- Desktop: logo pill top left (above the sidebar), language and theme top right -->
   <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="230" height="44"></a>
+
+  <div class="view-pill vz-panel"><div class="vz-segment" data-view-switch role="group" aria-label="View"></div></div>
 
   <div class="page-controls vz-panel">
     <!-- CV downloads: icon buttons next to the language switch (phones keep the text buttons in the menu) -->
@@ -114,9 +117,9 @@
         <p class="profile__headline" data-bind="headline"></p>
         <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
       </div>
-      <p class="tagline" id="tagline"></p>
+      <p class="tagline" id="tagline" data-view="resume"></p>
 
-      <section class="section about vz-panel" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline" aria-labelledby="about-title">
+      <section class="section about vz-panel" id="about" data-view="resume" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline" aria-labelledby="about-title">
         <div class="section-head">
           <h2 class="vz-section-title" id="about-title" data-label="about"></h2>
           <div class="vz-underline"></div>
@@ -124,7 +127,7 @@
         <p class="about__text" id="about-text"></p>
       </section>
 
-      <section class="section skills reveal vz-panel" id="skills" data-nav-section data-nav-label="skills" data-nav-icon="mdi:lightning-bolt-outline" aria-labelledby="skills-title">
+      <section class="section skills reveal vz-panel" id="skills" data-view="resume" data-nav-section data-nav-label="skills" data-nav-icon="mdi:lightning-bolt-outline" aria-labelledby="skills-title">
         <div class="section-head">
           <h2 class="vz-section-title" id="skills-title" data-label="skills"></h2>
           <div class="vz-underline"></div>
@@ -143,7 +146,7 @@
         </div>
       </section>
 
-      <section class="section certifications vz-panel" id="certifications" data-nav-section data-nav-label="certifications" data-nav-icon="mdi:certificate-outline" aria-labelledby="certifications-title">
+      <section class="section certifications vz-panel" id="certifications" data-view="resume" data-nav-section data-nav-label="certifications" data-nav-icon="mdi:certificate-outline" aria-labelledby="certifications-title">
         <div class="section-head">
           <h2 class="vz-section-title" id="certifications-title" data-label="certifications"></h2>
           <div class="vz-underline"></div>
@@ -151,12 +154,20 @@
         <div class="certifications__grid" id="certifications-grid"></div>
       </section>
 
-      <section class="section career vz-panel" id="career" data-nav-section data-nav-label="career" data-nav-icon="mdi:timeline-text-outline" aria-labelledby="career-title">
+      <section class="section career vz-panel" id="career" data-view="resume" data-nav-section data-nav-label="career" data-nav-icon="mdi:timeline-text-outline" aria-labelledby="career-title">
         <div class="section-head">
           <h2 class="vz-section-title" id="career-title" data-label="career"></h2>
           <div class="vz-underline"></div>
         </div>
         <ol class="vz-timeline career__list" id="timeline"></ol>
+      </section>
+
+      <section class="section portfolio vz-panel" id="portfolio" data-view="portfolio" data-nav-section data-nav-label="portfolio" data-nav-icon="mdi:view-grid-outline" aria-labelledby="portfolio-title">
+        <div class="section-head">
+          <h2 class="vz-section-title" id="portfolio-title" data-label="portfolio"></h2>
+          <div class="vz-underline"></div>
+        </div>
+        <div class="portfolio__grid" id="portfolio-grid"></div>
       </section>
 
       <!-- Next visuals go here, one <section data-nav-section> each -->

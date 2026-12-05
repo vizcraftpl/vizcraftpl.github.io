@@ -39,7 +39,7 @@ function pick() {
   }
   const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   const y = top + (innerHeight - top) * 0.4;
-  return nearest($$(SECTION).flatMap(candidatesIn), y);
+  return nearest($$(SECTION).filter((n) => n.offsetParent).flatMap(candidatesIn), y);
 }
 
 function set(next) {
@@ -50,7 +50,13 @@ function set(next) {
   next?.closest('[data-focus-group]')?.classList.add('is-focus');
 }
 
-export function refreshFocus() { current = null; set(pick()); }
+export function refreshFocus() {
+  // Elements may have been replaced or hidden (re-render, view switch): clear the old halo first
+  for (const n of $$('.is-focus, [data-focus-unit].vz-active, .section.vz-active')) n.classList.toggle('vz-active', false);
+  for (const n of $$('.is-focus')) n.classList.toggle('is-focus', false);
+  current = null;
+  set(pick());
+}
 
 export function initFocus() {
   if (bound) return;
