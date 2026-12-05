@@ -272,3 +272,11 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 .tl__pos summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-weight: 600; }
 .tl__dates { font-weight: 400; }
 .tl__list { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; font-size: .92rem; line-height: 1.5; }
+
+/* Theme's .vz-timeline li::before dots must only hit top-level items, not bullet lists inside them */
+.vz-timeline .tl__list li::before { content: none; display: none; }
+.vz-timeline .tl__list li { position: static; }
+.vz-timeline > .tl__item::before { top: 16px; }
+.career__list { padding-left: 32px; gap: 28px; }
+.career__list > .tl__item::before { left: -32px; }
+.career__list::before { left: 7px; top: 24px; bottom: 24px; }
