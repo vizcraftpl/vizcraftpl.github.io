@@ -88,7 +88,9 @@ img { display: block; max-width: 100%; }
 .skills { gap: var(--vz-space-5); }
 .skills__sub { margin: 0 0 var(--vz-space-3); font: 600 13px/1.3 var(--vz-font-sans); letter-spacing: 0.08em;
   text-transform: uppercase; color: var(--vz-text-muted); }
-.skills__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: var(--vz-space-3); }
+/* Cards keep their own height and flow down balanced columns (CSS columns), like the old site */
+.skills__grid { column-width: 260px; column-gap: var(--vz-space-3); }
+.skills__grid > .skill { break-inside: avoid; margin-bottom: var(--vz-space-3); }
 .skills__tags, .skill__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .skill { display: flex; flex-direction: column; gap: var(--vz-space-3); }
 .skill__head { display: flex; align-items: center; gap: var(--vz-space-3); }
