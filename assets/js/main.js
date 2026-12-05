@@ -1,5 +1,6 @@
 // Entry point: start the background, load the YAML, render the shell, re-render on language change.
 import { createBackground } from './background.js';
+import { initFocus, refreshFocus } from './focus.js';
 import { loadCv } from './data.js';
 import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
@@ -10,10 +11,11 @@ window.vzBackground = createBackground(document.getElementById('bg-canvas'));
 document.documentElement.lang = getLang();
 initTheme();
 initShell();
+initFocus();
 
 try {
   const cv = await loadCv();
-  const render = () => { renderSections(cv); renderShell(cv); }; // sections first: the nav is built from them
+  const render = () => { renderSections(cv); renderShell(cv); refreshFocus(); }; // sections first: the nav is built from them
   render();
   onLangChange(render);
   document.body.classList.add('is-ready');

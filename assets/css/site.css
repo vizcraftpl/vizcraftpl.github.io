@@ -276,11 +276,12 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 .tl__positions { position: relative; margin-left: 23px; padding-left: 34px; display: grid; gap: 18px; }
 .tl__positions::before { content: ""; position: absolute; left: 0; top: 6px; bottom: 6px; width: 2px; border-radius: 2px;
   background: linear-gradient(180deg, var(--vz-cyan), var(--vz-magenta)); opacity: .55; }
-.tl__pos { position: relative; opacity: .6; transition: opacity .3s; }
-.tl__pos::before { content: ""; position: absolute; left: -34px; top: 5px; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
+.tl__pos { position: relative; opacity: .6; transition: opacity .3s; padding: 10px 14px; border-radius: var(--vz-radius-card); }
+.tl__pos::before { content: ""; position: absolute; left: -35.5px; top: 15px; width: 12px; height: 12px; border-radius: 50%; box-sizing: border-box;
   transform: translateX(-5px); background: var(--vz-surface-1-solid); border: 2px solid var(--vz-magenta); transition: box-shadow .3s, background .3s; }
-.tl__pos::after { content: ""; position: absolute; left: -26px; top: 10px; width: 18px; height: 2px; background: var(--vz-magenta); opacity: .5; }
+.tl__pos::after { content: ""; position: absolute; left: -27.5px; top: 20px; width: 28px; height: 2px; background: var(--vz-magenta); opacity: .5; }
 .tl__pos.is-focus { opacity: 1; }
+.tl__pos.vz-active { --vz-fill: var(--vz-surface-2-solid); }
 .tl__pos.is-focus::before { background: var(--vz-magenta-bright); border-color: var(--vz-magenta-bright);
   box-shadow: 0 0 0 5px color-mix(in srgb, var(--vz-magenta) 30%, transparent), 0 0 12px var(--vz-magenta); }
 .tl__pos summary { cursor: pointer; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px;
@@ -294,3 +295,26 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 /* theme's .vz-timeline li dots must only hit top-level items */
 .vz-timeline .tl__list li::before { content: none; display: none; }
 .vz-timeline .tl__list li { position: static; }
+
+/* ---------- Active halo (focus.js adds the theme's .vz-active) ---------- */
+.section, [data-focus-unit] { border: 1.5px solid transparent; transition: opacity .3s; }
+.section.vz-active { --vz-fill: var(--vz-surface-1-solid); }
+.skills__group[data-focus-unit] { padding: var(--vz-space-3); border-radius: var(--vz-radius-card); }
+.tl__item[data-focus-unit] { padding: 10px 14px; border-radius: var(--vz-radius-card); }
+.tl__item[data-focus-unit].vz-active { --vz-fill: var(--vz-surface-2-solid); }
+
+/* ---------- Skills: collapsed to icon, name and bar; details on hover (mouse devices only) ---------- */
+.skill__more { display: contents; }
+@media (hover: hover) and (pointer: fine) {
+  .skills__grid { column-width: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: var(--vz-space-3); align-items: start; }
+  .skills__grid > .skill { margin-bottom: 0; position: relative; gap: var(--vz-space-2); transition: border-color .2s; }
+  .skill .skill__value { display: none; }
+  .skill:hover, .skill:focus-within { border-color: var(--vz-magenta); z-index: 6; }
+  .skill:hover .skill__value, .skill:focus-within .skill__value { display: inline; }
+  .skill__more { display: block; position: absolute; left: -1px; right: -1px; top: calc(100% - 1px); z-index: 6;
+    padding: var(--vz-space-3); background: var(--vz-surface-2-solid); border: 1px solid var(--vz-magenta); border-top: 0;
+    border-radius: 0 0 var(--vz-radius-card) var(--vz-radius-card); box-shadow: 0 12px 28px rgb(0 0 0 / .35);
+    opacity: 0; visibility: hidden; transform: translateY(-4px); transition: opacity .18s, transform .18s, visibility .18s; }
+  .skill:hover, .skill:focus-within { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+  .skill:hover .skill__more, .skill:focus-within .skill__more { opacity: 1; visibility: visible; transform: none; }
+}

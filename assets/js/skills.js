@@ -11,7 +11,7 @@ const tag = (text, colorIndex) => el('span', { class: `vz-tag${TAG_COLORS[colorI
 function skillCard(skill, index) {
   const name = t(skill.name);
   const level = Math.max(0, Math.min(100, Number(skill.level) || 0));
-  return el('article', { class: 'vz-card skill' },
+  return el('article', { class: 'vz-card skill', tabindex: 0 },
     el('header', { class: 'skill__head' },
       el('span', { class: 'skill__icon' }, icon(skill.icon ?? 'mdi:code-tags', 26)),
       el('h3', { class: 'skill__name', text: name }),
@@ -20,7 +20,9 @@ function skillCard(skill, index) {
       class: 'vz-progress__track', role: 'progressbar', 'aria-label': name,
       'aria-valuenow': level, 'aria-valuemin': 0, 'aria-valuemax': 100,
     }, el('div', { class: 'vz-progress__fill', style: `--level: ${level}%` })),
-    el('div', { class: 'skill__tags' }, ...(skill.subskills ?? []).map((s) => tag(t(s), index))));
+    (skill.subskills ?? []).length
+      ? el('div', { class: 'skill__more' }, el('div', { class: 'skill__tags' }, ...skill.subskills.map((s) => tag(t(s), index))))
+      : null);
 }
 
 export function renderSkills(cv) {
