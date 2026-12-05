@@ -37,6 +37,7 @@ function renderProfile(cv) {
   for (const img of $$('[data-photo]')) if (cv.photo) img.src = cv.photo;
   $('#profile-photo').alt = name;
 
+  $('#tagline').textContent = t(cv.tagline);
   $('#about-text').textContent = t(cv.professional_summary).trim();
 
   const business = $('#business');
