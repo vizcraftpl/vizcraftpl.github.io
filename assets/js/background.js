@@ -1,18 +1,37 @@
 // The generated background: slowly drifting 3-7 sided polygons in the four Vizcraft accents.
 // createBackground() runs it on a canvas; exportPng() renders the current shapes at any size.
-const ACCENTS = [
-  [173, 20, 87],  // magenta
-  [0, 188, 212],  // cyan
-  [63, 185, 80],  // green
-  [210, 153, 34], // amber
-];
-const BG_COLOR = '#0D1117';
+// Colours come from the theme's CSS tokens (--vz-magenta, --vz-cyan, --vz-green, --vz-amber, --vz-bg),
+// so editing the theme repo recolours the background too. The values below are only a fallback.
+import { onThemeChange } from './theme.js';
+
+const ACCENT_TOKENS = ['--vz-magenta', '--vz-cyan', '--vz-green', '--vz-amber'];
+const FALLBACK = { accents: [[173, 20, 87], [0, 188, 212], [63, 185, 80], [210, 153, 34]], bg: '#0D1117' };
+
+function readTokens() {
+  const css = getComputedStyle(document.documentElement);
+  const rgb = (name, fallback) => {
+    const hex = /^#([0-9a-f]{6})$/i.exec(css.getPropertyValue(name).trim());
+    return hex ? [0, 2, 4].map((i) => parseInt(hex[1].slice(i, i + 2), 16)) : fallback;
+  };
+  return {
+    accents: ACCENT_TOKENS.map((name, i) => rgb(name, FALLBACK.accents[i])),
+    bg: css.getPropertyValue('--vz-bg').trim() || FALLBACK.bg,
+  };
+}
+
+// Shapes remember which accent they use; the colour strings are rebuilt whenever the tokens may have changed.
+function paint(shapes, { accents }) {
+  for (const s of shapes) {
+    const [r, g, b] = accents[s.accent];
+    s.fill = s.filled ? `rgba(${r},${g},${b},${s.alpha})` : null;
+    s.stroke = `rgba(${r},${g},${b},${Math.min(s.alpha * 3, 0.36)})`;
+  }
+}
+
 const rand = (min, max) => min + Math.random() * (max - min);
 const sign = () => (Math.random() < 0.5 ? -1 : 1);
 
 function makeShape(w, h) {
-  const [r, g, b] = ACCENTS[Math.floor(Math.random() * ACCENTS.length)];
-  const alpha = rand(0.04, 0.12);
   return {
     // Positions are stored relative (0-1) so shapes survive resizes and scale to any export size.
     x: Math.random(), y: Math.random(),
@@ -22,8 +41,10 @@ function makeShape(w, h) {
     spin: rand(0.0003, 0.001) * sign(),
     vx: rand(0.1, 0.3) * sign() / w,
     vy: rand(0.1, 0.3) * sign() / h,
-    fill: Math.random() > 0.45 ? `rgba(${r},${g},${b},${alpha})` : null,
-    stroke: `rgba(${r},${g},${b},${Math.min(alpha * 3, 0.36)})`,
+    accent: Math.floor(Math.random() * ACCENT_TOKENS.length),
+    alpha: rand(0.04, 0.12),
+    filled: Math.random() > 0.45,
+    fill: null, stroke: null, // set by paint()
   };
 }
 
@@ -50,6 +71,9 @@ export function createBackground(canvas, { count = 48 } = {}) {
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let shapes = [];
   let w = 0, h = 0, frame = 0;
+
+  const repaint = () => { paint(shapes, readTokens()); render(); };
+  const spawn = () => { shapes = Array.from({ length: count }, () => makeShape(w, h)); paint(shapes, readTokens()); };
 
   function resize() {
     const dpr = Math.min(devicePixelRatio || 1, 2);
@@ -84,21 +108,23 @@ export function createBackground(canvas, { count = 48 } = {}) {
   }
 
   resize();
-  shapes = Array.from({ length: count }, () => makeShape(w, h));
+  spawn();
   start();
+  addEventListener('load', repaint);  // the theme stylesheet from the theme repo has arrived
+  onThemeChange(repaint);
 
   addEventListener('resize', () => { resize(); render(); });
   still.addEventListener('change', start);
   document.addEventListener('visibilitychange', () => (document.hidden ? cancelAnimationFrame(frame) : start()));
 
   return {
-    regenerate() { shapes = Array.from({ length: count }, () => makeShape(w, h)); render(); },
+    regenerate() { spawn(); render(); },
     // Renders the current frame at width x height and returns a PNG blob.
     exportPng(width = w, height = h) {
       const off = document.createElement('canvas');
       off.width = width; off.height = height;
       const octx = off.getContext('2d');
-      octx.fillStyle = BG_COLOR;
+      octx.fillStyle = readTokens().bg;
       octx.fillRect(0, 0, width, height);
       draw(octx, shapes, width, height);
       return new Promise((resolve) => off.toBlob(resolve, 'image/png'));

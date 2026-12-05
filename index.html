@@ -13,7 +13,10 @@
     document.documentElement.dataset.theme = localStorage.getItem('vz-theme')
       || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
   </script>
+  <!-- The Vizcraft theme. The local copy is a fallback; the copy from the theme repo loads after it and wins,
+       so a change in vizcraftpl/vizcraft-theme shows up here without touching this repo. -->
   <link rel="stylesheet" href="assets/css/vizcraft.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vizcraftpl/vizcraft-theme@main/css/vizcraft.css">
   <link rel="stylesheet" href="assets/css/site.css">
   <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
 </head>
@@ -111,9 +114,13 @@
         <p class="profile__headline" data-bind="headline"></p>
         <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
       </div>
-      <header class="hero" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline">
-        <p class="hero__summary" id="hero-summary"></p>
-      </header>
+      <section class="about vz-panel" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline" aria-labelledby="about-title">
+        <div class="about__head">
+          <h2 class="vz-section-title" id="about-title" data-label="about"></h2>
+          <div class="vz-underline"></div>
+        </div>
+        <p class="about__text" id="about-text"></p>
+      </section>
 
       <!-- Next visuals go here, one <section data-nav-section> each -->
     </main>
