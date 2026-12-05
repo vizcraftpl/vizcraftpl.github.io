@@ -204,7 +204,7 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 
   /* Small photo + name strip, fixed under the top bar; slides in once the profile has scrolled away */
   .mstrip {
-    position: fixed; top: calc(var(--vz-space-2) + 60px + var(--vz-space-2)); left: var(--vz-space-4); right: var(--vz-space-4); z-index: 9;
+    position: fixed; top: calc(var(--vz-space-2) + var(--topbar-h, 60px) + var(--vz-space-2)); left: var(--vz-space-4); right: var(--vz-space-4); z-index: 9;
     display: flex; align-items: center; gap: var(--vz-space-3);
     padding: var(--vz-space-1) var(--vz-space-5) var(--vz-space-1) var(--vz-space-1); border-radius: var(--vz-radius-pill);
     color: var(--vz-text); text-decoration: none; font: 700 18px/1.1 var(--vz-font-display);
@@ -247,7 +247,7 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .drawer-open { overflow: hidden; }
   .sidebar { overflow-y: auto; scrollbar-width: thin; } /* the drawer may scroll on a very short phone */
   .section { padding: var(--vz-space-4); }
-  html { scroll-padding-top: 150px; } /* top bar + photo strip */
+  html { scroll-padding-top: calc(var(--topbar-h, 60px) + 90px); } /* top bar + photo strip */
 }
 @media (max-width: 420px) {
   .topbar .vz-segment button { min-width: 40px; padding: 0 10px; }
@@ -373,3 +373,18 @@ body[data-view="resume"] [data-view="portfolio"], body[data-view="portfolio"] [d
 .project__actions { display: flex; flex-wrap: wrap; gap: var(--vz-space-2); }
 .project__frame { border-radius: var(--vz-radius-card); overflow: hidden; border: 1px solid var(--vz-border); background: var(--vz-surface-2-solid); }
 .project__frame iframe { display: block; width: 100%; aspect-ratio: 1140 / 541; min-height: 360px; border: 0; }
+
+/* Small phones: the top bar gets a second row for the Resume / Portfolio switch */
+@media (max-width: 480px) {
+  :root { --topbar-h: 114px; }
+  .topbar { flex-wrap: wrap; border-radius: 28px; row-gap: var(--vz-space-2); }
+  .view-switch--phone { order: 10; flex: 1 0 100%; display: flex; }
+  .view-switch--phone button { flex: 1; justify-content: center; }
+  .view-switch--phone .view-label { display: inline; }
+}
+@media (max-width: 380px) {
+  .topbar__logo { width: 92px; }
+  .topbar { padding-left: var(--vz-space-3); }
+  .topbar .vz-segment button { min-width: 34px; padding: 0 8px; }
+  .topbar .theme-toggle, .topbar__menu { width: 40px; height: 40px; }
+}
