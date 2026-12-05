@@ -1,7 +1,7 @@
 /* vizcraft.pl site styles. Tokens and components come from vizcraft.css (the Vizcraft theme);
    this file only does layout and the site-specific pieces. */
 
-:root { --bar-top: var(--vz-space-5); --bar-h: 54px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
+:root { --bar-top: var(--vz-space-5); --bar-h: 62px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4)); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; min-height: 100vh; }
@@ -83,7 +83,7 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; height: var(--bar-h); padding: 0 var(--vz-space-5);
   border-radius: var(--vz-radius-pill);
 }
-.brand-pill img { width: 140px; height: auto; }
+.brand-pill img { width: 190px; height: auto; }
 .page-controls {
   position: fixed; top: var(--bar-top); right: var(--edge); z-index: 15; height: var(--bar-h);
   display: flex; align-items: center; gap: var(--vz-space-2);
@@ -110,8 +110,8 @@ img { display: block; max-width: 100%; }
 .hero > *, .profile, .contacts { transition: opacity var(--vz-duration-slow) var(--vz-ease); }
 body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready) .contacts { opacity: 0; }
 
-/* ── Top bar (phones and tablets only) ─────────────────────── */
-.topbar { display: none; }
+/* ── Top bar and phone profile (phones and tablets only) ──── */
+.topbar, .mprofile { display: none; }
 .scrim { position: fixed; inset: 0; z-index: 20; background: rgb(1 4 9 / 0.6); }
 
 /* Light theme: the scrim and panels need a little more weight on a pale page */
@@ -130,8 +130,31 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
     border-radius: var(--vz-radius-pill);
     display: flex; align-items: center; gap: var(--vz-space-3);
   }
-  .topbar__logo { margin-right: auto; }
-  .topbar__logo img { width: 132px; height: auto; }
+  /* Logo and mini profile share one spot and cross-fade */
+  .vz .topbar__home { position: relative; margin-right: auto; display: flex; align-items: center; min-height: 44px;
+    color: var(--vz-text); text-decoration: none; }
+  .topbar__logo, .topbar__mini { transition: opacity var(--vz-duration-slow) var(--vz-ease), transform var(--vz-duration-slow) var(--vz-ease); }
+  .topbar__mini { position: absolute; left: 0; display: flex; align-items: center; gap: var(--vz-space-2);
+    font: 700 13px/1.15 var(--vz-font-display); opacity: 0; transform: translateY(6px); pointer-events: none; }
+  .topbar__mini img { width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+    box-shadow: 0 0 0 2px var(--vz-magenta-bright), 0 0 12px -2px var(--vz-magenta-bright); }
+  .topbar__mini span { max-width: 92px; }
+  .is-compact .topbar__logo { opacity: 0; transform: translateY(-6px); }
+  .is-compact .topbar__mini { opacity: 1; transform: none; }
+
+  /* Phone profile on the page: shrinks and fades as it scrolls away (--c from 0 to 1) */
+  .mprofile {
+    --c: 0;
+    display: flex; flex-direction: column; align-items: center; gap: var(--vz-space-2); text-align: center;
+    padding: var(--vz-space-5) 0 var(--vz-space-2);
+    opacity: calc(1 - var(--c)); transform: translateY(calc(var(--c) * 40px)); transform-origin: top center;
+  }
+  .portrait--m { width: 168px; margin: 0 0 var(--vz-space-2);
+    transform: scale(calc(1 - var(--c) * 0.55)); transform-origin: top center; }
+  .mprofile__name { margin: 0; font: 700 30px/1.1 var(--vz-font-display); letter-spacing: -0.01em; }
+  /* The drawer no longer needs the photo and name: the page shows them */
+  .sidebar .portrait, .sidebar .profile { display: none; }
+  .topbar__logo { width: 132px; height: auto; }
   .topbar__menu {
     display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
     border: 0; border-radius: 50%; background: transparent; color: var(--vz-text); cursor: pointer;
@@ -147,11 +170,11 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
   }
   .drawer-open .sidebar { transform: none; }
   .drawer-open { overflow: hidden; }
-  .hero { min-height: 60vh; }
+  .hero { min-height: 50vh; }
   html { scroll-padding-top: 88px; }
 }
 @media (max-width: 420px) {
   .topbar .vz-segment button { min-width: 40px; padding: 0 10px; }
   .topbar { gap: var(--vz-space-2); }
-  .topbar__logo img { width: 110px; }
+  .topbar__logo { width: 110px; }
 }

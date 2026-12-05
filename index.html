@@ -23,7 +23,13 @@
 
   <!-- Phone / tablet top bar: the sidebar folds in here -->
   <header class="topbar vz-panel" id="topbar">
-    <a href="#about" class="topbar__logo"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25"></a>
+    <a href="#about" class="topbar__home">
+      <img class="topbar__logo logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="132" height="25">
+      <span class="topbar__mini" aria-hidden="true">
+        <img src="assets/img/avatar.webp" alt="" width="36" height="36" data-photo>
+        <span data-bind="name"></span>
+      </span>
+    </a>
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
       <span class="iconify theme-toggle__sun" data-icon="mdi:white-balance-sunny" data-width="20" aria-hidden="true"></span>
@@ -37,7 +43,7 @@
   <div class="scrim" id="scrim" hidden></div>
 
   <!-- Desktop: logo pill top left (above the sidebar), language and theme top right -->
-  <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="140" height="26"></a>
+  <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="190" height="36"></a>
 
   <div class="page-controls vz-panel">
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
@@ -52,13 +58,13 @@
 
     <aside class="sidebar vz-panel" id="sidebar" aria-label="Profile">
       <figure class="portrait">
-        <img id="profile-photo" src="assets/img/avatar.webp" alt="" width="480" height="480">
+        <img id="profile-photo" src="assets/img/avatar.webp" alt="" width="480" height="480" data-photo>
       </figure>
 
       <div class="profile">
-        <h1 class="profile__name" id="profile-name"></h1>
-        <p class="profile__headline" id="profile-headline"></p>
-        <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span id="profile-location"></span></p>
+        <h1 class="profile__name" data-bind="name"></h1>
+        <p class="profile__headline" data-bind="headline"></p>
+        <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
       </div>
 
       <nav class="side-nav" aria-labelledby="side-nav-label">
@@ -85,6 +91,13 @@
     </aside>
 
     <main class="content" id="content">
+      <!-- Phones only: the profile sits on the page and shrinks away as you scroll -->
+      <div class="mprofile" id="mprofile">
+        <figure class="portrait portrait--m"><img src="assets/img/avatar.webp" alt="" width="480" height="480" data-photo></figure>
+        <p class="mprofile__name" data-bind="name"></p>
+        <p class="profile__headline" data-bind="headline"></p>
+        <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span data-bind="location"></span></p>
+      </div>
       <header class="hero" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline">
         <p class="hero__tagline" id="hero-tagline"></p>
       </header>

@@ -27,11 +27,10 @@ function renderThemeToggle(cv) {
 function renderProfile(cv) {
   const name = t(cv.name);
   document.title = `${name} · Vizcraft.pl`;
-  $('#profile-name').textContent = name;
-  $('#profile-headline').textContent = t(cv.headline);
-  $('#profile-location').textContent = t(cv.contact?.location?.value);
+  const values = { name, headline: t(cv.headline), location: t(cv.contact?.location?.value) };
+  for (const node of $$('[data-bind]')) node.textContent = values[node.dataset.bind] ?? '';
+  for (const img of $$('[data-photo]')) if (cv.photo) img.src = cv.photo;
   $('#profile-photo').alt = name;
-  if (cv.photo) $('#profile-photo').src = cv.photo;
 
   $('#hero-tagline').textContent = t(cv.tagline);
 
@@ -130,6 +129,29 @@ export function renderShell(cv) {
   renderNav(cv);
 }
 
+// ── Phone profile that collapses on scroll ──────────────────
+// --c goes 0 → 1 as the profile scrolls away; CSS shrinks and fades it, and the top bar
+// swaps the logo for a small photo + name once it is nearly gone.
+function initCollapse() {
+  const block = $('#mprofile');
+  let ticking = false;
+
+  const update = () => {
+    ticking = false;
+    if (!MOBILE.matches) { document.body.classList.remove('is-compact'); return; }
+    const c = Math.min(1, Math.max(0, scrollY / (block.offsetHeight * 0.75 || 1)));
+    block.style.setProperty('--c', c.toFixed(3));
+    document.body.classList.toggle('is-compact', c > 0.85);
+  };
+  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
+
+  addEventListener('scroll', onScroll, { passive: true });
+  addEventListener('resize', onScroll);
+  MOBILE.addEventListener('change', update);
+  update();
+}
+
 export function initShell() {
   initDrawer();
+  initCollapse();
 }
