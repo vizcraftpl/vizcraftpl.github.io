@@ -348,7 +348,6 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 }
 
 /* ---------- Views: Resume / Portfolio ---------- */
-body[data-view="resume"] [data-view="portfolio"], body[data-view="portfolio"] [data-view="resume"] { display: none !important; }
 .view-pill { position: fixed; top: var(--bar-top); left: calc(var(--edge) + var(--sidebar-w) + var(--vz-space-5)); z-index: 15; height: var(--bar-h);
   display: flex; align-items: center; padding: var(--vz-space-1); border-radius: var(--vz-radius-pill); }
 .view-pill .vz-segment button, .view-switch--phone button { display: inline-flex; align-items: center; gap: 8px; }

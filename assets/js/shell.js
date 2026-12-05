@@ -2,7 +2,7 @@
 import { $, $$, el, icon } from './dom.js';
 import { t, getLang, setLang } from './i18n.js';
 import { getTheme, onThemeChange } from './theme.js';
-import { getView, renderViewSwitch } from './view.js';
+import { renderViewSwitch } from './view.js';
 
 const MOBILE = matchMedia('(max-width: 959px)');
 
@@ -83,7 +83,7 @@ function renderLangSwitch(cv) {
 let spy;
 
 function renderNav(cv) {
-  const sections = $$('[data-nav-section]').filter((s) => s.dataset.view === getView());
+  const sections = $$('[data-nav-section]');
   const links = sections.map((section) =>
     el('li', {}, el('a', { href: `#${section.id}`, 'data-target': section.id },
       icon(section.dataset.navIcon ?? 'mdi:circle-small', 18),
