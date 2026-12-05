@@ -22,6 +22,15 @@ section_labels:
   embed_open:
     en: "Open here"
     pl: "Otwórz tutaj"
+  embed_live:
+    en: "Live"
+    pl: "Na żywo"
+  shots_show:
+    en: "Screenshots"
+    pl: "Zrzuty ekranu"
+  shots_empty:
+    en: "Screenshots coming soon."
+    pl: "Zrzuty ekranu wkrótce."
   embed_close:
     en: "Close"
     pl: "Zamknij"

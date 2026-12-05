@@ -4,7 +4,7 @@
 #   embed  - something to show live below the cards in an iframe: a file in this repo
 #            (e.g. assets/projects/my-tool.html) or any https link
 #   links  - several buttons: [{ label: {en, pl}, url, icon? }]
-#   image  - a screenshot (file in this repo or https link), shown when the card opens
+#   screenshots - list of images (files in this repo or https links); adds a "Screenshots" button that opens a gallery below
 #   embed_height - optional starting height in px (a file that reports its own height resizes itself)
 projects:
   - name: "Ticket Handling Performance Dashboard"
@@ -54,7 +54,8 @@ projects:
         url: "https://github.com/vizcraftpl/glowjob"
       - label: { en: "Android app", pl: "Aplikacja Android" }
         url: "https://github.com/vizcraftpl/glowjob-android"
-    image: "assets/img/projects/glowjob-android.png"   # drop the Android screenshot here
+    screenshots:
+      - "assets/img/projects/glowjob-android-1.png"   # drop the Android screenshots here
   - name: "Vizcraft & GlowJob themes"
     icon: mdi:palette-outline
     description:
@@ -87,3 +88,18 @@ projects:
       - "JavaScript"
     url: "https://github.com/vizcraftpl/d-sound"
     # embed: "https://..."   # add the live site address here to open it inside the portfolio
+    # screenshots:
+    #   - "assets/img/projects/d-sound-1.png"
+  - name: "La Caravelle website"
+    icon: famicons:restaurant-sharp
+    description:
+      en: "Placeholder: the website and social media I run for La Caravelle restaurant in Malmö."
+      pl: "Przykład: strona internetowa i media społecznościowe, które prowadzę dla restauracji La Caravelle w Malmö."
+    technologies:
+      - "Web"
+      - "Social media"
+    url: "https://lacaravelle.se"
+    embed: "https://lacaravelle.se"    # if the site refuses to load in a frame, use the "open in new tab" button or screenshots
+    embed_height: 640
+    # screenshots:
+    #   - "assets/img/projects/lacaravelle-1.png"
