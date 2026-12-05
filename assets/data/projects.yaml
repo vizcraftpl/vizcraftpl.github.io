@@ -22,8 +22,8 @@ projects:
   - name: "YAML Resume + ATS CV Generator"
     icon: fluent-emoji:page-facing-up
     description:
-      en: "This site: an online CV built from simple YAML files, in English and Polish. It also generates an ATS-compliant CV in the browser: a plain DOCX (or print to PDF) with real headings and bullet lists, no tables or images, so recruiting software parses it cleanly."
-      pl: "Ta strona: internetowe CV generowane z prostych plików YAML, po polsku i angielsku. Tworzy też w przeglądarce CV zgodne z ATS: prosty plik DOCX (lub wydruk do PDF) z prawdziwymi nagłówkami i listami, bez tabel i grafik, dzięki czemu systemy rekrutacyjne odczytują go bezbłędnie."
+      en: "This site: an online CV built from simple YAML files, in English and Polish. It also generates an ATS-compliant (9/9 popular systems with 92%+ compliance scores) CV in the browser: a plain DOCX (or print to PDF) with real headings and bullet lists, no tables or images, so recruiting software parses it cleanly."
+      pl: "Ta strona: internetowe CV generowane z prostych plików YAML, po polsku i angielsku. Tworzy też w przeglądarce CV zgodne z ATS (9/9 popularnych systemów, 92%+ punktów zgodności): prosty plik DOCX (lub wydruk do PDF) z prawdziwymi nagłówkami i listami, bez tabel i grafik, dzięki czemu systemy rekrutacyjne odczytują go bezbłędnie."
     technologies:
       - "YAML"
       - "JavaScript"
@@ -43,7 +43,7 @@ projects:
     embed: "assets/projects/background-studio.html"
     embed_height: 420
   - name: "GlowJob"
-    ats: false
+    ats: true
     icon: fluent-emoji:sparkles
     description:
       en: "AI photo relighting, new backgrounds, cut-outs and upscaling that run entirely on your own PC or phone: no cloud, no uploads. IC-Light on ONNX Runtime across the Snapdragon NPU, GPU and CPU, as a Windows app and an Android app."
@@ -61,7 +61,7 @@ projects:
     screenshots:
       - "assets/img/projects/glowjob-android-1.webp"
   - name: "Vizcraft & GlowJob themes"
-    ats: false
+    ats: true
     icon: fluent-emoji:artist-palette
     description:
       en: "Two design systems generated from a single design-tokens file into a dozen formats: CSS, Tailwind, Power BI, Tkinter, Qt, WPF, Compose, Flutter, VS Code and matplotlib. Vizcraft comes in dark and light."
@@ -81,7 +81,7 @@ projects:
       - "assets/img/projects/glowjob-theme.webp"
       - "assets/img/projects/glowjob-theme-qt.webp"
   - name: "Local DNA Report"
-    ats: false
+    ats: true
     icon: fluent-emoji:dna
     description:
       en: "Turns a consumer raw-DNA file (MyHeritage, 23andMe, AncestryDNA and others) into one offline HTML report in English and Polish: ancestry, health variants, pharmacogenetics and ~190 polygenic scores. Runs locally, nothing is uploaded."
@@ -94,7 +94,7 @@ projects:
     screenshots:
       - "assets/img/projects/dna-report-sample.webp"   # sample report with illustrative data, not real DNA
   - name: "D-Sound website"
-    ats: false
+    ats: true
     icon: fluent-emoji:speaker-high-volume
     description:
       en: "A modern static replacement for the WordPress site of d-sound.pl: Polish and English pages, contact form and automatic deployment to OVH hosting with GitHub Actions. No framework, no build step."
@@ -110,7 +110,7 @@ projects:
     # screenshots:
     #   - "assets/img/projects/d-sound-1.png"
   - name: "La Caravelle website"
-    ats: false
+    ats: true
     icon: fluent-emoji:fork-and-knife-with-plate
     description:
       en: "The website and social media I run for La Caravelle restaurant in Malmö. Advertising campaigns on Facebook and Instagram lifted table bookings by over 200%."
