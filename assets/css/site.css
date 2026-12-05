@@ -362,16 +362,33 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 
 /* ---------- Portfolio ---------- */
 .portfolio__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: var(--vz-space-3); align-items: start; }
-.project { display: flex; flex-direction: column; gap: var(--vz-space-3); }
-.project--open { grid-column: 1 / -1; }
+.cards__col { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: var(--vz-space-3); }
+.portfolio__grid.is-cols { display: flex; align-items: flex-start; }
+.project { display: flex; flex-direction: column; }
 .project__head { display: flex; align-items: center; gap: var(--vz-space-3); }
 .project__icon { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center; }
-.project__name { margin: 0; font-size: 18px; line-height: 1.25; }
+.project__name { margin: 0; flex: 1; min-width: 0; font-size: 18px; line-height: 1.25; }
+.project__more, .project__more-inner { display: contents; }
+.project__more-inner > * { margin-top: var(--vz-space-3); }
 .project__text { margin: 0; color: var(--vz-text-muted); line-height: 1.55; font-size: 14.5px; }
 .project__tags { display: flex; flex-wrap: wrap; gap: 6px; }
 .project__actions { display: flex; flex-wrap: wrap; gap: var(--vz-space-2); }
-.project__frame { border-radius: var(--vz-radius-card); overflow: hidden; border: 1px solid var(--vz-border); background: var(--vz-surface-2-solid); }
-.project__frame iframe { display: block; width: 100%; aspect-ratio: 1140 / 541; min-height: 360px; border: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .project__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s var(--vz-ease); }
+  .project__more-inner { display: block; overflow: hidden; min-height: 0; opacity: 0; transition: opacity .2s; }
+  .project:hover .project__more, .project:focus-within .project__more { grid-template-rows: 1fr; }
+  .project:hover .project__more-inner, .project:focus-within .project__more-inner { opacity: 1; }
+}
+
+/* The stage: the project that is open live, below the cards */
+.portfolio__stage { margin-top: var(--vz-space-4); padding: var(--vz-space-3); }
+.portfolio__stage[hidden] { display: none; }
+.stage__head { display: flex; align-items: center; gap: var(--vz-space-3); padding: 0 var(--vz-space-1) var(--vz-space-3); }
+.stage__tab, .stage__close { flex: none; width: 36px; height: 36px; display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid var(--vz-border); border-radius: 50%; background: var(--vz-surface-2); color: var(--vz-text); cursor: pointer; }
+.stage__tab:hover, .stage__close:hover { color: var(--vz-magenta-text); }
+.stage__frame { border-radius: var(--vz-radius-card); overflow: hidden; }
+.stage__frame iframe { display: block; width: 100%; border: 0; background: transparent; }
 
 /* Small phones: the top bar gets a second row for the Resume / Portfolio switch */
 @media (max-width: 480px) {

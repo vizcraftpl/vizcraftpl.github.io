@@ -38,3 +38,6 @@ ES modules need a server: `python -m http.server` and open http://localhost:8000
 
 ## Experience & Education timeline
 `assets/js/timeline.js` renders `experience.yaml` (companies with positions) and `education.yaml` into one `.vz-timeline`. An entry with end date "Present" gets the filled dot. Missing/blocked logos fall back to the `icon` field.
+
+## Portfolio projects
+`assets/data/projects.yaml` drives the cards. `url` is an external link; `embed` is a file in this repo (e.g. `assets/projects/background-studio.html`) or an https link that opens live in the stage below the cards. A local embed can post `{type: "vz-embed-height", height}` to its parent to size its frame, and can use `window.parent.vzBackground` (see background-studio.html).

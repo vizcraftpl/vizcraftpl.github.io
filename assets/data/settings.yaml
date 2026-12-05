@@ -19,6 +19,15 @@ section_labels:
   sample_hide:
     en: "Hide sample"
     pl: "Ukryj próbkę"
+  embed_open:
+    en: "Open here"
+    pl: "Otwórz tutaj"
+  embed_close:
+    en: "Close"
+    pl: "Zamknij"
+  embed_tab:
+    en: "Open in new tab"
+    pl: "Otwórz w nowej karcie"
   open_link:
     en: "Open"
     pl: "Otwórz"

@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Background Studio · Vizcraft</title>
+  <!-- A live project shown inside the Portfolio section (see projects.yaml, `embed`). It talks to the page's own
+       background (window.parent.vzBackground); opened on its own it falls back to a background of its own. -->
+  <link rel="stylesheet" href="../css/vizcraft.css">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/vizcraftpl/vizcraft-theme@main/css/vizcraft.css">
+  <script src="https://code.iconify.design/3/3.1.1/iconify.min.js"></script>
+  <style>
+    html, body { margin: 0; background: transparent; }
+    body { padding: 4px; }
+    .studio { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 24px; align-items: center; }
+    h1 { margin: 0 0 8px; font-size: 22px; letter-spacing: .04em; text-transform: uppercase; color: var(--vz-magenta-text); }
+    p { margin: 14px 0 16px; color: var(--vz-text-muted); line-height: 1.55; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+    .chip { min-height: 36px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--vz-border); background: var(--vz-surface-2);
+      color: var(--vz-text-muted); font: 600 13px var(--vz-font-sans); cursor: pointer; }
+    .chip[aria-pressed="true"] { border-color: var(--vz-magenta-text); color: var(--vz-magenta-text); background: var(--vz-magenta-tint); }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .frame { border-radius: 16px; overflow: hidden; border: 1px solid var(--vz-border); background: var(--vz-bg); display: grid; place-items: center; min-height: 220px; }
+    .frame img { display: block; width: 100%; height: auto; max-height: 300px; object-fit: contain; }
+    @media (max-width: 640px) { .studio { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body class="vz">
+  <main class="studio">
+    <div>
+      <h1 id="title"></h1>
+      <div class="vz-underline"></div>
+      <p id="blurb"></p>
+      <div class="chips" id="chips" role="group"></div>
+      <div class="actions">
+        <button type="button" class="vz-btn vz-btn-secondary" id="regen"></button>
+        <button type="button" class="vz-btn vz-btn-primary" id="download"></button>
+      </div>
+    </div>
+    <div class="frame"><img id="preview" alt=""></div>
+  </main>
+
+  <script type="module">
+    const TEXT = {
+      en: { title: 'Background Studio', blurb: 'The polygons behind this page are generated live. Freeze a frame and save it as a wallpaper.',
+            regen: 'Regenerate', download: 'Download PNG', screen: 'Screen', phone: '1080×1920 phone' },
+      pl: { title: 'Studio teł', blurb: 'Wielokąty w tle tej strony generują się na żywo. Zatrzymaj kadr i zapisz go jako tapetę.',
+            regen: 'Losuj ponownie', download: 'Pobierz PNG', screen: 'Ekran', phone: '1080×1920 telefon' },
+    };
+
+    const host = window.parent !== window ? window.parent : null;
+    let bg = null;
+    try { bg = host?.vzBackground ?? null; } catch { bg = null; }
+    if (!bg) { // opened on its own: use a background of our own
+      const { createBackground } = await import('../js/background.js');
+      const canvas = Object.assign(document.createElement('canvas'), {});
+      canvas.style.display = 'none';
+      document.body.append(canvas);
+      bg = createBackground(canvas);
+    }
+
+    const $ = (id) => document.getElementById(id);
+    const pageSize = () => [host?.innerWidth ?? innerWidth, host?.innerHeight ?? innerHeight];
+    const SIZES = [
+      { id: 'screen', label: (s) => `${s.screen}`, dims: pageSize },
+      { id: '1080p', label: () => '1920×1080', dims: () => [1920, 1080] },
+      { id: '1440p', label: () => '2560×1440', dims: () => [2560, 1440] },
+      { id: '4k', label: () => '4K', dims: () => [3840, 2160] },
+      { id: 'phone', label: (s) => s.phone, dims: () => [1080, 1920] },
+    ];
+    let size = '1080p';
+    const lang = () => (host?.document.documentElement.lang === 'pl' ? 'pl' : 'en');
+    const sizeById = (id) => SIZES.find((s) => s.id === id);
+
+    function renderText() {
+      const s = TEXT[lang()];
+      document.documentElement.lang = lang();
+      $('title').textContent = s.title;
+      $('blurb').textContent = s.blurb;
+      $('regen').textContent = s.regen;
+      $('download').textContent = s.download;
+      $('chips').replaceChildren(...SIZES.map((z) => {
+        const b = document.createElement('button');
+        b.type = 'button'; b.className = 'chip'; b.textContent = z.label(s);
+        b.setAttribute('aria-pressed', String(z.id === size));
+        b.onclick = () => { size = z.id; renderText(); refresh(); };
+        return b;
+      }));
+    }
+
+    let url = null;
+    async function refresh() {
+      const [w, h] = sizeById(size).dims();
+      const pw = 640;
+      const blob = await bg.exportPng(pw, Math.max(1, Math.round((pw * h) / w)));
+      const next = URL.createObjectURL(blob);
+      $('preview').src = next;
+      if (url) URL.revokeObjectURL(url);
+      url = next;
+    }
+
+    $('regen').onclick = () => { bg.regenerate(); refresh(); };
+    $('download').onclick = async () => {
+      const [w, h] = sizeById(size).dims();
+      const blob = await bg.exportPng(w, h);
+      const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(blob), download: `vizcraft-background-${w}x${h}.png` });
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    };
+
+    // Follow the page: theme and language live on the parent's <html>
+    const sync = () => { document.documentElement.dataset.theme = host?.document.documentElement.dataset.theme ?? 'dark'; renderText(); refresh(); };
+    if (host) new MutationObserver(sync).observe(host.document.documentElement, { attributes: true, attributeFilter: ['data-theme', 'lang'] });
+
+    // Tell the page how tall this embed is, so its frame can fit it exactly
+    const announce = () => host?.postMessage({ type: 'vz-embed-height', height: document.documentElement.scrollHeight }, location.origin);
+    new ResizeObserver(announce).observe(document.body);
+
+    sync();
+    setInterval(() => { if (!document.hidden) refresh(); }, 1500); // the page's background keeps drifting
+  </script>
+</body>
+</html>

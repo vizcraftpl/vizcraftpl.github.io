@@ -1,3 +1,9 @@
+# Projects shown in the Portfolio section. Fields:
+#   name, icon (iconify name), description {en, pl}, technologies [..]
+#   url    - external link (opens in a new tab; GitHub links read "View code")
+#   embed  - something to show live below the cards in an iframe: a file in this repo
+#            (e.g. assets/projects/my-tool.html) or any https link
+#   embed_height - optional starting height in px (a file that reports its own height resizes itself)
 projects:
   - name: "Ticket Handling Performance Dashboard"
     icon: logos:microsoft-power-bi
@@ -8,6 +14,8 @@ projects:
       - "Power BI"
       - "Microsoft Fabric"
     url: "https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"
+    embed: "https://app.powerbi.com/view?r=eyJrIjoiNGRmNjU4YzAtYjZiNi00NjIwLWFiZGUtN2EwNjNmMThlOTBmIiwidCI6ImIyMmE2MGM2LWIzMjAtNGE1ZS1iNTk5LWNjNzBlN2Q4YzEyYyJ9"
+    embed_height: 560
   - name: "YAML Resume Website"
     icon: pepicons-pop:cv
     description:
@@ -21,3 +29,13 @@ projects:
       - "Claude"
     url: "https://github.com/vizcraftpl/vizcraftpl.github.io"
  
+  - name: "Background Studio"
+    icon: mdi:vector-polygon
+    description:
+      en: "The polygon background of this site, live: regenerate it and download it as a wallpaper in common screen sizes."
+      pl: "Wielokątne tło tej strony na żywo: wylosuj je ponownie i pobierz jako tapetę w popularnych rozdzielczościach."
+    technologies:
+      - "Canvas"
+      - "JavaScript"
+    embed: "assets/projects/background-studio.html"
+    embed_height: 420
