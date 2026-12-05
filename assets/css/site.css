@@ -169,7 +169,7 @@ img { display: block; max-width: 100%; }
 
 /* ── Header ────────────────────────────────────────────────── */
 /* One-sentence pitch above the first section */
-.tagline { margin: 0; max-width: 900px; font-family: var(--vz-font-display); font-weight: 700;
+.tagline { margin: 0; padding: 0 var(--vz-space-5); max-width: 900px; font-family: var(--vz-font-display); font-weight: 700;
   font-size: clamp(26px, 3.2vw, 42px); line-height: 1.15; letter-spacing: -0.01em; color: var(--vz-text); }
 
 /* Sections are panels (theme: .vz-panel + .vz-section-title + .vz-underline); the first one starts level with the sidebar */
@@ -448,3 +448,8 @@ body:not(.is-ready) .stats { opacity: 0; }
   .tl__pos:hover .tl__more-inner, .tl__pos:focus-within .tl__more-inner { opacity: 1; }
   .tl__pos-head { border-bottom-color: transparent; }
 }
+
+/* Visual fixes: tagline lines up with the text inside the sections; top bar pills get room left and right */
+@media (max-width: 959px) { .tagline { padding: 0 var(--vz-space-4); } }
+.view-pill, .page-controls { padding-inline: var(--vz-space-3); }
+.cv-actions { margin-right: var(--vz-space-2); }
