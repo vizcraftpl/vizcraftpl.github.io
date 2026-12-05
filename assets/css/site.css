@@ -484,3 +484,33 @@ body:not(.is-ready) .stats { opacity: 0; }
 @media (max-width: 959px) { .footer { padding-inline: var(--vz-space-4); } }
 
 [data-action][aria-busy="true"] { opacity: .6; cursor: progress; }
+
+/* ---------- Phones: CV buttons live in the top bar next to Resume / Portfolio ---------- */
+.cv-actions--phone { display: none; }
+@media (max-width: 959px) {
+  .cv-actions--phone { display: flex; border-right: 0; padding-right: 0; margin-right: 0; }
+  .cv-actions--phone .icon-btn { width: 40px; height: 40px; }
+  .sidebar__actions, .sidebar__rule--actions { display: none; }
+}
+@media (max-width: 480px) {
+  .view-switch--phone { order: 10; flex: 1 0 calc(100% - 100px); min-width: 0; }
+  .cv-actions--phone { order: 10; }
+}
+
+/* ---------- Phones: tighter timeline ---------- */
+@media (max-width: 600px) {
+  .career__list { padding-left: 24px; gap: 16px; }
+  .career__list::before { left: 5px; top: 18px; bottom: 18px; }
+  .vz-timeline > .tl__item::before { left: -24px; top: 11px; width: 14px; height: 14px; }
+  .tl__item { gap: 6px; }
+  .tl__head { gap: 10px; }
+  .tl__mark { width: 36px; height: 36px; border-radius: 9px; }
+  .tl__org { font-size: 1rem; }
+  .tl__meta, .tl__dates { font-size: .78rem; }
+  .tl__positions { margin-left: 8px; padding-left: 16px; gap: 8px; }
+  .tl__pos { padding: 6px 8px; }
+  .tl__pos::before { left: -17.5px; top: 12px; }
+  .tl__pos::after { left: -9.5px; top: 17px; width: 10px; }
+  .tl__pos-head { padding-bottom: 5px; font-size: .92rem; }
+  .tl__list { margin-top: 6px; padding-left: 15px; gap: 4px; font-size: .84rem; line-height: 1.42; }
+}
