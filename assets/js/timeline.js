@@ -49,7 +49,9 @@ function school(e) {
 // Focus: the entry nearest a reading line (40% down the viewport) is highlighted.
 let focusBound = false;
 function updateFocus() {
-  const line = innerHeight * 0.4;
+  // Reading line sits 40% down the visible area, below any fixed header (phone)
+  const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+  const line = top + (innerHeight - top) * 0.4;
   const targets = [...document.querySelectorAll('#timeline .tl__pos, #timeline > .tl__item:not(:has(.tl__pos))')];
   let best = null, bestD = Infinity;
   for (const n of targets) {
