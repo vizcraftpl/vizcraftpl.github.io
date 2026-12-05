@@ -33,7 +33,7 @@ function job(c) {
       el('div', { class: 'tl__who' },
         el('h3', { class: 'tl__org', text: t(c.company) }),
         el('span', { class: 'tl__meta', text: [t(c.location), range(c.start_date, c.end_date)].filter(Boolean).join(' · ') }))),
-    ...(c.positions ?? []).map((p, i) => position(p, i === 0)));
+    el('div', { class: 'tl__positions' }, ...(c.positions ?? []).map((p) => position(p, true))));
   if (isCurrent(c.end_date)) li.setAttribute('aria-current', 'true');
   return li;
 }
@@ -46,6 +46,33 @@ function school(e) {
         el('span', { class: 'tl__meta', text: [t(e.degree), e.year].filter(Boolean).join(' · ') }))));
 }
 
+// Focus: the entry nearest a reading line (40% down the viewport) is highlighted.
+let focusBound = false;
+function updateFocus() {
+  const line = innerHeight * 0.4;
+  const targets = [...document.querySelectorAll('#timeline .tl__pos, #timeline > .tl__item:not(:has(.tl__pos))')];
+  let best = null, bestD = Infinity;
+  for (const n of targets) {
+    const r = n.getBoundingClientRect();
+    const d = line >= r.top && line <= r.bottom ? 0 : Math.min(Math.abs(r.top - line), Math.abs(r.bottom - line));
+    if (d < bestD) { bestD = d; best = n; }
+  }
+  document.querySelectorAll('#timeline .is-focus').forEach((n) => n.classList.remove('is-focus'));
+  best?.classList.add('is-focus');
+  best?.closest('.tl__item')?.classList.add('is-focus');
+}
+function bindFocus() {
+  if (focusBound) return;
+  focusBound = true;
+  let raf = 0;
+  const tick = () => { cancelAnimationFrame(raf); raf = requestAnimationFrame(updateFocus); };
+  addEventListener('scroll', tick, { passive: true });
+  addEventListener('resize', tick);
+  document.addEventListener('toggle', tick, true);
+}
+
 export function renderTimeline(cv) {
   $('#timeline').replaceChildren(...(cv.experience ?? []).map(job), ...(cv.education ?? []).map(school));
+  bindFocus();
+  updateFocus();
 }
