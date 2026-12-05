@@ -1,7 +1,8 @@
 /* vizcraft.pl site styles. Tokens and components come from vizcraft.css (the Vizcraft theme);
    this file only does layout and the site-specific pieces. */
 
-html { scroll-behavior: smooth; scroll-padding-top: var(--vz-space-6); }
+:root { --bar-top: var(--vz-space-5); --bar-h: 54px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4)); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; min-height: 100vh; }
 img { display: block; max-width: 100%; }
@@ -14,32 +15,45 @@ img { display: block; max-width: 100%; }
 /* ── Layout: sticky sidebar + scrolling content ────────────── */
 .layout {
   position: relative; z-index: 1;
-  max-width: 1320px; margin: 0 auto; padding: var(--vz-space-6);
+  max-width: 1320px; margin: 0 auto;
+  padding: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4)) var(--vz-space-6) var(--vz-space-6);
   display: flex; align-items: flex-start; gap: var(--vz-space-6);
 }
 .content { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; gap: var(--vz-space-7); }
 
 /* ── Sidebar ───────────────────────────────────────────────── */
 .sidebar {
-  flex: 0 0 320px; position: sticky; top: var(--vz-space-6);
-  max-height: calc(100vh - 2 * var(--vz-space-6)); overflow-y: auto; scrollbar-width: thin;
+  flex: 0 0 320px; position: sticky; top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4));
+  max-height: calc(100vh - var(--bar-top) - var(--bar-h) - var(--vz-space-4) - var(--vz-space-6)); overflow-y: auto; scrollbar-width: thin;
   display: flex; flex-direction: column; gap: var(--vz-space-4);
 }
-.content__logo { align-self: flex-start; }
-.content__logo img { width: 160px; height: auto; }
 .sidebar__rule { width: 100%; height: 1px; margin: 0; border: 0; background: var(--vz-border); }
 .sidebar__actions { display: flex; flex-direction: column; gap: var(--vz-space-2); }
 .sidebar__actions .vz-btn { width: 100%; }
 .sidebar__business { margin: 0; font-size: 12px; line-height: 1.5; color: var(--vz-text-faint); }
 
-/* Large portrait with a thin brand-gradient frame, name underneath */
-.portrait { margin: 0; padding: 2px; border-radius: calc(var(--vz-radius-card) + 4px);
-  background: linear-gradient(135deg, var(--vz-magenta-bright), var(--vz-cyan)); }
-.portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
-  border-radius: calc(var(--vz-radius-card) + 2px); background: var(--vz-surface-2-solid); }
-.profile { display: flex; flex-direction: column; gap: var(--vz-space-1); }
+/* Round photo with the brand's animated highlight: a turning magenta, cyan, amber ring and a soft glow behind it */
+.portrait {
+  position: relative; align-self: center; width: 220px; aspect-ratio: 1; margin: var(--vz-space-3) 0 var(--vz-space-2);
+  padding: 4px; border-radius: 50%;
+  background: conic-gradient(from var(--vz-angle), var(--vz-magenta-bright), var(--vz-cyan), var(--vz-amber), var(--vz-magenta-bright));
+  animation: vz-spin var(--vz-duration-highlight) linear infinite;
+}
+.portrait::before {
+  content: ""; position: absolute; inset: -6px; z-index: -1; border-radius: 50%;
+  background: inherit; filter: blur(22px); opacity: 0.55;
+  animation: glow-breathe var(--vz-duration-highlight) ease-in-out infinite;
+}
+.portrait img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover;
+  border: 4px solid var(--vz-surface-1-solid); background: var(--vz-surface-2-solid); }
+@keyframes glow-breathe { 0%, 100% { opacity: 0.4; transform: scale(0.97); } 50% { opacity: 0.75; transform: scale(1.04); } }
+@media (prefers-reduced-motion: reduce) { .portrait, .portrait::before { animation: none; } }
+[data-theme="light"] .portrait::before { opacity: 0.35; }
+
+.profile { display: flex; flex-direction: column; align-items: center; gap: var(--vz-space-2); text-align: center; }
 .profile__name { margin: 0; font-size: 28px; line-height: 1.1; letter-spacing: -0.01em; }
-.profile__role { margin: var(--vz-space-1) 0 0; font-size: 15px; font-weight: 600; color: var(--vz-magenta-text); }
+.profile__headline { margin: 0; font-size: 12px; font-weight: 600; line-height: 1.5; letter-spacing: 0.1em; text-transform: uppercase; color: var(--vz-cyan); }
+[data-theme="light"] .profile__headline { color: var(--vz-focus); } /* darker cyan, readable on white */
 .profile__location { margin: 0; display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--vz-text-muted); }
 
 /* Section nav: vertical pills; the current one gets the design system's .vz-active highlight */
@@ -64,8 +78,14 @@ img { display: block; max-width: 100%; }
 .contacts a:hover { border-color: var(--vz-magenta-text); box-shadow: var(--vz-glow-button); }
 
 /* ── Language + theme, top right corner ─────────────────────── */
+.brand-pill {
+  position: fixed; top: var(--bar-top); left: var(--edge); z-index: 15;
+  display: flex; align-items: center; height: var(--bar-h); padding: 0 var(--vz-space-5);
+  border-radius: var(--vz-radius-pill);
+}
+.brand-pill img { width: 140px; height: auto; }
 .page-controls {
-  position: fixed; top: var(--vz-space-5); right: var(--vz-space-5); z-index: 15;
+  position: fixed; top: var(--bar-top); right: var(--edge); z-index: 15; height: var(--bar-h);
   display: flex; align-items: center; gap: var(--vz-space-2);
   padding: var(--vz-space-1); border-radius: var(--vz-radius-pill);
 }
@@ -83,7 +103,6 @@ img { display: block; max-width: 100%; }
 /* ── Header ────────────────────────────────────────────────── */
 .hero { min-height: 420px; display: flex; flex-direction: column; justify-content: center; gap: var(--vz-space-5);
   padding: var(--vz-space-5) 0 var(--vz-space-2); }
-.hero__eyebrow { font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--vz-cyan); }
 .hero__tagline { margin: 0; max-width: 820px; font-family: var(--vz-font-display); font-weight: 700;
   font-size: clamp(30px, 3.6vw, 48px); line-height: 1.15; letter-spacing: -0.01em; color: var(--vz-text); }
 
@@ -100,9 +119,10 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
 [data-theme="light"] .vz-panel { background: rgb(255 255 255 / 0.82); }
 
 @media (max-width: 959px) {
-  .page-controls { display: none; }
+  .page-controls, .brand-pill { display: none; }
   /* No stacking context on .layout here, so the drawer can sit above the top bar and scrim */
   .layout { display: block; padding: var(--vz-space-4); z-index: auto; }
+  .sidebar { top: 0; }
   .content { position: relative; z-index: 1; }
   .topbar {
     position: sticky; top: var(--vz-space-2); z-index: 10;
@@ -111,7 +131,6 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
     display: flex; align-items: center; gap: var(--vz-space-3);
   }
   .topbar__logo { margin-right: auto; }
-  .content__logo { display: none; } /* the top bar shows it */
   .topbar__logo img { width: 132px; height: auto; }
   .topbar__menu {
     display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;

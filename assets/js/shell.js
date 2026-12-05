@@ -24,22 +24,15 @@ function renderThemeToggle(cv) {
 }
 
 // ── Profile + header ────────────────────────────────────────
-function currentRole(cv) {
-  const job = cv.experience?.[0];
-  return { title: t(job?.positions?.[0]?.job_title), location: t(cv.contact?.location?.value) };
-}
-
 function renderProfile(cv) {
   const name = t(cv.name);
-  const { title, location } = currentRole(cv);
   document.title = `${name} · Vizcraft.pl`;
   $('#profile-name').textContent = name;
-  $('#profile-role').textContent = title;
-  $('#profile-location').textContent = location;
+  $('#profile-headline').textContent = t(cv.headline);
+  $('#profile-location').textContent = t(cv.contact?.location?.value);
   $('#profile-photo').alt = name;
   if (cv.photo) $('#profile-photo').src = cv.photo;
 
-  $('#hero-headline').textContent = t(cv.headline);
   $('#hero-tagline').textContent = t(cv.tagline);
 
   const business = $('#business');

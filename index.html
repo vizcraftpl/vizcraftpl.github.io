@@ -36,7 +36,9 @@
   </header>
   <div class="scrim" id="scrim" hidden></div>
 
-  <!-- Desktop: language and theme, top right corner of the page -->
+  <!-- Desktop: logo pill top left (above the sidebar), language and theme top right -->
+  <a href="#about" class="brand-pill vz-panel"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="140" height="26"></a>
+
   <div class="page-controls vz-panel">
     <div class="vz-segment" data-lang-switch role="group" aria-label="Language"></div>
     <button type="button" class="theme-toggle" data-theme-toggle aria-pressed="false">
@@ -50,12 +52,12 @@
 
     <aside class="sidebar vz-panel" id="sidebar" aria-label="Profile">
       <figure class="portrait">
-        <img id="profile-photo" src="assets/img/portrait.webp" alt="" width="640" height="800">
+        <img id="profile-photo" src="assets/img/avatar.webp" alt="" width="480" height="480">
       </figure>
 
       <div class="profile">
         <h1 class="profile__name" id="profile-name"></h1>
-        <p class="profile__role" id="profile-role"></p>
+        <p class="profile__headline" id="profile-headline"></p>
         <p class="profile__location"><span class="iconify" data-icon="mdi:map-marker-outline" data-width="16" aria-hidden="true"></span><span id="profile-location"></span></p>
       </div>
 
@@ -83,9 +85,7 @@
     </aside>
 
     <main class="content" id="content">
-      <a href="#about" class="content__logo"><img class="logo" data-logo src="assets/img/vizcraft-logo-dark.svg" alt="Vizcraft.pl" width="160" height="30"></a>
       <header class="hero" id="about" data-nav-section data-nav-label="about" data-nav-icon="mdi:account-outline">
-        <span class="hero__eyebrow" id="hero-headline"></span>
         <p class="hero__tagline" id="hero-tagline"></p>
       </header>
 
