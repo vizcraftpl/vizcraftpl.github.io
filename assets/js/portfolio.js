@@ -48,6 +48,13 @@ addEventListener('message', (e) => {
   if (frame && e.source === frame.contentWindow) frame.style.height = `${Math.ceil(e.data.height)}px`;
 });
 
+// A screenshot (path or https link); quietly absent if the file is missing
+function projectImage(p) {
+  const img = el('img', { class: 'project__image', src: p.image, alt: p.image_alt ? t(p.image_alt) : p.name, loading: 'lazy' });
+  img.addEventListener('error', () => img.remove());
+  return img;
+}
+
 // ── Cards ───────────────────────────────────────────────────
 function projectCard(p, index) {
   const isCode = /github\.com/.test(p.url ?? '');
@@ -67,6 +74,12 @@ function projectCard(p, index) {
     });
     actions.append(toggle);
   }
+  // Extra links: a list of { label {en,pl}, url, icon? }
+  for (const link of p.links ?? []) {
+    const gh = /github\.com/.test(link.url ?? '');
+    actions.append(el('a', { class: 'vz-btn vz-btn-secondary', href: link.url, target: '_blank', rel: 'noopener' },
+      icon(link.icon ?? (gh ? 'mdi:github' : 'mdi:open-in-new'), 20), el('span', { text: t(link.label) })));
+  }
   if (p.url) {
     actions.append(el('a', { class: 'vz-btn vz-btn-secondary', href: p.url, target: '_blank', rel: 'noopener' },
       icon(isCode ? 'mdi:github' : 'mdi:open-in-new', 20), el('span', { text: labelOf(isCode ? 'view_code' : 'open_link') })));
@@ -77,6 +90,7 @@ function projectCard(p, index) {
       el('span', { class: 'project__icon' }, icon(p.icon ?? 'mdi:folder-outline', 30)),
       el('h3', { class: 'project__name', text: p.name })),
     el('div', { class: 'project__more' }, el('div', { class: 'project__more-inner' },
+      p.image ? projectImage(p) : null,
       el('p', { class: 'project__text', text: t(p.description).trim() }),
       el('div', { class: 'project__tags' },
         ...(p.technologies ?? []).map((tech, i) => el('span', { class: `vz-tag${TAG_COLORS[(i + index) % TAG_COLORS.length]}`, text: tech }))),

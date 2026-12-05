@@ -461,3 +461,5 @@ body:not(.is-ready) .stats { opacity: 0; }
 .vz-segment button[aria-pressed="false"]:hover { color: var(--vz-text); }
 .vz-segment button, .side-nav a { transition: box-shadow var(--vz-duration-fast) var(--vz-ease), border-color var(--vz-duration-fast) var(--vz-ease), color var(--vz-duration-fast) var(--vz-ease), background-color var(--vz-duration-fast) var(--vz-ease); }
 .vz-segment button { border: 1px solid transparent; }
+
+.project__image { display: block; width: 100%; max-height: 260px; object-fit: contain; border-radius: var(--vz-radius-control); background: var(--vz-surface-2-solid); border: 1px solid var(--vz-border); }
