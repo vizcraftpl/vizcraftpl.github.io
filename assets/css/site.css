@@ -1,7 +1,7 @@
 /* vizcraft.pl site styles. Tokens and components come from vizcraft.css (the Vizcraft theme);
    this file only does layout and the site-specific pieces. */
 
-:root { --sidebar-w: 320px; --bar-top: var(--vz-space-5); --bar-h: 62px; --edge: max(var(--vz-space-6), calc((100vw - 1320px) / 2 + var(--vz-space-6))); }
+:root { --sidebar-w: 320px; --bar-top: var(--vz-space-5); --bar-h: 62px; --edge: max(var(--vz-space-6), calc((100% - 1320px) / 2 + var(--vz-space-6))); /* % not vw: vw counts the scrollbar, which shifted the pills against the sidebar */ }
 html { scroll-behavior: smooth; scroll-padding-top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4)); }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
 body { margin: 0; min-height: 100vh; }
@@ -453,3 +453,11 @@ body:not(.is-ready) .stats { opacity: 0; }
 @media (max-width: 959px) { .tagline { padding: 0 var(--vz-space-4); } }
 .view-pill, .page-controls { padding-inline: var(--vz-space-3); }
 .cv-actions { margin-right: var(--vz-space-2); }
+
+/* Hover glow on inactive buttons */
+.side-nav a:not(.vz-active):hover, .icon-btn:hover, .theme-toggle:hover, .stage__tab:hover, .stage__close:hover,
+.vz-segment button[aria-pressed="false"]:hover, .chip:hover {
+  border-color: var(--vz-magenta-text); box-shadow: var(--vz-glow-button); }
+.vz-segment button[aria-pressed="false"]:hover { color: var(--vz-text); }
+.vz-segment button, .side-nav a { transition: box-shadow var(--vz-duration-fast) var(--vz-ease), border-color var(--vz-duration-fast) var(--vz-ease), color var(--vz-duration-fast) var(--vz-ease), background-color var(--vz-duration-fast) var(--vz-ease); }
+.vz-segment button { border: 1px solid transparent; }
