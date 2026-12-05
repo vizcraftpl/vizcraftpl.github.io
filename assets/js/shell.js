@@ -98,6 +98,46 @@ function renderNav(cv) {
   sections.forEach((s) => spy.observe(s));
 }
 
+// ── Fit the desktop sidebar to the window height ────────────
+// Zooming in or a short window leaves less room, so the sidebar's content scales down (never
+// below 30%) instead of growing a scrollbar. The margin pulls the panel in to the scaled height.
+function initFit() {
+  const sidebar = $('#sidebar'), inner = $('#sidebar-inner');
+  const MIN = 0.3;
+
+  // The inner box is laid out at width/scale, so a smaller scale also means fewer wrapped lines.
+  // Height at scale f is therefore not simply natural * f; bisect for the largest f that fits.
+  const heightAt = (f) => { inner.style.setProperty('--fit', f); return inner.offsetHeight * f; };
+
+  const fit = () => {
+    inner.style.marginBottom = '0px';
+    let f = 1;
+    if (!MOBILE.matches) {
+      const cs = getComputedStyle(sidebar);
+      const room = parseFloat(cs.maxHeight)
+        - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom)
+        - parseFloat(cs.borderTopWidth) - parseFloat(cs.borderBottomWidth);
+      if (heightAt(1) > room) {
+        let lo = MIN, hi = 1;
+        for (let n = 0; n < 9; n++) {
+          const mid = (lo + hi) / 2;
+          if (heightAt(mid) <= room) lo = mid; else hi = mid;
+        }
+        f = lo;
+      }
+    }
+    inner.style.setProperty('--fit', f.toFixed(4));
+    // Pull the panel in to the scaled height (the unscaled layout box is taller)
+    inner.style.marginBottom = f < 1 ? `${-(inner.offsetHeight * (1 - f))}px` : '0px';
+  };
+
+  new ResizeObserver(fit).observe(inner);
+  addEventListener('resize', fit);
+  MOBILE.addEventListener('change', fit);
+  document.fonts?.ready.then(fit);
+  fit();
+}
+
 // ── Mobile drawer ───────────────────────────────────────────
 function initDrawer() {
   const btn = $('#menu-btn'), sidebar = $('#sidebar'), scrim = $('#scrim');
@@ -152,6 +192,7 @@ function initCollapse() {
 }
 
 export function initShell() {
+  initFit();
   initDrawer();
   initCollapse();
 }

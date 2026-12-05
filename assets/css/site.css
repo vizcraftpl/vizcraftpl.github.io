@@ -24,8 +24,12 @@ img { display: block; max-width: 100%; }
 /* ── Sidebar ───────────────────────────────────────────────── */
 .sidebar {
   flex: 0 0 var(--sidebar-w); position: sticky; top: calc(var(--bar-top) + var(--bar-h) + var(--vz-space-4));
-  max-height: calc(100vh - var(--bar-top) - var(--bar-h) - var(--vz-space-4) - var(--vz-space-6)); overflow-y: auto; scrollbar-width: thin;
+  max-height: calc(100vh - var(--bar-top) - var(--bar-h) - var(--vz-space-4) - var(--vz-space-6));
+  overflow: hidden; /* never a scrollbar on desktop: .sidebar__inner scales down to fit instead (see shell.js) */
+}
+.sidebar__inner {
   display: flex; flex-direction: column; gap: var(--vz-space-4);
+  --fit: 1; width: calc(100% / var(--fit)); transform: scale(var(--fit)); transform-origin: top left;
 }
 .sidebar__rule { width: 100%; height: 1px; margin: 0; border: 0; background: var(--vz-border); }
 .sidebar__actions { display: flex; flex-direction: column; gap: var(--vz-space-2); }
@@ -175,6 +179,7 @@ body:not(.is-ready) .hero > *, body:not(.is-ready) .profile, body:not(.is-ready)
   }
   .drawer-open .sidebar { transform: none; }
   .drawer-open { overflow: hidden; }
+  .sidebar { overflow-y: auto; scrollbar-width: thin; } /* the drawer may scroll on a very short phone */
   .hero { min-height: 50vh; }
   html { scroll-padding-top: 88px; }
 }
