@@ -75,7 +75,7 @@ img { display: block; max-width: 100%; }
 .side-nav a.vz-active { --vz-fill: var(--vz-surface-1-solid); color: var(--vz-text); }
 .side-nav a.vz-active .iconify { color: var(--vz-magenta-text); }
 
-.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--vz-space-2); }
+.contacts { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: var(--vz-space-2); }
 .contacts a, .contacts li > span {
   display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px;
   border: 1px solid var(--vz-border); border-radius: 50%; background: var(--vz-surface-2);
