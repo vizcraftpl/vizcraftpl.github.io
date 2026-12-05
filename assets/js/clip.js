@@ -22,3 +22,18 @@ export function initTopClip() {
   addEventListener('resize', update);
   update();
 }
+
+// Room below the last section, so scrolling or navigating to it can put it at the top like any other section.
+export function initTailSpace() {
+  const content = $('#content');
+  const last = [...document.querySelectorAll('[data-nav-section]')].pop();
+  if (!last) return;
+  const update = () => {
+    const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
+    const gap = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--vz-space-6')) || 32;
+    content.style.paddingBottom = `${Math.max(0, innerHeight - top - last.offsetHeight - gap)}px`;
+  };
+  new ResizeObserver(update).observe(last);
+  addEventListener('resize', update);
+  update();
+}

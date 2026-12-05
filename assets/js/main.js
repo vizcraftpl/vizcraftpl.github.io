@@ -6,7 +6,7 @@ import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
 import { renderSections } from './sections.js';
 import { initTheme } from './theme.js';
-import { initTopClip } from './clip.js';
+import { initTopClip, initTailSpace } from './clip.js';
 
 window.vzBackground = createBackground(document.getElementById('bg-canvas'));
 document.documentElement.lang = getLang();
@@ -14,6 +14,7 @@ initTheme();
 initShell();
 initFocus();
 initTopClip();
+initTailSpace();
 
 try {
   const cv = await loadCv();
