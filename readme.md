@@ -44,3 +44,13 @@ ES modules need a server: `python -m http.server` and open http://localhost:8000
 
 ## CV download and print
 `assets/js/cv-export.js` builds an ATS-friendly .docx in the browser from the YAML (in the language the page is showing) and a clean print/PDF page from the same content. JSZip is vendored in `assets/vendor/` and loaded only when downloading. `ats_docx.py` is the original command-line version of the same layout.
+
+## Deploying to OVH (GitHub Actions)
+`.github/workflows/deploy-ovh.yml` checks local links, then uploads the site to the OVH hosting over SFTP on every push to `main`. It skips `CNAME`, `readme.md`, `ats_docx.py`, `.vscode/` and dotfiles. Set up once:
+
+1. Repo **Settings > Environments**: create `production` (optionally require a reviewer).
+2. In that environment add secrets `OVH_FTP_HOST` (the SFTP host, no `sftp://` needed), `OVH_FTP_USER`, `OVH_FTP_PASSWORD`. These are this site's own login, not shared with other repos.
+3. Variables: `OVH_REMOTE_DIR` (default `www`, the web root), `OVH_HOME_DIR` (your OVH home, e.g. `/homez.XXX/login`; leave empty to use the login directory), `OVH_SFTP_PORT` (default `22`), `OVH_KNOWN_HOSTS` (host key lines, optional).
+4. **Actions > Deploy to OVH > Run workflow** with *dry run* on, then off. Pushes to `main` deploy from then on.
+
+Pushes never delete remote files. To clear files that are not in the repo, run by hand with *delete_remote* on, after a dry run and a backup.
