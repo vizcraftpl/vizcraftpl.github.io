@@ -405,3 +405,15 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .topbar .vz-segment button { min-width: 34px; padding: 0 8px; }
   .topbar .theme-toggle, .topbar__menu { width: 40px; height: 40px; }
 }
+
+/* ---------- Stats strip above About ---------- */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--vz-space-3); }
+.stat { display: flex; flex-direction: column; gap: 4px; padding: var(--vz-space-4); }
+.stat__value { font: 700 34px/1.1 var(--vz-font-display); color: var(--vz-text); }
+.stat__value--magenta { color: var(--vz-magenta-text); }
+.stat__value--cyan { color: var(--vz-cyan); }
+.stat__value--green { color: var(--vz-green); }
+.stat__value--amber { color: var(--vz-amber); }
+.stat__label { font-size: 14px; color: var(--vz-text-muted); line-height: 1.35; }
+body:not(.is-ready) .stats { opacity: 0; }
+.stats { transition: opacity var(--vz-duration-slow) var(--vz-ease); }

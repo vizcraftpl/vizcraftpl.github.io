@@ -95,6 +95,7 @@ section_labels:
 
 data_files:
   - data.yaml
+  - stats.yaml
   - experience.yaml
   - education.yaml
   - skills.yaml
