@@ -37,19 +37,19 @@ function buildModel(cv) {
   ];
   if (skills.length) sections.push({ title: label('skills', 'Skills'), blocks: skills });
 
+  // One entry per position, each repeating the company, so an ATS never has to guess which employer a role belongs to:
+  //   Job Title                          Month Year – Month Year
+  //   Company | Location
+  //   • bullets
+  const range = (start, end) => [t(start), t(end)].filter(Boolean).join(' – ');
   const jobs = (cv.experience ?? []).flatMap((job) => {
-    const dates = [t(job.start_date), t(job.end_date)].filter(Boolean).join(' - ');
-    const right = [t(job.location), dates].filter(Boolean).join('  |  ');
-    const blocks = [{ type: 'row', left: t(job.company), right, bold: true }];
-    const positions = job.positions ?? [];
-    for (const pos of positions) {
-      const pd = [t(pos.start_date), t(pos.end_date)].filter(Boolean).join(' - ');
-      blocks.push(positions.length > 1
-        ? { type: 'row', left: t(pos.job_title), right: pd, bold: false }
-        : { type: 'sub', text: t(pos.job_title) });
-      for (const r of pos.responsibilities ?? []) blocks.push({ type: 'bullet', text: t(r) });
-    }
-    return blocks;
+    const employer = [t(job.company), t(job.location)].filter(Boolean).join(' | ');
+    const positions = job.positions?.length ? job.positions : [{ job_title: '', start_date: job.start_date, end_date: job.end_date }];
+    return positions.flatMap((pos) => [
+      { type: 'row', left: t(pos.job_title) || t(job.company), right: range(pos.start_date, pos.end_date), bold: true },
+      { type: 'sub', text: employer },
+      ...(pos.responsibilities ?? []).map((r) => ({ type: 'bullet', text: t(r) })),
+    ]);
   });
   if (jobs.length) sections.push({ title: label('experience', 'Experience'), blocks: jobs });
 
