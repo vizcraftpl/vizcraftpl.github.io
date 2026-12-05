@@ -12,8 +12,10 @@ let pointer = null;
 let current = null;
 let bound = false;
 
+// Innermost units only: a card wins over the group it sits in; a group with no cards counts itself.
+const leaves = (root) => $$(UNIT, root).filter((u) => !u.querySelector(UNIT));
 const candidatesIn = (section) => {
-  const units = $$(UNIT, section);
+  const units = leaves(section);
   return units.length ? units : [section];
 };
 
@@ -29,8 +31,11 @@ function nearest(list, y) {
 
 function pick() {
   if (canHover.matches && pointer) {
-    const hit = document.elementFromPoint(pointer.x, pointer.y)?.closest(SECTION);
-    if (hit) return nearest(candidatesIn(hit), pointer.y);
+    const under = document.elementFromPoint(pointer.x, pointer.y);
+    const unit = under?.closest(UNIT);
+    if (unit && !unit.querySelector(UNIT)) return unit;
+    const scope = unit ?? under?.closest(SECTION);
+    if (scope) return nearest(scope.matches(UNIT) ? leaves(scope) : candidatesIn(scope), pointer.y);
   }
   const top = parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop) || 0;
   const y = top + (innerHeight - top) * 0.4;

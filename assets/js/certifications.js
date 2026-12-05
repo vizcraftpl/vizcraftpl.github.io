@@ -15,8 +15,8 @@ function certCard(item, index) {
       item.issuer ? el('span', { class: 'cert__issuer', text: item.issuer }) : null,
       item.date ? el('span', { class: 'cert__date', text: t(item.date) }) : null),
   ];
-  if (!item.url) return el('div', { class: 'vz-card cert' }, ...body);
-  return el('a', { class: 'vz-card cert cert--link', href: item.url, target: '_blank', rel: 'noopener' },
+  if (!item.url) return el('div', { class: 'vz-card cert', 'data-focus-unit': '' }, ...body);
+  return el('a', { class: 'vz-card cert cert--link', 'data-focus-unit': '', href: item.url, target: '_blank', rel: 'noopener' },
     ...body, icon('mdi:arrow-top-right', 18));
 }
 

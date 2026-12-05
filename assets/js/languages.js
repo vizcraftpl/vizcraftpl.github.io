@@ -5,7 +5,7 @@ import { t } from './i18n.js';
 function languageCard(lang) {
   const name = t(lang.name);
   const level = Math.max(0, Math.min(100, Number(lang.level) || 0));
-  return el('article', { class: 'vz-card lang' },
+  return el('article', { class: 'vz-card lang', 'data-focus-unit': '' },
     el('header', { class: 'lang__head' },
       el('span', { class: 'lang__flag' }, icon(lang.icon ?? 'circle-flags:un', 36)),
       el('div', { class: 'lang__text' },
