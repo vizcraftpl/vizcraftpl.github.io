@@ -3,9 +3,11 @@ import { createBackground } from './background.js';
 import { loadCv } from './data.js';
 import { getLang, onLangChange } from './i18n.js';
 import { initShell, renderShell } from './shell.js';
+import { initTheme } from './theme.js';
 
 window.vzBackground = createBackground(document.getElementById('bg-canvas'));
 document.documentElement.lang = getLang();
+initTheme();
 initShell();
 
 try {

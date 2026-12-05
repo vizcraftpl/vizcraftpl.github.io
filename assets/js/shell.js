@@ -1,6 +1,7 @@
 // The page shell: sidebar (profile, language, section nav, CV actions, contacts) and the page header.
 import { $, $$, el, icon } from './dom.js';
 import { t, getLang, setLang } from './i18n.js';
+import { getTheme, onThemeChange } from './theme.js';
 
 const MOBILE = matchMedia('(max-width: 959px)');
 
@@ -8,6 +9,18 @@ const MOBILE = matchMedia('(max-width: 959px)');
 function renderLabels(cv) {
   for (const node of $$('[data-label]')) node.textContent = t(cv.section_labels?.[node.dataset.label]);
   for (const node of $$('[data-soon]')) node.title = t(cv.section_labels?.coming_soon);
+  renderThemeToggle(cv);
+}
+
+// The toggle shows a moon on dark pages and a sun on light ones, and says what a click does.
+function renderThemeToggle(cv) {
+  const light = getTheme() === 'light';
+  const label = t(cv.section_labels?.[light ? 'dark_mode' : 'light_mode']);
+  for (const btn of $$('[data-theme-toggle]')) {
+    btn.setAttribute('aria-pressed', String(light));
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
 }
 
 // ── Profile + header ────────────────────────────────────────
@@ -20,13 +33,13 @@ function renderProfile(cv) {
   const name = t(cv.name);
   const { title, location } = currentRole(cv);
   document.title = `${name} · Vizcraft.pl`;
+  $('#profile-name').textContent = name;
   $('#profile-role').textContent = title;
   $('#profile-location').textContent = location;
   $('#profile-photo').alt = name;
   if (cv.photo) $('#profile-photo').src = cv.photo;
 
   $('#hero-headline').textContent = t(cv.headline);
-  $('#hero-name').textContent = name;
   $('#hero-tagline').textContent = t(cv.tagline);
 
   const business = $('#business');
@@ -38,10 +51,11 @@ function renderContacts(cv) {
     .filter(([key]) => key !== 'location') // location already sits under the photo
     .map(([key, c]) => {
       const external = c.href?.startsWith('http');
-      const body = [icon(c.icon ?? 'mdi:information-outline', 18), el('span', { text: t(c.value) })];
+      // Round icon buttons; the value shows as a tooltip and is read out by screen readers.
+      const label = `${key}: ${t(c.value)}`;
       const inner = c.href
-        ? el('a', { href: c.href, target: external ? '_blank' : null, rel: external ? 'noopener' : null, 'aria-label': `${key}: ${t(c.value)}` }, ...body)
-        : el('span', {}, ...body);
+        ? el('a', { href: c.href, target: external ? '_blank' : null, rel: external ? 'noopener' : null, 'aria-label': label, title: t(c.value) }, icon(c.icon ?? 'mdi:link', 20))
+        : el('span', { 'aria-label': label, title: t(c.value) }, icon(c.icon ?? 'mdi:information-outline', 20));
       return el('li', {}, inner);
     });
   $('#contact-list').replaceChildren(...items);
@@ -112,7 +126,10 @@ function initDrawer() {
   setOpen(false);
 }
 
+let themeBound = false;
+
 export function renderShell(cv) {
+  if (!themeBound) { onThemeChange(() => renderThemeToggle(cv)); themeBound = true; }
   renderLabels(cv);
   renderProfile(cv);
   renderContacts(cv);

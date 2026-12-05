@@ -22,6 +22,12 @@ section_labels:
   print_cv:
     en: "Print / PDF"
     pl: "Drukuj / PDF"
+  light_mode:
+    en: "Switch to light mode"
+    pl: "Włącz tryb jasny"
+  dark_mode:
+    en: "Switch to dark mode"
+    pl: "Włącz tryb ciemny"
   coming_soon:
     en: "Coming soon"
     pl: "Wkrótce"
