@@ -1,0 +1,107 @@
+name: Deploy to OVH
+
+# Publishes the static site to the OVH hosting over SFTP (port 22 by default).
+# Runs on every push to main, or by hand (Actions > Deploy to OVH > Run workflow).
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "List what would change, upload nothing"
+        type: boolean
+        default: true
+      delete_remote:
+        description: "Also delete remote files that are not in the repo (removes old WordPress files)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-ovh
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links
+        run: python3 .github/scripts/check_links.py
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
+    environment: production
+    env:
+      FTP_HOST: ${{ secrets.OVH_FTP_HOST }}
+      FTP_USER: ${{ secrets.OVH_FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.OVH_FTP_PASSWORD }}
+      REMOTE_DIR: ${{ vars.OVH_REMOTE_DIR || 'www' }}
+      HOME_DIR: ${{ vars.OVH_HOME_DIR }}
+      SFTP_PORT: ${{ vars.OVH_SFTP_PORT || '22' }}
+      KNOWN_HOSTS: ${{ vars.OVH_KNOWN_HOSTS }}
+      # Push events always upload for real and never delete.
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      DELETE_REMOTE: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_remote || false }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check secrets are set
+        run: |
+          for v in FTP_HOST FTP_USER FTP_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret OVH_${v}"; exit 1; }
+          done
+
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Write credentials and host key
+        run: |
+          host="${FTP_HOST#sftp://}"; host="${host#ftp://}"; host="${host%%/*}"
+          export FTP_HOST_CLEAN="$host"
+          echo "FTP_HOST_CLEAN=$host" >> "$GITHUB_ENV"
+          umask 077
+          mkdir -p ~/.ssh
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::OVH_KNOWN_HOSTS is not set; trusting the host key seen now. To pin it, save the key lines below (replace *** with your SFTP host) as the variable OVH_KNOWN_HOSTS."
+            ssh-keyscan -p "$SFTP_PORT" "$host" 2>/dev/null | tee ~/.ssh/known_hosts
+            [ -s ~/.ssh/known_hosts ] || { echo "::error::Could not read the host key from $host:$SFTP_PORT"; exit 1; }
+          fi
+          # Login line for lftp, quoted so any character in the password is safe.
+          python3 - <<'PY'
+          import os
+          q = lambda v: '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
+          with open(os.path.expanduser("~/.lftp-login"), "w") as f:
+              f.write("open -u %s,%s sftp://%s:%s\n" % (q(os.environ["FTP_USER"]), q(os.environ["FTP_PASSWORD"]), os.environ["FTP_HOST_CLEAN"], os.environ["SFTP_PORT"]))
+          PY
+
+      - name: Upload with lftp (SFTP)
+        run: |
+          flags="--reverse --parallel=2 --verbose --no-perms"
+          [ "$DELETE_REMOTE" = "true" ] && flags="$flags --delete"
+          [ "$DRY_RUN" = "true" ] && flags="$flags --dry-run"
+          excludes=""
+          for x in .git/ .github/ .claude/ .vscode/ .gitignore readme.md README.md CNAME ats_docx.py .nojekyll; do
+            excludes="$excludes --exclude-glob $x"
+          done
+          cdline=""; [ -n "$HOME_DIR" ] && cdline="cd '$HOME_DIR'"
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:max-retries 3
+            set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o PreferredAuthentications=password,keyboard-interactive'
+            source $HOME/.lftp-login
+            $cdline
+            pwd
+            mirror $flags $excludes . '$REMOTE_DIR'
+            bye
+          "
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f ~/.lftp-login ~/.ssh/known_hosts
