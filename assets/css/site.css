@@ -514,3 +514,9 @@ body:not(.is-ready) .stats { opacity: 0; }
   .tl__pos-head { padding-bottom: 5px; font-size: .92rem; }
   .tl__list { margin-top: 6px; padding-left: 15px; gap: 4px; font-size: .84rem; line-height: 1.42; }
 }
+
+/* Phones: the contact buttons are already open, showing their value */
+.mprofile .contacts { flex-wrap: wrap; justify-content: center; gap: var(--vz-space-2); }
+.mprofile .contact { max-width: 100%; }
+.mprofile .contact > a, .mprofile .contact > span { gap: 8px; max-width: 100%; }
+.mprofile .contact__label { max-width: 240px; opacity: 1; overflow: hidden; text-overflow: ellipsis; }
