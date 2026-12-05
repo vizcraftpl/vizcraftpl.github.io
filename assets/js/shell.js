@@ -56,9 +56,9 @@ function renderProfile(cv) {
 // to show the value, and its neighbours slide aside.
 const CONTACT_ACCENTS = ['magenta', 'cyan', 'green', 'amber'];
 
-function renderContacts(cv) {
+function contactItems(cv) {
   const entries = Object.entries(cv.contact ?? {}).filter(([key]) => key !== 'location'); // location already sits under the photo
-  const items = entries.map(([key, c], i) => {
+  return entries.map(([key, c], i) => {
     const external = c.href?.startsWith('http');
     const label = `${key}: ${t(c.value)}`;
     const content = [icon(c.icon ?? (c.href ? 'mdi:link' : 'mdi:information-outline'), 20), el('span', { class: 'contact__label', text: t(c.value) })];
@@ -67,7 +67,10 @@ function renderContacts(cv) {
       : el('span', { class: 'contact__static', tabindex: 0, 'aria-label': label, title: t(c.value) }, ...content);
     return el('li', { class: `contact contact--${CONTACT_ACCENTS[i % CONTACT_ACCENTS.length]}` }, inner);
   });
-  $('#contact-list').replaceChildren(...items);
+}
+
+function renderContacts(cv) {
+  for (const list of $$('[data-contact-list]')) list.replaceChildren(...contactItems(cv));
 }
 
 // ── Language switch ─────────────────────────────────────────
@@ -187,30 +190,8 @@ export function renderShell(cv) {
   renderNav(cv);
 }
 
-// ── Phone profile that collapses on scroll ──────────────────
-// --c goes 0 → 1 as the profile scrolls away; CSS shrinks and fades it, and the top bar
-// swaps the logo for a small photo + name once it is nearly gone.
-function initCollapse() {
-  const block = $('#mprofile');
-  let ticking = false;
-
-  const update = () => {
-    ticking = false;
-    if (!MOBILE.matches) { document.body.classList.remove('is-compact'); return; }
-    const c = Math.min(1, Math.max(0, scrollY / (block.offsetHeight * 0.75 || 1)));
-    block.style.setProperty('--c', c.toFixed(3));
-    document.body.classList.toggle('is-compact', c > 0.85);
-  };
-  const onScroll = () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } };
-
-  addEventListener('scroll', onScroll, { passive: true });
-  addEventListener('resize', onScroll);
-  MOBILE.addEventListener('change', update);
-  update();
-}
 
 export function initShell() {
   initFit();
   initDrawer();
-  initCollapse();
-}
+  }

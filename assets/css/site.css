@@ -182,7 +182,7 @@ img { display: block; max-width: 100%; }
 body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head), body:not(.is-ready) .profile, body:not(.is-ready) .contacts { opacity: 0; }
 
 /* ── Top bar and phone profile (phones and tablets only) ──── */
-.topbar, .mprofile, .mstrip { display: none; }
+.topbar, .mprofile { display: none; }
 .scrim { position: fixed; inset: 0; z-index: 20; background: rgb(1 4 9 / 0.6); }
 
 /* Light theme: the scrim and panels need a little more weight on a pale page */
@@ -205,30 +205,14 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   }
   .vz .topbar__home { margin-right: auto; display: flex; align-items: center; min-height: 44px; }
 
-  /* Small photo + name strip, fixed under the top bar; slides in once the profile has scrolled away */
-  .mstrip {
-    position: fixed; top: calc(var(--vz-space-2) + var(--topbar-h, 60px) + var(--vz-space-2)); left: var(--vz-space-4); right: var(--vz-space-4); z-index: 9;
-    display: flex; align-items: center; gap: var(--vz-space-3);
-    padding: var(--vz-space-1) var(--vz-space-5) var(--vz-space-1) var(--vz-space-1); border-radius: var(--vz-radius-pill);
-    color: var(--vz-text); text-decoration: none; font: 700 18px/1.1 var(--vz-font-display);
-    opacity: 0; transform: translateY(-8px); pointer-events: none;
-    transition: opacity var(--vz-duration-slow) var(--vz-ease), transform var(--vz-duration-slow) var(--vz-ease);
-  }
-  .mstrip img { flex: none; width: 52px; height: 52px; border-radius: 50%; object-fit: cover;
-    box-shadow: 0 0 0 2px var(--vz-magenta-bright), 0 0 12px -2px var(--vz-magenta-bright); }
-  .mstrip span { flex: 1; text-align: center; }
-  .vz .mstrip { color: var(--vz-text); } /* beat the theme's magenta link colour */
-  .is-compact .mstrip { opacity: 1; transform: none; pointer-events: auto; }
-
-  /* Phone profile on the page: shrinks and fades as it scrolls away (--c from 0 to 1) */
+  /* Phone profile on the page: photo, name, headline, location, then the contact buttons */
   .mprofile {
-    --c: 0;
     display: flex; flex-direction: column; align-items: center; gap: var(--vz-space-2); text-align: center;
     padding: var(--vz-space-5) 0 var(--vz-space-2);
-    opacity: calc(1 - var(--c)); transform: translateY(calc(var(--c) * 40px)); transform-origin: top center;
   }
-  .portrait--m { width: 168px; margin: 0 0 var(--vz-space-2);
-    transform: scale(calc(1 - var(--c) * 0.55)); transform-origin: top center; }
+  .portrait--m { width: 168px; margin: 0 0 var(--vz-space-2); }
+  .mprofile .contacts { margin-top: var(--vz-space-2); }
+  .sidebar .contacts { display: none; } /* the drawer skips them: the page shows them under the location */
   .mprofile__name { margin: 0; font: 700 30px/1.1 var(--vz-font-display); letter-spacing: -0.01em; }
   /* The drawer no longer needs the photo and name: the page shows them */
   .sidebar .portrait, .sidebar .profile { display: none; }
@@ -250,7 +234,7 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
   .drawer-open { overflow: hidden; }
   .sidebar { overflow-y: auto; scrollbar-width: thin; } /* the drawer may scroll on a very short phone */
   .section { padding: var(--vz-space-4); }
-  html { scroll-padding-top: calc(var(--topbar-h, 60px) + 90px); } /* top bar + photo strip */
+  html { scroll-padding-top: calc(var(--topbar-h, 60px) + 24px); }
 }
 @media (max-width: 420px) {
   .topbar .vz-segment button { min-width: 40px; padding: 0 10px; }
