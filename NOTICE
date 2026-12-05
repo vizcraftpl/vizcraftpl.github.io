@@ -1,0 +1,20 @@
+Vizcraft.pl CV website
+Copyright 2026 Vizcraft.pl Jacek Jabłonowski
+
+"Vizcraft" and the Bar V logo are trademarks of Vizcraft.pl Jacek Jabłonowski
+and are not licensed under Apache-2.0.
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The personal content of the site is not covered by the Apache License and remains all rights reserved: the CV text and
+data in assets/data, the photograph (assets/img/avatar.webp) and the project screenshots in assets/img/projects.
+Company names and logos shown in the CV belong to their owners.
+
+Third-party software bundled in assets/vendor, under its own licence (the licence texts are in the same folder):
+  js-yaml (MIT)
+  JSZip (MIT or GPL-3.0, used here under MIT)
+
+Loaded at run time from public CDNs, not part of this repository:
+  Vizcraft theme, vizcraftpl/vizcraft-theme (Apache-2.0)
+  Iconify (MIT) and the icon sets it loads, each under its own licence
+  Inter and Space Grotesk, via Google Fonts (SIL Open Font License 1.1)

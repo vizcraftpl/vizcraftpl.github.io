@@ -418,6 +418,14 @@ Work on a branch and open a pull request if you want a safe preview: the live si
 
 ---
 
+## Licence
+
+Copyright 2026 Vizcraft.pl Jacek Jabłonowski, licensed under the [Apache License 2.0](LICENSE). See [NOTICE](NOTICE) for third-party software.
+
+"Vizcraft" and the Bar V logo are trademarks of Vizcraft.pl Jacek Jabłonowski and are not licensed under Apache-2.0.
+
+The personal content (CV text and data in `assets/data`, the photograph and the project screenshots) is not covered by the licence: all rights reserved.
+
 ## Credits
 
 Theme: [vizcraft-theme](https://github.com/vizcraftpl/vizcraft-theme). Vendored libraries: [js-yaml](https://github.com/nodeca/js-yaml) (MIT) and [JSZip](https://stuk.github.io/jszip/) (MIT or GPLv3), with their licences in `assets/vendor/`.
