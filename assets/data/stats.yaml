@@ -1,6 +1,7 @@
 # Highlight cards above About. Each has a `value` (any text) or a `count` that is worked out from the other
 # YAML files (certifications | languages | projects | experience), plus a `label` {en, pl}.
 # Optional `accent`: magenta, cyan, green or amber colours the number.
+# PLACEHOLDERS: the numbers and labels below are sample values, edit them freely.
 stats:
   - value: "10+"
     label:
