@@ -389,6 +389,7 @@ body:not(.is-ready) .tagline, body:not(.is-ready) .section > *:not(.section-head
 .stage__tab:hover, .stage__close:hover { color: var(--vz-magenta-text); }
 .stage__frame { border-radius: var(--vz-radius-card); overflow: hidden; }
 .stage__frame iframe { display: block; width: 100%; border: 0; background: transparent; }
+.portfolio__stage { background: var(--vz-surface-1); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
 
 /* Small phones: the top bar gets a second row for the Resume / Portfolio switch */
 @media (max-width: 480px) {

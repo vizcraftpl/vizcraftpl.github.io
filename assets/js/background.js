@@ -120,13 +120,18 @@ export function createBackground(canvas, { count = 48 } = {}) {
   return {
     regenerate() { spawn(); render(); },
     // Renders the current frame at width x height and returns a PNG blob.
-    exportPng(width = w, height = h) {
+    // A frozen copy of the current shapes, for a preview that holds still and matches the download
+    snapshot() { return shapes.map((s) => ({ ...s })); },
+    // Pass { shapes } (from snapshot()) to render that frozen frame instead of the drifting live one.
+    exportPng(width = w, height = h, { shapes: frozen } = {}) {
+      const use = frozen ?? shapes;
+      if (frozen) paint(use, readTokens()); // colours follow the current theme
       const off = document.createElement('canvas');
       off.width = width; off.height = height;
       const octx = off.getContext('2d');
       octx.fillStyle = readTokens().bg;
       octx.fillRect(0, 0, width, height);
-      draw(octx, shapes, width, height);
+      draw(octx, use, width, height);
       return new Promise((resolve) => off.toBlob(resolve, 'image/png'));
     },
   };
