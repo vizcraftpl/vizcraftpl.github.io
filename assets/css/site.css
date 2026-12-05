@@ -113,7 +113,7 @@ img { display: block; max-width: 100%; }
 
 /* ── Awards & certifications ───────────────────────────────── */
 .certifications__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: var(--vz-space-3); }
-.cert { display: flex; align-items: center; gap: var(--vz-space-3); color: var(--vz-text); text-decoration: none; min-width: 0;
+.cert { display: flex; flex-direction: column; color: var(--vz-text); text-decoration: none; min-width: 0;
   transition: border-color var(--vz-duration-fast) var(--vz-ease), box-shadow var(--vz-duration-fast) var(--vz-ease); }
 .vz a.cert { color: var(--vz-text); } /* beat the theme's magenta link colour */
 .cert__icon { flex: none; width: 40px; height: 40px; display: inline-flex; align-items: center; justify-content: center;
@@ -122,13 +122,16 @@ img { display: block; max-width: 100%; }
 .cert__icon--cyan { background: var(--vz-cyan-tint); border-color: var(--vz-cyan-line); color: var(--vz-cyan); }
 .cert__icon--green { background: var(--vz-green-tint); border-color: var(--vz-green-line); color: var(--vz-green); }
 .cert__icon--amber { background: var(--vz-amber-tint); border-color: var(--vz-amber-line); color: var(--vz-amber); }
-.cert__text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.cert__head { display: flex; align-items: center; gap: var(--vz-space-3); }
+.cert__name { flex: 1; min-width: 0; }
+.cert__more, .cert__more-inner { display: contents; }
+.cert__more-inner > * { display: block; }
 .cert__name { font-size: 14px; font-weight: 600; line-height: 1.3; }
 .cert__issuer { font-size: 13px; color: var(--vz-text-muted); }
 .cert__date { font-size: 12px; color: var(--vz-text-faint); }
-.cert--link > .iconify { flex: none; color: var(--vz-text-faint); }
+.cert--link .cert__head > .iconify { flex: none; color: var(--vz-text-faint); }
 .cert--link:hover { border-color: var(--vz-magenta-line); box-shadow: var(--vz-glow-button); }
-.cert--link:hover > .iconify { color: var(--vz-magenta-text); }
+.cert--link:hover .cert__head > .iconify { color: var(--vz-magenta-text); }
 
 /* The theme's tag text colours are too light on a white page (about 2:1 for cyan, green and amber), so in
    the light theme they are darkened here. Remove this once the theme repo has darker light-mode tag text. */
@@ -425,3 +428,14 @@ body:not(.is-ready) .stats { opacity: 0; }
     conic-gradient(from var(--vz-angle), var(--vz-magenta-bright), var(--vz-cyan), var(--vz-amber), var(--vz-magenta-bright)) border-box;
   animation: vz-spin var(--vz-duration-highlight) linear infinite, vz-breathe var(--vz-duration-highlight) ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { .stat:hover { animation: none; box-shadow: var(--vz-glow-active-a); } }
+
+/* Certificates: icon + name; issuer and date open in place on hover (mouse devices) */
+.certifications__grid.is-cols { display: flex; align-items: flex-start; }
+.cert__more-inner > * + * { margin-top: 2px; }
+@media (hover: none), (pointer: coarse) { .cert__more-inner { display: flex; flex-direction: column; margin-top: var(--vz-space-2); padding-left: 52px; } }
+@media (hover: hover) and (pointer: fine) {
+  .cert__more { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .25s var(--vz-ease); }
+  .cert__more-inner { display: flex; flex-direction: column; overflow: hidden; min-height: 0; opacity: 0; padding-left: 52px; transition: opacity .2s; }
+  .cert:hover .cert__more, .cert:focus-within .cert__more { grid-template-rows: 1fr; }
+  .cert:hover .cert__more-inner, .cert:focus-within .cert__more-inner { opacity: 1; padding-top: var(--vz-space-2); }
+}
