@@ -2,6 +2,7 @@
 // Everything comes from assets/data/skills.yaml; entries with `type: soft` go to the tag list.
 import { $, el, icon } from './dom.js';
 import { t } from './i18n.js';
+import { revealOnView } from './reveal.js';
 
 // Tags cycle magenta, cyan, green, amber (theme: .vz-tag and its modifiers)
 const TAG_COLORS = ['', ' vz-tag--cyan', ' vz-tag--green', ' vz-tag--amber'];
@@ -22,8 +23,6 @@ function skillCard(skill, index) {
     el('div', { class: 'skill__tags' }, ...(skill.subskills ?? []).map((s) => tag(t(s), index))));
 }
 
-let revealed = false;
-
 export function renderSkills(cv) {
   const entries = Object.values(cv.skills ?? {});
   const technical = entries.filter((s) => (s.type ?? 'technical') !== 'soft');
@@ -32,13 +31,5 @@ export function renderSkills(cv) {
   $('#skills-technical').replaceChildren(...technical.map(skillCard));
   $('#skills-soft').replaceChildren(...soft.map((s, i) => tag(t(s), i)));
 
-  // The meters fill in once, the first time the section scrolls into view
-  const section = $('#skills');
-  if (revealed) { section.classList.add('is-in'); return; }
-  new IntersectionObserver((entries, observer) => {
-    if (!entries.some((e) => e.isIntersecting)) return;
-    section.classList.add('is-in');
-    revealed = true;
-    observer.disconnect();
-  }, { threshold: 0.15 }).observe(section);
+  revealOnView($('#skills')); // the meters fill in the first time the section scrolls into view
 }

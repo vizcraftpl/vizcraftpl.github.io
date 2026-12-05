@@ -1,19 +1,26 @@
 languages:
   polish:
+    name:
+      en: "Polish"
+      pl: "Polski"
     icon: circle-flags:pl
     level: 100
     proficiency:
       en: "Native"
       pl: "Język ojczysty"
   english:
-    en: "English"
-    pl: "Angielski"
+    name:
+      en: "English"
+      pl: "Angielski"
     icon: circle-flags:gb
     level: 95
     proficiency:
       en: "Full Professional Proficiency"
       pl: "Pełna biegłość zawodowa"
   german:
+    name:
+      en: "German"
+      pl: "Niemiecki"
     icon: circle-flags:de
     level: 30
     proficiency:
