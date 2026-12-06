@@ -24,6 +24,9 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    # Same environment as the first deploy, so the values work whether they were
+    # saved as repository secrets/variables or as `production` environment ones.
+    environment: production
     env:
       SITE_URL: ${{ vars.OVH2_SITE_URL }}
     steps:
