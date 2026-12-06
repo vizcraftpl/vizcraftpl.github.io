@@ -441,3 +441,19 @@ Theme: [vizcraft-theme](https://github.com/vizcraftpl/vizcraft-theme). Vendored 
 4. **Actions > Deploy to OVH > Run workflow** with *dry run* on, then off. Pushes to `main` deploy from then on.
 
 Pushes never delete remote files. To clear files that are not in the repo, run by hand with *delete_remote* on, after a dry run and a backup.
+
+## Deploying to a second OVH hosting (other domain)
+`.github/workflows/deploy-ovh2.yml` publishes the same site to a second OVH hosting over FTPS, into `/www/`, on every push to `main` or by hand. It does not touch the first hosting (`deploy-ovh.yml`) or GitHub Pages. Before uploading it copies the site to a temporary folder without `.git`, `.github`, `readme.md`, `ats_docx.py`, `CNAME` and similar, rewrites the `vizcraft.pl` canonical, `og:url` and `og:image` links to the new domain, and makes sure `.htaccess` forces HTTPS. Pushes never delete remote files.
+
+GitHub, once (repo **Settings > Secrets and variables > Actions**):
+
+1. Secrets: `OVH2_FTP_HOST`, `OVH2_FTP_USER`, `OVH2_FTP_PASSWORD` (the second hosting's own FTP login).
+2. Variable: `OVH2_SITE_URL`, for example `https://example.com` (no trailing path).
+3. **Actions > Deploy to OVH (second hosting) > Run workflow** with *dry run* on, check the log, then run again with it off.
+
+OVH, once (OVH Manager):
+
+1. **Web Cloud > Hosting > Multisite > Add a domain**: add the new domain, root folder `www`. Tick *SSL* and *CDN* only if the plan offers them.
+2. **Hosting > Multisite**: enable **SSL** (free Let's Encrypt) for the domain, then wait for it to turn green.
+3. **DNS zone** of the domain: set the `A` record (and `AAAA`) to the IPs shown on the hosting's **General information** page. Remove the old `A`/`AAAA` for the same name first.
+4. Under **FTP - SSH**, check the FTP login and that FTPS is accepted. Allow a few hours for DNS and SSL.
