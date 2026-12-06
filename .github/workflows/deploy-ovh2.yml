@@ -1,7 +1,7 @@
 name: Deploy to OVH (second hosting)
 
 # Publishes the static site to a SECOND OVH hosting under a different domain,
-# over FTPS, into /www/. Independent of deploy-ovh.yml (first hosting, vizcraft.pl)
+# over SFTP (lftp), into www/. Independent of deploy-ovh.yml (first hosting, vizcraft.pl)
 # and of GitHub Pages. Runs on every push to main, or by hand.
 
 on:
@@ -68,13 +68,44 @@ jobs:
           echo "--- .htaccess"; cat _site/.htaccess
           echo "--- files"; find _site -type f | wc -l
 
-      - name: Upload over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.OVH2_FTP_HOST }}
-          username: ${{ secrets.OVH2_FTP_USER }}
-          password: ${{ secrets.OVH2_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./_site/
-          server-dir: /www/
-          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      - name: Upload with lftp (SFTP)
+        env:
+          FTP_HOST: ${{ secrets.OVH2_FTP_HOST }}
+          FTP_USER: ${{ secrets.OVH2_FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.OVH2_FTP_PASSWORD }}
+          REMOTE_DIR: ${{ vars.OVH2_REMOTE_DIR || 'www' }}
+          HOME_DIR: ${{ vars.OVH2_HOME_DIR || secrets.OVH2_HOME_DIR }}
+          SFTP_PORT: ${{ vars.OVH2_SFTP_PORT || '22' }}
+          DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+          host="${FTP_HOST#sftp://}"; host="${host#ftp://}"; host="${host%%/*}"
+          umask 077
+          mkdir -p ~/.ssh
+          # Trust the host key seen now (same as the first deploy without a pinned key).
+          ssh-keyscan -p "$SFTP_PORT" "$host" 2>/dev/null > ~/.ssh/known_hosts
+          [ -s ~/.ssh/known_hosts ] || { echo "::error::Could not read the SSH host key from $host:$SFTP_PORT. Is OVH2_FTP_HOST the SFTP host?"; exit 1; }
+          export HOST_CLEAN="$host"
+          python3 - <<'PY'
+          import os
+          q = lambda v: '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
+          with open(os.path.expanduser("~/.lftp-login"), "w") as f:
+              f.write("open -u %s,%s sftp://%s:%s\n" % (q(os.environ["FTP_USER"]), q(os.environ["FTP_PASSWORD"]), os.environ["HOST_CLEAN"], os.environ["SFTP_PORT"]))
+          PY
+          flags="--reverse --parallel=2 --verbose --no-perms"
+          [ "$DRY_RUN" = "true" ] && flags="$flags --dry-run"
+          cdline=""; [ -n "$HOME_DIR" ] && cdline="cd '$HOME_DIR'"
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:max-retries 3
+            set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o PreferredAuthentications=password,keyboard-interactive'
+            source $HOME/.lftp-login
+            $cdline
+            pwd
+            mirror $flags _site '$REMOTE_DIR'
+            bye
+          "
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f ~/.lftp-login ~/.ssh/known_hosts
