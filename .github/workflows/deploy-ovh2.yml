@@ -1,8 +1,8 @@
 name: Deploy to OVH (second hosting)
 
-# Publishes the static site to a SECOND OVH hosting under a different domain,
-# over FTPS, into /www/. Independent of deploy-ovh.yml (first hosting, vizcraft.pl)
-# and of GitHub Pages. Runs on every push to main, or by hand.
+# Second hosting, different domain (copy of deploy-ovh.yml with OVH2_* names).
+# Publishes the static site to the OVH hosting over SFTP (port 22 by default).
+# Runs on every push to main, or by hand (Actions > Deploy to OVH > Run workflow).
 
 on:
   push:
@@ -13,6 +13,10 @@ on:
         description: "List what would change, upload nothing"
         type: boolean
         default: true
+      delete_remote:
+        description: "Also delete remote files that are not in the repo (removes old WordPress files)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -22,59 +26,101 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  deploy:
+  check:
     runs-on: ubuntu-latest
-    # Same environment as the first deploy, so the values work whether they were
-    # saved as repository secrets/variables or as `production` environment ones.
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check local links
+        run: python3 .github/scripts/check_links.py
+
+  deploy:
+    needs: check
+    runs-on: ubuntu-latest
     environment: production
     env:
+      FTP_HOST: ${{ secrets.OVH2_FTP_HOST }}
+      FTP_USER: ${{ secrets.OVH2_FTP_USER }}
+      FTP_PASSWORD: ${{ secrets.OVH2_FTP_PASSWORD }}
+      REMOTE_DIR: ${{ vars.OVH2_REMOTE_DIR || 'www' }}
+      HOME_DIR: ${{ vars.OVH2_HOME_DIR || secrets.OVH2_HOME_DIR }}
+      SFTP_PORT: ${{ vars.OVH2_SFTP_PORT || '22' }}
+      KNOWN_HOSTS: ${{ vars.OVH2_KNOWN_HOSTS }}
+      # Push events always upload for real and never delete.
       SITE_URL: ${{ vars.OVH2_SITE_URL }}
+      DRY_RUN: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      DELETE_REMOTE: ${{ github.event_name == 'workflow_dispatch' && inputs.delete_remote || false }}
     steps:
       - uses: actions/checkout@v4
 
-      - name: Check secrets and variable
-        env:
-          HOST: ${{ secrets.OVH2_FTP_HOST }}
-          USER: ${{ secrets.OVH2_FTP_USER }}
-          PASS: ${{ secrets.OVH2_FTP_PASSWORD }}
+      - name: Check secrets are set
         run: |
-          for v in HOST USER PASS; do
-            [ -n "${!v}" ] || { echo "::error::Missing secret OVH2_FTP_${v/PASS/PASSWORD}"; exit 1; }
+          for v in FTP_HOST FTP_USER FTP_PASSWORD; do
+            [ -n "${!v}" ] || { echo "::error::Missing secret OVH2_${v}"; exit 1; }
           done
+
+      - name: Check site URL variable
+        run: |
           case "$SITE_URL" in
             https://*) ;;
             *) echo "::error::Set the repo variable OVH2_SITE_URL, for example https://example.com"; exit 1 ;;
           esac
 
-      - name: Check local links
-        run: python3 .github/scripts/check_links.py
-
-      - name: Build the upload folder
+      - name: Build the upload folder (new domain in canonical and og links)
         run: |
-          rsync -a \
-            --exclude '.git/' --exclude '.github/' --exclude '.claude/' --exclude '.vscode/' \
-            --exclude '.gitignore' --exclude '.nojekyll' --exclude 'CNAME' \
-            --exclude 'readme.md' --exclude 'README.md' --exclude 'ats_docx.py' \
-            --exclude 'LICENSE' --exclude 'NOTICE' \
-            ./ _site/
-          # Point canonical, og:url and og:image at the new domain.
-          base="${SITE_URL%/}"
-          sed -i "s#https://vizcraft\.pl/#${base}/#g" _site/index.html
-          # Force HTTPS whatever the domain (host comes from the request).
-          if ! grep -q 'HTTPS} off' _site/.htaccess 2>/dev/null; then
-            printf 'RewriteEngine On\nRewriteCond %%{HTTPS} off\nRewriteRule ^(.*)$ https://%%{HTTP_HOST}%%{REQUEST_URI} [L,R=301]\n' >> _site/.htaccess
-          fi
+          mkdir _site
+          rsync -a --exclude '_site/' --exclude '.git/' --exclude '.github/' --exclude '.claude/' --exclude '.vscode/' \
+            --exclude '.gitignore' --exclude '.nojekyll' --exclude 'CNAME' --exclude 'readme.md' --exclude 'README.md' \
+            --exclude 'ats_docx.py' ./ _site/
+          sed -i "s#https://vizcraft\.pl/#${SITE_URL%/}/#g" _site/index.html
           grep -n 'canonical\|og:url\|og:image' _site/index.html
-          echo "--- .htaccess"; cat _site/.htaccess
-          echo "--- files"; find _site -type f | wc -l
+          grep -q 'HTTPS} off' _site/.htaccess || printf 'RewriteEngine On\nRewriteCond %%{HTTPS} off\nRewriteRule ^(.*)$ https://%%{HTTP_HOST}%%{REQUEST_URI} [L,R=301]\n' >> _site/.htaccess
 
-      - name: Upload over FTPS
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.OVH2_FTP_HOST }}
-          username: ${{ secrets.OVH2_FTP_USER }}
-          password: ${{ secrets.OVH2_FTP_PASSWORD }}
-          protocol: ftps
-          local-dir: ./_site/
-          server-dir: /www/
-          dry-run: ${{ github.event_name == 'workflow_dispatch' && inputs.dry_run || false }}
+      - name: Install lftp
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq lftp
+
+      - name: Write credentials and host key
+        run: |
+          host="${FTP_HOST#sftp://}"; host="${host#ftp://}"; host="${host%%/*}"
+          export FTP_HOST_CLEAN="$host"
+          echo "FTP_HOST_CLEAN=$host" >> "$GITHUB_ENV"
+          umask 077
+          mkdir -p ~/.ssh
+          if [ -n "$KNOWN_HOSTS" ]; then
+            printf '%s\n' "$KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            echo "::warning::OVH2_KNOWN_HOSTS is not set; trusting the host key seen now. To pin it, save the key lines below (replace *** with your SFTP host) as the variable OVH2_KNOWN_HOSTS."
+            ssh-keyscan -p "$SFTP_PORT" "$host" 2>/dev/null | tee ~/.ssh/known_hosts
+            [ -s ~/.ssh/known_hosts ] || { echo "::error::Could not read the host key from $host:$SFTP_PORT"; exit 1; }
+          fi
+          # Login line for lftp, quoted so any character in the password is safe.
+          python3 - <<'PY'
+          import os
+          q = lambda v: '"' + v.replace("\\", "\\\\").replace('"', '\\"') + '"'
+          with open(os.path.expanduser("~/.lftp-login"), "w") as f:
+              f.write("open -u %s,%s sftp://%s:%s\n" % (q(os.environ["FTP_USER"]), q(os.environ["FTP_PASSWORD"]), os.environ["FTP_HOST_CLEAN"], os.environ["SFTP_PORT"]))
+          PY
+
+      - name: Upload with lftp (SFTP)
+        run: |
+          flags="--reverse --parallel=2 --verbose --no-perms"
+          [ "$DELETE_REMOTE" = "true" ] && flags="$flags --delete"
+          [ "$DRY_RUN" = "true" ] && flags="$flags --dry-run"
+          excludes=""
+          for x in .git/ .github/ .claude/ .vscode/ .gitignore readme.md README.md CNAME ats_docx.py .nojekyll; do
+            excludes="$excludes --exclude-glob $x"
+          done
+          cdline=""; [ -n "$HOME_DIR" ] && cdline="cd '$HOME_DIR'"
+          lftp -c "
+            set cmd:fail-exit yes
+            set net:max-retries 3
+            set sftp:connect-program 'ssh -a -x -o StrictHostKeyChecking=yes -o PreferredAuthentications=password,keyboard-interactive'
+            source $HOME/.lftp-login
+            $cdline
+            pwd
+            mirror $flags _site '$REMOTE_DIR'
+            bye
+          "
+
+      - name: Remove credentials
+        if: always()
+        run: rm -f ~/.lftp-login ~/.ssh/known_hosts

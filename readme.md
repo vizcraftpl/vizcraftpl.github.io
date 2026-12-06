@@ -443,12 +443,12 @@ Theme: [vizcraft-theme](https://github.com/vizcraftpl/vizcraft-theme). Vendored 
 Pushes never delete remote files. To clear files that are not in the repo, run by hand with *delete_remote* on, after a dry run and a backup.
 
 ## Deploying to a second OVH hosting (other domain)
-`.github/workflows/deploy-ovh2.yml` publishes the same site to a second OVH hosting over FTPS, into `/www/`, on every push to `main` or by hand. It does not touch the first hosting (`deploy-ovh.yml`) or GitHub Pages. Before uploading it copies the site to a temporary folder without `.git`, `.github`, `readme.md`, `ats_docx.py`, `CNAME` and similar, rewrites the `vizcraft.pl` canonical, `og:url` and `og:image` links to the new domain, and makes sure `.htaccess` forces HTTPS. Pushes never delete remote files.
+`.github/workflows/deploy-ovh2.yml` publishes the same site to a second OVH hosting over SFTP (lftp), into `www/`, on every push to `main` or by hand. It does not touch the first hosting (`deploy-ovh.yml`) or GitHub Pages. Before uploading it copies the site to a temporary folder without `.git`, `.github`, `readme.md`, `ats_docx.py`, `CNAME` and similar, rewrites the `vizcraft.pl` canonical, `og:url` and `og:image` links to the new domain, and makes sure `.htaccess` forces HTTPS. Pushes never delete remote files.
 
 GitHub, once (repo **Settings > Secrets and variables > Actions**; repository-level or in the `production` environment both work, but not in another repo or the organization without access):
 
-1. Secrets: `OVH2_FTP_HOST`, `OVH2_FTP_USER`, `OVH2_FTP_PASSWORD` (the second hosting's own FTP login).
-2. Variable: `OVH2_SITE_URL`, for example `https://example.com` (no trailing path).
+1. Secrets: `OVH2_FTP_HOST`, `OVH2_FTP_USER`, `OVH2_FTP_PASSWORD` (the second hosting's own SFTP login; OVH's FTP port rejected FTPS).
+2. Variable: `OVH2_SITE_URL`, for example `https://example.com` (no trailing path). Optional: `OVH2_HOME_DIR` (e.g. `/homez.XXX/login`), `OVH2_REMOTE_DIR` (default `www`), `OVH2_SFTP_PORT` (default `22`).
 3. **Actions > Deploy to OVH (second hosting) > Run workflow** with *dry run* on, check the log, then run again with it off.
 
 OVH, once (OVH Manager):
@@ -456,4 +456,4 @@ OVH, once (OVH Manager):
 1. **Web Cloud > Hosting > Multisite > Add a domain**: add the new domain, root folder `www`. Tick *SSL* and *CDN* only if the plan offers them.
 2. **Hosting > Multisite**: enable **SSL** (free Let's Encrypt) for the domain, then wait for it to turn green.
 3. **DNS zone** of the domain: set the `A` record (and `AAAA`) to the IPs shown on the hosting's **General information** page. Remove the old `A`/`AAAA` for the same name first.
-4. Under **FTP - SSH**, check the FTP login and that FTPS is accepted. Allow a few hours for DNS and SSL.
+4. Under **FTP - SSH**, check the SFTP login works (SSH access is enabled on the plan). Allow a few hours for DNS and SSL.
