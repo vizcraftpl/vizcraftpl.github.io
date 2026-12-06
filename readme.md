@@ -445,7 +445,7 @@ Pushes never delete remote files. To clear files that are not in the repo, run b
 ## Deploying to a second OVH hosting (other domain)
 `.github/workflows/deploy-ovh2.yml` publishes the same site to a second OVH hosting over FTPS, into `/www/`, on every push to `main` or by hand. It does not touch the first hosting (`deploy-ovh.yml`) or GitHub Pages. Before uploading it copies the site to a temporary folder without `.git`, `.github`, `readme.md`, `ats_docx.py`, `CNAME` and similar, rewrites the `vizcraft.pl` canonical, `og:url` and `og:image` links to the new domain, and makes sure `.htaccess` forces HTTPS. Pushes never delete remote files.
 
-GitHub, once (repo **Settings > Secrets and variables > Actions**):
+GitHub, once (repo **Settings > Secrets and variables > Actions**; repository-level or in the `production` environment both work, but not in another repo or the organization without access):
 
 1. Secrets: `OVH2_FTP_HOST`, `OVH2_FTP_USER`, `OVH2_FTP_PASSWORD` (the second hosting's own FTP login).
 2. Variable: `OVH2_SITE_URL`, for example `https://example.com` (no trailing path).
